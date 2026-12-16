@@ -55,7 +55,7 @@ One Next.js app replaces both the Vite site and the Express backend.
 | Admin auth | Hashed password, signed httpOnly cookie, login rate limit | Same origin, no cross-site cookies |
 | Blog editor | Tiptap, HTML sanitised on the server | Headings, lists, links, images, tables |
 | Image uploads | Resized to WebP, stored in MongoDB, served from a cached route | No extra account, works on any host |
-| Hosting | Stay on Netlify, retire Render after launch | Domain is already there |
+| Hosting | Not our decision: another person deploys | The app runs on any Node host (`npm run build`, `npm start`) with MongoDB and a few environment variables |
 
 Unused packages (MUI, Emotion, react-dnd, react-slick and others) and the unused 46-file UI kit are dropped. Today the app really uses only React, the router, `lucide-react` and `recharts`.
 
@@ -88,17 +88,19 @@ scripts/seed-services.ts   loads the current 12 services
 - [x] Git repo with the original project as the first commit, tagged `vite-original`
 - [x] Secrets and build output excluded
 
-### Phase 1. Next.js foundation and page migration
-- [ ] Next.js app at the project root; old Vite files removed once each page is ported
-- [ ] Shared layout, header, footer, floating button, using real links
-- [ ] Home and About ported, keeping every existing URL and `/#section` anchor
-- [ ] Service model, seed script, one `services/[slug]` template replacing 12 near-duplicate files
-- [ ] New `/services` and `/contact` pages
-- [ ] Invented numbers and unconfirmed claims replaced as listed in section 5
-- [ ] Google rating and reviews block
-- [ ] Copyright set to 2026 and then derived from the current year, so it never goes stale
+### Phase 1. Next.js foundation and page migration (done)
+- [x] Next.js app at the project root; old Vite files removed once each page is ported
+- [x] Shared layout, header, footer, floating button, using real links
+- [x] Home and About ported, keeping every existing URL and `/#section` anchor
+- [x] Service model, seed script, one `services/[slug]` template replacing 12 near-duplicate files
+- [x] New `/services` and `/contact` pages
+- [x] Invented numbers replaced as listed in section 5
+- [x] Google rating with a link to the listing (live reviews wait for the API key)
+- [x] Copyright set to 2026 and then derived from the current year, so it never goes stale
 
 **Done when:** all 14 existing URLs return full HTML, and a text comparison against the old pages shows no lost content apart from the claims removed on purpose.
+
+Changed from the plan: the image carousel and hero picture were dropped, because their text was baked into images, one claimed "500+ businesses", and their buttons did not work. Pills, heading dashes and long dashes were removed here instead of in Phase 7. The admin dashboard is not in the new app until Phases 4 and 6.
 
 ### Phase 2. SEO
 - [ ] Unique title, description, canonical and social preview per page
@@ -152,7 +154,7 @@ Accuracy rules:
 - [ ] All days use India time; "today so far" compares with yesterday up to the same hour
 - [ ] Server clock, bot filtering, and admin visits excluded
 - [ ] Visitors counted by anonymous ID; sessions end after 30 minutes idle
-- [ ] City from the host's location data, with "Unknown" shown as unknown
+- [ ] City from whichever location headers the host sends (Vercel, Netlify, Cloudflare), falling back to an IP lookup, with "Unknown" shown as unknown
 - [ ] Last-updated time always visible, and failed refreshes say so
 - [ ] Every metric has a short definition, and tests with known data check every figure
 
@@ -172,25 +174,28 @@ Limit to expect: old visits can be regrouped into India time, but they hold no v
 
 Tokens and shared components are set up in Phase 1, so this phase refines rather than rebuilds.
 
-### Phase 8. Launch
-- [ ] Full test pass: build, types, unit tests, forms, admin, links
-- [ ] Preview deployment reviewed and approved
-- [ ] Database backup, then service seed on production
-- [ ] New admin password and signing secrets set at the host
-- [ ] Domain switched; old deployment kept for instant rollback
-- [ ] Sitemap submitted to Google Search Console; indexing watched for two weeks
-- [ ] Render backend retired after one stable week
+### Phase 8. Handover
+Deployment is done by someone else. Our job ends with code they can deploy without asking us questions.
+- [ ] Full test pass: clean install, build, types, lint, forms, admin, links
+- [ ] No host-specific code; builds without a database connection
+- [ ] `.env.example` lists every variable with a one-line explanation
+- [ ] `DEPLOYMENT.md`: requirements, variables, database seed, first admin login, backup, checks after launch, rollback
+- [ ] Health check at `/api/health`
+- [ ] Notes for the deployer: back up the database first, switch the domain, submit the sitemap to Search Console, retire the old Render backend
+
+**Done when:** a fresh clone can be set up and run using only `DEPLOYMENT.md`.
 
 ## 4. Working rules
 
 - One branch per phase, merged when its "done when" is met.
 - Development never uses the live database. The current `.env` points to Atlas, so a separate local database comes first.
-- No production deploy, data change or domain switch without explicit approval.
+- We do not deploy, change live data or touch the domain. The handover covers what the deployer needs.
 
 ## 5. Content decisions
 
 Confirmed by the owner on 16 December 2026:
 
+- **Confirmed true and kept:** ISO 9001 certified, MCA authorised, zero rejection rate, same-day and 2-hour response, registrations started within 24 hours, and CA, CS and attorneys on the team.
 - **Founded in 2016.** Replaces every "2014", "2022", "10+ years" and "20+ years".
 - **The site's numbers are invented and must go.** None of them are carried into the new site:
 
@@ -201,21 +206,22 @@ Confirmed by the owner on 16 December 2026:
 | 20+ and 10+ years | Hero, About, Why Choose Us | "Since 2016" |
 | 50+ experts, 50+ services | About, About page | The 12 services actually listed |
 | 4.9/5 from 800+ reviews | Why Choose Us | Real Google rating |
+| 48 hrs average processing | Hero | Removed: the services list says 5 to 7 days |
+| "Thousands of founders" | Process | Removed |
 
 - **Google reviews.** The listing showed **4.8 stars from 111 reviews** on 16 December 2026.
   - Rating, count and up to five reviews (Google's limit) come from the official Google Places API, credited and linked to Google. This needs an API key from the owner's Google Cloud account.
   - Until the key exists, show the rating and count with a link to the listing. Review text is not scraped.
   - At least one review on the listing describes product photography, so the owner can hide a review from the site.
   - Ratings stay out of structured data: Google does not show stars for a business's reviews on its own site.
-- **Enquiry alerts** go to the address already on the site. Assumed to be `info@tatvaconsultancy.in`; it is one setting, so easy to change.
+- **Enquiry alerts** go to the address already on the site. `info@tatvaconsultancy.in`, kept as one setting.
 
 ## 6. Still needed
 
 None of these block Phase 1.
 
-1. **Other claims to confirm or drop:** "ISO 9001 Certified", "MCA Authorized", "Zero Rejection Rate", "Same-Day Response", "reach you within 2 hours", "initiated within 24 hours", and CA, CS and attorneys on the team. Left out of the new site until confirmed.
-2. **"Track your application in real time through our portal"** is removed, because no such portal exists in this project.
+1. **"Track your application in real time through our portal"** is removed, because no such portal exists in this project.
+2. **Processing times.** The old homepage and service pages disagreed: company registration (5 to 7 or 15 to 20 days), Startup India (3 to 5 or 10 to 20 days) and ISO (7 to 15 days or 2 to 6 months). The longer figure is used until confirmed.
 3. **MSME limits and other regulated facts** checked before republishing.
 4. **Render logs**, to find out why the live backend is not responding and since when visits have been missing.
 5. **Google Places API key** for live reviews.
-6. **Access:** Netlify, the domain, Atlas and Google Search Console, needed by Phase 8.

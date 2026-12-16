@@ -1,25 +1,41 @@
-# Business Consultancy Website Design
+# Tatva Consultancy website
 
-A modern business consultancy website designed and developed as part of my freelance work.
+The website for [Tatva Consultancy](https://tatvaconsultancy.in/), Ahmedabad. Built with Next.js, TypeScript, Tailwind CSS and MongoDB.
 
-**Live Website:** https://tatvaconsultancy.in/
+## Run it locally
 
-## Getting Started
-
-### Install Dependencies
+You need Node.js 20.9 or newer.
 
 ```bash
 npm install
+cp .env.example .env.local
+npm run db:dev     # local MongoDB; leave it running and open a second terminal
+npm run seed       # loads the 12 starter services
+npm run dev        # http://localhost:3000
 ```
 
-### Run the Development Server
+The first `db:dev` downloads a MongoDB program for your system. If you skip the database, remove `MONGODB_URI` from `.env.local` and the site shows its starter content.
 
-```bash
-npm run dev
-```
+## Commands
 
-The application will start in development mode. Open the local URL shown in your terminal to view the project.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` then `npm start` | Production build and server |
+| `npm run typecheck` | TypeScript checks |
+| `npm run lint` | Code style checks |
+| `npm run seed` | Adds missing starter services, and never changes existing ones |
+| `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits** |
 
-## About
+## Where things are
 
-This project showcases a professional business consultancy website built for a freelance client, focusing on a clean UI, responsive design, and a seamless user experience.
+| Path | Contents |
+|---|---|
+| `src/lib/site.ts` | Phone, email, address, Google rating and other business facts |
+| `src/content/` | Starter services, client letters and client logos |
+| `src/lib/service-schema.ts` | What a service contains, and its validation |
+| `src/app/(site)/` | Public pages |
+| `src/components/site/` | Page sections and shared parts |
+| `admin-backend/` | The previous Express backend, kept for reference until its features are moved |
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.
