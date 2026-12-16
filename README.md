@@ -1,0 +1,25 @@
+# Business Consultancy Website Design
+
+A modern business consultancy website designed and developed as part of my freelance work.
+
+**Live Website:** https://tatvaconsultancy.in/
+
+## Getting Started
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Run the Development Server
+
+```bash
+npm run dev
+```
+
+The application will start in development mode. Open the local URL shown in your terminal to view the project.
+
+## About
+
+This project showcases a professional business consultancy website built for a freelance client, focusing on a clean UI, responsive design, and a seamless user experience.

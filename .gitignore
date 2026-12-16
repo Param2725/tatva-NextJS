@@ -1,0 +1,38 @@
+.DS_*
+*.log
+logs
+**/*.backup.*
+**/*.back.*
+
+node_modules
+bower_components
+
+*.sublime*
+
+psd
+thumb
+sketch
+
+.env
+
+# Admin backend
+admin-backend/.env
+admin-backend/node_modules
+
+# End of https://mrkandreev.name/snippets/gitignore-generator/#react
+
+# Build output
+dist
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files (examples are safe to commit)
+.env*
+!.env.example
+
+# Hosting
+.netlify
+.vercel
