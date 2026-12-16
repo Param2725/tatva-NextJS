@@ -1,0 +1,195 @@
+# Tatva Consultancy: Next.js migration and new features
+
+Written 16 December 2026, from a read of the full codebase and the live site.
+Each phase ends in a working, committed state. Tick items off as they land.
+
+## 1. What is there today
+
+| Area | Current state |
+|---|---|
+| Public site | Vite + React 18 single-page app, 14 routes, hosted on Netlify |
+| Backend | Separate Express app in `admin-backend/`, live site points to `tatva-consultancy.onrender.com` |
+| Database | MongoDB Atlas, one collection (`visits`) |
+| Admin | Login, traffic dashboard, live visitor list, CSV/PDF export |
+
+### Problems found
+
+**SEO**
+- Every URL returns the same 517-byte empty page with the same title. Content only exists after JavaScript runs.
+- No meta descriptions, canonical URLs, social previews or structured data.
+- `/sitemap.xml` and `/robots.txt` return the HTML page, because the files do not exist.
+- Unknown URLs return status 200 instead of 404.
+- Header, footer and service cards navigate with `<button>` clicks, so crawlers find no links to the service pages.
+- Four desktop carousel images are about 1.2 MB each.
+
+**Enquiries**
+- All 12 service pages have a form whose submit handler only calls `preventDefault()`. Nothing is sent, and the visitor gets no message.
+- The homepage form stores nothing. It opens WhatsApp after a delay (which some browsers block as a popup) and shows success either way. If the visitor does not press send in WhatsApp, the lead is lost.
+
+**Dashboard accuracy**
+- The chart groups days in UTC, so visits from midnight to 5:30 AM India time land on the previous day.
+- Today's partial count is compared with all of yesterday, so it looks like a drop every morning.
+- "Unique visitors" counts IP addresses. People sharing a mobile network or office count as one.
+- Bots and the admin's own visits are counted.
+- Visit time comes from the visitor's device clock.
+- The original referrer is repeated on every page of a visit, which inflates sources.
+- City lookup depends on a rate-limited free service, then falls back to "Unknown".
+- Failed refreshes are hidden, so old numbers look current.
+- It reports traffic only. It says nothing about enquiries, which is what the business needs.
+
+**Security**
+- The admin password is stored and compared as plain text, with no limit on login attempts.
+- IPv6 addresses are shown unmasked in the live list.
+
+## 2. Target design
+
+One Next.js app replaces both the Vite site and the Express backend.
+
+| Concern | Choice | Reason |
+|---|---|---|
+| Framework | Next.js 16 App Router, React 19, TypeScript strict | Real HTML per URL |
+| Styling | Tailwind 4 with named design tokens | Already in use; replaces hundreds of inline colours |
+| Database | Existing MongoDB Atlas through Mongoose | Keeps visit history |
+| Public pages | Pre-rendered, refreshed when admin saves | Fast, and edits appear without a redeploy |
+| Admin auth | Hashed password, signed httpOnly cookie, login rate limit | Same origin, no cross-site cookies |
+| Blog editor | Tiptap, HTML sanitised on the server | Headings, lists, links, images, tables |
+| Image uploads | Resized to WebP, stored in MongoDB, served from a cached route | No extra account, works on any host |
+| Hosting | Stay on Netlify, retire Render after launch | Domain is already there |
+
+Unused packages (MUI, Emotion, react-dnd, react-slick and others) and the unused 46-file UI kit are dropped. Today the app really uses only React, the router, `lucide-react` and `recharts`.
+
+### Structure
+
+```
+src/app/(site)/            home, about-us, contact, services, services/[slug], blogs, blogs/[slug]
+src/app/admin/login/
+src/app/admin/(panel)/     overview, enquiries, services, blogs, visitors
+src/app/api/               track, enquiries, media, admin export
+src/app/sitemap.ts  robots.ts  not-found.tsx
+src/components/            site/, admin/, shared/
+src/lib/                   db, auth, analytics, seo, validation
+src/models/                Visit, Enquiry, Service, Post, Media, Redirect
+scripts/seed-services.ts   loads the current 12 services
+```
+
+### Data
+
+- **Service**: title, slug, short description, icon, features, timeline, price label, order, status (draft, published, archived), SEO title and description, and ordered content sections.
+- **Service sections**: text, card grid, steps, table, checklist, two-column, FAQ. These cover every layout on the current 12 pages, including the ISO comparison table and MSME classification.
+- **Post**: title, slug, excerpt, cover and alt text, body, category, tags, author, status, published date, SEO fields.
+- **Enquiry**: name, phone, email, service, message, source page, referrer, status (new, contacted, in progress, won, lost), notes, timestamps.
+- **Visit**: existing fields stay. Adds anonymous visitor ID, session ID, traffic source and a bot flag.
+- **Redirect**: old path to new path, written automatically when a slug changes.
+
+## 3. Phases
+
+### Phase 0. Repository
+- [x] Git repo with the original project as the first commit, tagged `vite-original`
+- [x] Secrets and build output excluded
+
+### Phase 1. Next.js foundation and page migration
+- [ ] Next.js app at the project root; old Vite files removed once each page is ported
+- [ ] Shared layout, header, footer, floating button, using real links
+- [ ] Home and About ported, keeping every existing URL and `/#section` anchor
+- [ ] Service model, seed script, one `services/[slug]` template replacing 12 near-duplicate files
+- [ ] New `/services` and `/contact` pages
+- [ ] Copyright set to 2026 and then derived from the current year, so it never goes stale
+
+**Done when:** all 14 existing URLs return full HTML, and a text comparison against the old pages shows no lost content.
+
+### Phase 2. SEO
+- [ ] Unique title, description, canonical and social preview per page
+- [ ] `sitemap.xml` and `robots.txt`, generated from published content
+- [ ] Structured data: ProfessionalService, Service, BreadcrumbList, BlogPosting
+- [ ] Real 404s, permanent redirects for changed slugs, `/admin` set to noindex
+- [ ] Optimised images and a self-hosted font
+
+**Done when:** every page passes with JavaScript disabled, structured data validates, and Lighthouse mobile scores at least 90 for performance and 95 for SEO.
+
+### Phase 3. Enquiries that arrive
+- [ ] Service page form saves the enquiry as soon as the visitor presses send
+- [ ] Visitor then lands on `/contact` with name, email, phone and service filled in, to add a message and confirm
+- [ ] Confirming updates the same enquiry, so there are no duplicates, and leaving early still keeps the lead
+- [ ] Personal details pass through session storage, never the URL
+- [ ] WhatsApp becomes a clear button after saving, not an automatic popup
+- [ ] Success appears only once saved; errors keep what was typed and offer phone and WhatsApp
+- [ ] Server validation, hidden spam trap, rate limit
+- [ ] Optional email alert for each new enquiry, off until email credentials are supplied
+
+**Done when:** a submission from each of the 12 services appears in admin with the right service.
+
+### Phase 4. Admin foundation and service management
+- [ ] New admin shell, secure login, and a permission check in every server action
+- [ ] Service list: search, filter, reorder, publish or unpublish
+- [ ] Add and edit with section builder, SEO fields, unsaved-change warning and preview
+- [ ] Delete moves to archive with restore; permanent delete needs a second confirmation
+- [ ] Header, footer, homepage, contact dropdown and sitemap all read from this one list
+
+**Done when:** a new service added in admin appears everywhere on the site without a deploy.
+
+### Phase 5. Blogs
+- [ ] `/blogs` with categories and pagination, `/blogs/[slug]` with related posts and a link to a relevant service
+- [ ] Admin list, create, edit, preview, publish, unpublish, delete
+- [ ] Cover and inline image upload with required alt text
+- [ ] Blog link in the navigation, posts in the sitemap, RSS feed
+
+**Done when:** create, edit, publish and delete all work end to end, and drafts are not reachable publicly.
+
+### Phase 6. Dashboard
+Overview, in the order an owner needs it:
+- [ ] **Needs attention:** new enquiries not yet contacted, oldest first, with call and WhatsApp buttons
+- [ ] **Key numbers:** enquiries, visitors, enquiry rate, won; each compared with an equal previous period
+- [ ] **Trend:** visitors and enquiries over time, with today, 7, 30, 90 day and custom ranges
+- [ ] **By service:** views, enquiries and enquiry rate, to show which services sell
+- [ ] **Sources, pages, cities, devices:** clicking any row filters the whole dashboard
+- [ ] Enquiries inbox with search, status, notes and CSV export
+- [ ] Live visitors and CSV/PDF export kept, both following the selected range
+
+Accuracy rules:
+- [ ] All days use India time; "today so far" compares with yesterday up to the same hour
+- [ ] Server clock, bot filtering, and admin visits excluded
+- [ ] Visitors counted by anonymous ID; sessions end after 30 minutes idle
+- [ ] City from the host's location data, with "Unknown" shown as unknown
+- [ ] Last-updated time always visible, and failed refreshes say so
+- [ ] Every metric has a short definition, and tests with known data check every figure
+
+Limit to expect: old visits can be regrouped into India time, but they hold no visitor ID or full browser string. Visitor counts are fully accurate only from launch, so the dashboard marks that date.
+
+**Done when:** figures match direct database counts for the same range.
+
+### Phase 7. UI polish
+- [ ] Write `DESIGN.md` from the current look first (navy, blue, orange), then critique and refine
+- [ ] Remove label pills above headings, badge pills on cards, and the orange dashes under headings
+- [ ] Rewrite the long dashes out of site copy; number ranges become "5 to 7 working days"
+- [ ] Left-align long text (it is justified now, which leaves uneven gaps)
+- [ ] Less repetition: fewer identical centred card grids, no glow blobs, no auto-rotating service list
+- [ ] All services visible at once instead of paged every 5 seconds
+- [ ] Keyboard access, focus states, contrast and reduced motion
+- [ ] Checked at 375, 768 and 1440 px, then reviewed against web interface guidelines
+
+Tokens and shared components are set up in Phase 1, so this phase refines rather than rebuilds.
+
+### Phase 8. Launch
+- [ ] Full test pass: build, types, unit tests, forms, admin, links
+- [ ] Preview deployment reviewed and approved
+- [ ] Database backup, then service seed on production
+- [ ] New admin password and signing secrets set at the host
+- [ ] Domain switched; old deployment kept for instant rollback
+- [ ] Sitemap submitted to Google Search Console; indexing watched for two weeks
+- [ ] Render backend retired after one stable week
+
+## 4. Working rules
+
+- One branch per phase, merged when its "done when" is met.
+- Development never uses the live database. The current `.env` points to Atlas, so a separate local database comes first.
+- No production deploy, data change or domain switch without explicit approval.
+
+## 5. Needed from the client
+
+None of these block Phase 1.
+
+1. **Conflicting claims.** The site says established 2022, 10+ years and 20+ years. It also says 5,000+, 1000+ and 500+ clients. Which are right?
+2. **Google rating.** "4.9/5, based on 800+ reviews" needs confirming. It stays out of structured data until then, because Google penalises unverified ratings.
+3. **MSME limits and other regulated facts** should be checked by the client before republishing.
+4. **Email alerts:** which address should receive new enquiries?
+5. **Access:** Netlify, the domain, Atlas and Google Search Console, needed by Phase 8.
