@@ -36,4 +36,4 @@ Seed before building, because the build saves the pages it finds in the database
 ## Good to know
 
 - Pages are pre-rendered and refreshed at most once an hour.
-- Without `MONGODB_URI`, a build uses the starter content. The running production server then reports an error instead of hiding the problem.
+- Without `MONGODB_URI`, a build uses the starter content. The production server still needs it: without it, page refreshes fail with an error in the server log, and visitors keep seeing the starter content.
