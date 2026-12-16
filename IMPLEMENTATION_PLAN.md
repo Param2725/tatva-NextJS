@@ -94,9 +94,11 @@ scripts/seed-services.ts   loads the current 12 services
 - [ ] Home and About ported, keeping every existing URL and `/#section` anchor
 - [ ] Service model, seed script, one `services/[slug]` template replacing 12 near-duplicate files
 - [ ] New `/services` and `/contact` pages
+- [ ] Invented numbers and unconfirmed claims replaced as listed in section 5
+- [ ] Google rating and reviews block
 - [ ] Copyright set to 2026 and then derived from the current year, so it never goes stale
 
-**Done when:** all 14 existing URLs return full HTML, and a text comparison against the old pages shows no lost content.
+**Done when:** all 14 existing URLs return full HTML, and a text comparison against the old pages shows no lost content apart from the claims removed on purpose.
 
 ### Phase 2. SEO
 - [ ] Unique title, description, canonical and social preview per page
@@ -185,13 +187,35 @@ Tokens and shared components are set up in Phase 1, so this phase refines rather
 - Development never uses the live database. The current `.env` points to Atlas, so a separate local database comes first.
 - No production deploy, data change or domain switch without explicit approval.
 
-## 5. Needed from the client
+## 5. Content decisions
+
+Confirmed by the owner on 16 December 2026:
+
+- **Founded in 2016.** Replaces every "2014", "2022", "10+ years" and "20+ years".
+- **The site's numbers are invented and must go.** None of them are carried into the new site:
+
+| Claim | Where | Replacement |
+|---|---|---|
+| 5,000+, 1000+, 500+ businesses or clients | Hero, About, Why Choose Us, About page | Removed |
+| 98% client satisfaction | Hero | Real Google rating |
+| 20+ and 10+ years | Hero, About, Why Choose Us | "Since 2016" |
+| 50+ experts, 50+ services | About, About page | The 12 services actually listed |
+| 4.9/5 from 800+ reviews | Why Choose Us | Real Google rating |
+
+- **Google reviews.** The listing showed **4.8 stars from 111 reviews** on 16 December 2026.
+  - Rating, count and up to five reviews (Google's limit) come from the official Google Places API, credited and linked to Google. This needs an API key from the owner's Google Cloud account.
+  - Until the key exists, show the rating and count with a link to the listing. Review text is not scraped.
+  - At least one review on the listing describes product photography, so the owner can hide a review from the site.
+  - Ratings stay out of structured data: Google does not show stars for a business's reviews on its own site.
+- **Enquiry alerts** go to the address already on the site. Assumed to be `info@tatvaconsultancy.in`; it is one setting, so easy to change.
+
+## 6. Still needed
 
 None of these block Phase 1.
 
-1. **Conflicting claims.** The site says established 2022, 10+ years and 20+ years. It also says 5,000+, 1000+ and 500+ clients. Which are right?
-2. **Google rating.** "4.9/5, based on 800+ reviews" needs confirming. It stays out of structured data until then, because Google penalises unverified ratings.
-3. **MSME limits and other regulated facts** should be checked by the client before republishing.
-4. **Email alerts:** which address should receive new enquiries?
-5. **Render logs**, to find out why the live backend is not responding and since when visits have been missing.
+1. **Other claims to confirm or drop:** "ISO 9001 Certified", "MCA Authorized", "Zero Rejection Rate", "Same-Day Response", "reach you within 2 hours", "initiated within 24 hours", and CA, CS and attorneys on the team. Left out of the new site until confirmed.
+2. **"Track your application in real time through our portal"** is removed, because no such portal exists in this project.
+3. **MSME limits and other regulated facts** checked before republishing.
+4. **Render logs**, to find out why the live backend is not responding and since when visits have been missing.
+5. **Google Places API key** for live reviews.
 6. **Access:** Netlify, the domain, Atlas and Google Search Console, needed by Phase 8.
