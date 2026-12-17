@@ -19,7 +19,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbData("Services", "/services")} />
+      <JsonLd data={breadcrumbData({ name: "Services", path: "/services" })} />
       <PageHero
         title="Our Services"
         intro="Registration, certification and government approvals for startups and industries."

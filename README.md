@@ -36,8 +36,10 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/lib/site.ts` | Phone, email, address, Google rating and other business facts |
 | `src/content/` | Starter services, client letters and client logos |
 | `src/lib/service-schema.ts` | What a service contains, and its validation |
+| `src/lib/post-schema.ts`, `post-body.ts` | What a blog post and its text may contain |
+| `src/lib/media.ts` | Shrinks and stores the pictures in blog posts |
 | `src/lib/seo.ts` | Page titles, descriptions and social previews |
-| `src/lib/structured-data.ts` | Business, service and breadcrumb data for search engines |
+| `src/lib/structured-data.ts` | Business, service, blog post and breadcrumb data for search engines |
 | `src/lib/redirects.ts` | Sends old addresses to new ones, or shows the 404 page |
 | `src/app/social/` | Draws the preview pictures shown when a page is shared |
 | `src/lib/enquiry-fields.ts` | Phone and email rules shared by the enquiry forms |
@@ -46,8 +48,8 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/app/admin/` | Admin pages, and the actions that save changes |
 | `src/app/api/` | Endpoints, such as the one that opens WhatsApp when JavaScript has not loaded |
 | `src/components/site/` | Page sections and shared parts |
-| `src/components/admin/` | Admin screens, including the service editor |
-| `src/lib/admin/` | Sign-in, and loading and checking services for the admin |
+| `src/components/admin/` | Admin screens, including the service and post editors |
+| `src/lib/admin/` | Sign-in, and loading and checking services and posts for the admin |
 | `admin-backend/` | The previous Express backend, kept for reference until its features are moved |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.

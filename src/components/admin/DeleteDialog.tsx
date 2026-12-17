@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
-import { deleteService } from "@/app/admin/(panel)/services/actions";
 import { buttons, inputClass } from "@/components/admin/styles";
-import type { ServiceRow } from "@/lib/admin/services";
+import type { ActionResult } from "@/lib/admin/action";
 
 type Props = {
-  service: ServiceRow;
-  /** Receives a message once the service has been deleted. */
+  name: string;
+  /** Deletes the item. Receives the name as typed, which the server checks again. */
+  onDelete: (typedName: string) => Promise<ActionResult>;
+  /** Receives a message once the item has been deleted. */
   onClose: (message?: string) => void;
 };
 
-/** Asks for the service name to be typed, because deleting cannot be undone. */
-export function DeleteServiceDialog({ service, onClose }: Props) {
+/** Asks for the name to be typed, because deleting cannot be undone. */
+export function DeleteDialog({ name, onDelete, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [typed, setTyped] = useState("");
   const [error, setError] = useState("");
@@ -23,8 +24,8 @@ export function DeleteServiceDialog({ service, onClose }: Props) {
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const result = await deleteService(service.id, typed).catch(() => null);
-      if (result?.ok) onClose(`${service.name} was deleted.`);
+      const result = await onDelete(typed).catch(() => null);
+      if (result?.ok) onClose(`${name} was deleted.`);
       else setError(result?.message ?? "Nothing was deleted. Check your internet connection.");
     });
   }
@@ -38,17 +39,17 @@ export function DeleteServiceDialog({ service, onClose }: Props) {
     >
       <form onSubmit={handleSubmit}>
         <h2 id="delete-title" className="mb-2 text-lg font-bold break-words text-navy">
-          Delete {service.name}?
+          Delete {name}?
         </h2>
         <p className="mb-5 text-sm leading-relaxed text-gray-700">
           Its page text will be gone for good. This cannot be undone.
         </p>
         <label htmlFor="delete-name" className="mb-1.5 block text-sm text-gray-800">
-          Type <strong className="select-all">{service.name}</strong> to confirm
+          Type <strong className="break-words select-all">{name}</strong> to confirm
         </label>
         <input
           id="delete-name"
-          name="service-name"
+          name="typed-name"
           value={typed}
           onChange={(event) => setTyped(event.target.value)}
           autoComplete="off"
@@ -64,7 +65,7 @@ export function DeleteServiceDialog({ service, onClose }: Props) {
           <button type="button" onClick={() => onClose()} className={buttons.secondary}>
             Cancel
           </button>
-          <button type="submit" disabled={isPending || typed.trim() !== service.name} className={buttons.danger}>
+          <button type="submit" disabled={isPending || typed.trim() !== name} className={buttons.danger}>
             {isPending ? "Deleting…" : "Delete for Good"}
           </button>
         </div>

@@ -28,6 +28,12 @@ Inter throughout. Section headings are navy, bold or extra bold, and centred abo
 - Page banner: navy to deep blue gradient with a faint dot pattern (`PageHero.tsx`).
 - Icons: Lucide, usually in a tinted rounded square.
 
+## Blog posts
+
+- Text is left aligned, in the `.article` styles of `globals.css`. The admin editor uses the same ones, so writing looks like the finished page.
+- Posts without a cover show the navy dot pattern of the page banner.
+- Categories are plain links with an orange underline on the current one, never pills.
+
 ## Admin
 
 The admin uses the same colours and type, but is quieter, because people work in it. Shared button, input and status styles are in `src/components/admin/styles.ts`.

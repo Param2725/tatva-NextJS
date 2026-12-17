@@ -4,7 +4,7 @@ import { Bold, List } from "lucide-react";
 import { createContext, useContext, useId, useRef, useState, type ReactNode } from "react";
 import { buttons, inputClass } from "@/components/admin/styles";
 import { ServiceIcon, serviceIcons } from "@/components/site/ServiceIcon";
-import type { Issues } from "@/lib/admin/check-service";
+import type { Issues } from "@/lib/admin/issues";
 
 /** What still needs attention, so each field can show its own message. */
 export const IssuesContext = createContext<Issues>({});
@@ -62,7 +62,13 @@ export function GroupIssue({ path }: { path: string }) {
   ) : null;
 }
 
-export function TextField({ label, path, value, onChange, hint, prefix }: Base<string> & { prefix?: string }) {
+type TextFieldProps = Base<string> & {
+  prefix?: string;
+  /** Offered while typing. Other text is allowed too. */
+  suggestions?: string[];
+};
+
+export function TextField({ label, path, value, onChange, hint, prefix, suggestions }: TextFieldProps) {
   const { issue, props } = useField(path, hint);
   const input = (
     <input
@@ -70,6 +76,7 @@ export function TextField({ label, path, value, onChange, hint, prefix }: Base<s
       value={value}
       onChange={(event) => onChange(event.target.value)}
       autoComplete="off"
+      list={suggestions ? `${props.id}-list` : undefined}
       className={`${inputClass} ${prefix ? "min-w-0 rounded-l-none" : ""}`}
     />
   );
@@ -86,6 +93,13 @@ export function TextField({ label, path, value, onChange, hint, prefix }: Base<s
       ) : (
         input
       )}
+      {suggestions ? (
+        <datalist id={`${props.id}-list`}>
+          {suggestions.map((suggestion) => (
+            <option key={suggestion} value={suggestion} />
+          ))}
+        </datalist>
+      ) : null}
     </FieldShell>
   );
 }

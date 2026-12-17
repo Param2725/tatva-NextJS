@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ServiceBody, ServiceTop } from "@/components/site/ServiceView";
 import { redirectOrNotFound } from "@/lib/redirects";
-import { serviceMetadata } from "@/lib/seo";
+import { missingPage, serviceMetadata } from "@/lib/seo";
 import { getService, getServices } from "@/lib/services";
 import { breadcrumbData, serviceData } from "@/lib/structured-data";
 
@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getService((await params).slug);
-  return service ? serviceMetadata(service) : {};
+  return service ? serviceMetadata(service) : missingPage;
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -24,7 +24,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={[serviceData(service), breadcrumbData(service.name, `/services/${service.slug}`)]} />
+      <JsonLd data={[serviceData(service), breadcrumbData({ name: service.name, path: `/services/${service.slug}` })]} />
       <ServiceTop service={service} />
       <ServiceBody service={service} />
     </>

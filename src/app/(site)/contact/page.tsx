@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default async function ContactPage() {
   return (
     <>
-      <JsonLd data={[businessData(), breadcrumbData("Contact Us", "/contact")]} />
+      <JsonLd data={[businessData(), breadcrumbData({ name: "Contact Us", path: "/contact" })]} />
       <PageHero
         title="Contact Us"
         intro="Call, write, or send us your details. We reply to every enquiry the same day."

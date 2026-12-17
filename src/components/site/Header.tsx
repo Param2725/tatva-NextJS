@@ -11,6 +11,7 @@ const links = [
   { label: "About Us", href: "/about-us" },
   { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -43,7 +44,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md border-b-2 border-transparent px-4 py-2 text-sm font-medium text-white/85 transition-colors duration-200 hover:border-orange hover:bg-white/8 hover:text-aqua"
+              className="rounded-md border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap text-white/85 transition-colors duration-200 hover:border-orange hover:bg-white/8 hover:text-aqua xl:px-4"
             >
               {link.label}
             </Link>
@@ -53,14 +54,16 @@ export function Header() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href={site.phone.href}
-            className="flex items-center gap-2 rounded-md px-3 py-2 text-[13px] font-semibold text-aqua transition-colors duration-200 hover:bg-aqua/10"
+            aria-label={`Call ${site.phone.display}`}
+            className="flex items-center gap-2 rounded-md px-3 py-2 text-[13px] whitespace-nowrap font-semibold text-aqua transition-colors duration-200 hover:bg-aqua/10"
           >
             <Phone size={14} aria-hidden />
-            {site.phone.display}
+            {/* The menu needs this space on small laptops. */}
+            <span className="hidden xl:inline">{site.phone.display}</span>
           </a>
           <Link
             href="/#contact"
-            className="rounded-lg bg-orange px-5 py-2 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(247,127,0,0.4)] transition duration-200 hover:-translate-y-px hover:bg-orange-deep"
+            className="rounded-lg bg-orange px-5 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-[0_2px_8px_rgba(247,127,0,0.4)] transition duration-200 hover:-translate-y-px hover:bg-orange-deep"
           >
             Get Free Consultation
           </Link>
