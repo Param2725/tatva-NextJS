@@ -30,7 +30,13 @@ export const getServices = cache(async (): Promise<Service[]> => {
 
   await connectDb();
   const docs = await ServiceModel.find({ status: "published" }).sort({ order: 1, name: 1 }).lean();
-  return docs.map((doc) => serviceSchema.parse(doc));
+  return docs.flatMap((doc) => {
+    const service = serviceSchema.safeParse(doc);
+    if (service.success) return service.data;
+    // Leave out the faulty one, so it cannot take the rest of the site down.
+    console.error(`Service "${doc.slug}" is not shown because it is incomplete:`, service.error.issues);
+    return [];
+  });
 });
 
 export async function getService(slug: string): Promise<Service | undefined> {

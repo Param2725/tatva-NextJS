@@ -128,6 +128,11 @@ The design is the original one, as the owner asked: same colours, text colours, 
 Enquiries caught by the spam trap are saved and marked `isSpam`, with no email, so a real one is never lost. Those sent from a service page but not finished on the contact form have `confirmed: false`. The inbox should show both. Alert emails were tested against a local stand-in, not a real mail account.
 
 ### Phase 4. Admin foundation and service management
+
+> **Status, 17 December 2026:** built and tested on the local database. Still to do:
+> compare the editor preview with the live page for all 12 services, check the editor at
+> 375 and 768 px, run the interface guidelines check, and update DESIGN.md and DEPLOYMENT.md.
+> Create an admin account with `npm run admin -- <username>`.
 - [ ] New admin shell, secure login, and a permission check in every server action
 - [ ] Service list: search, filter, reorder, publish or unpublish
 - [ ] Add and edit with section builder, SEO fields, unsaved-change warning and preview

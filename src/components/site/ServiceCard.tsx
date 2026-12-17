@@ -25,8 +25,8 @@ export function ServiceCard({ service, headingLevel: Heading = "h3" }: Props) {
         <Heading className="mb-2 text-[17px] leading-[1.3] font-bold text-navy uppercase">{service.name}</Heading>
         <p className="mb-4 text-[13.5px] leading-[1.65] text-gray-600">{service.summary}</p>
         <ul className="mb-5 space-y-1.5">
-          {service.features.map((feature) => (
-            <li key={feature} className="flex items-center gap-2 text-[12.5px] font-medium text-gray-700">
+          {service.features.map((feature, index) => (
+            <li key={index} className="flex items-center gap-2 text-[12.5px] font-medium text-gray-700">
               <span className="size-1.5 shrink-0 rounded-full bg-orange" aria-hidden />
               {feature}
             </li>

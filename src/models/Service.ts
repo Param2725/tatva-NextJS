@@ -5,10 +5,10 @@ const serviceMongoSchema = new Schema<Service>(
   {
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true },
     name: { type: String, required: true, trim: true },
-    title: { type: String, required: true, trim: true },
+    title: { type: String, default: "", trim: true },
     tagline: { type: String, default: "" },
     icon: { type: String, default: "file-text" },
-    summary: { type: String, required: true },
+    summary: { type: String, default: "" },
     features: { type: [String], default: [] },
     priceLabel: { type: String, default: "" },
     order: { type: Number, default: 0 },

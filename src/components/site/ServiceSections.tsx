@@ -45,7 +45,7 @@ function Steps({ section, surface }: { section: SectionOf<"steps">; surface: str
       <ol className={listClass}>
         {section.items.map((item, index) => (
           <li
-            key={item.title}
+            key={index}
             className={`relative rounded-2xl border border-gray-100 p-6 shadow-sm ${surface} ${
               isGrid ? "" : "w-[calc(33.333%-22px)] min-w-[280px]"
             }`}
@@ -88,8 +88,8 @@ function Table({ section }: { section: SectionOf<"table"> }) {
         <table className="w-full min-w-[32rem] text-left text-sm">
           <thead>
             <tr className="bg-linear-135 from-navy to-blue-deep">
-              {section.columns.map((column) => (
-                <th key={column} scope="col" className="px-6 py-4 font-bold text-white">
+              {section.columns.map((column, index) => (
+                <th key={index} scope="col" className="px-6 py-4 font-bold text-white">
                   {column}
                 </th>
               ))}
@@ -155,9 +155,9 @@ function Split({ section, surface }: { section: SectionOf<"split">; surface: str
               </p>
             ) : (
               <ul key={index} className="space-y-4">
-                {block.items.map((item) => (
+                {block.items.map((item, index) => (
                   <li
-                    key={item}
+                    key={index}
                     className={`flex items-start gap-4 rounded-xl border border-gray-100 p-4 font-medium text-gray-700 shadow-sm ${surface}`}
                   >
                     <CircleCheck size={20} className="mt-0.5 shrink-0 text-aqua" aria-hidden />
@@ -188,8 +188,8 @@ function Split({ section, surface }: { section: SectionOf<"split">; surface: str
           ) : null}
           {section.asidePoints ? (
             <ul className={section.asideBody ? "space-y-3" : "space-y-4"}>
-              {section.asidePoints.map((point) => (
-                <AsidePoint key={point} point={point} />
+              {section.asidePoints.map((point, index) => (
+                <AsidePoint key={index} point={point} />
               ))}
             </ul>
           ) : null}
@@ -208,9 +208,9 @@ function Faq({ section }: { section: SectionOf<"faq"> }) {
         {section.intro ? <p className="text-lg text-gray-600">{section.intro}</p> : null}
       </div>
       <div className="space-y-4">
-        {section.items.map((item) => (
+        {section.items.map((item, index) => (
           <details
-            key={item.question}
+            key={index}
             className="group rounded-xl border border-gray-200 bg-white transition-shadow duration-200 open:shadow-[0_4px_12px_rgba(0,0,0,0.05)]"
           >
             <summary className="flex items-center justify-between gap-4 rounded-xl px-6 py-5">
@@ -238,8 +238,8 @@ function JoinedChecklist({ section }: { section: SectionOf<"cards"> }) {
         {section.heading}
       </h3>
       <ul className="grid gap-4 sm:grid-cols-3">
-        {section.items.map((item) => (
-          <li key={item.title} className="flex items-start gap-3 rounded-xl bg-ice p-4">
+        {section.items.map((item, index) => (
+          <li key={index} className="flex items-start gap-3 rounded-xl bg-ice p-4">
             <CircleCheck size={18} className="mt-0.5 shrink-0 text-blue" aria-hidden />
             <div>
               <p className="mb-1 text-sm font-semibold text-navy">{item.title}</p>

@@ -45,8 +45,8 @@ const bodyText = "text-sm leading-relaxed text-gray-600 text-justify";
 function Ticks({ items, color }: { items: string[]; color: string }) {
   return (
     <ul className="space-y-2.5">
-      {items.map((point) => (
-        <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-gray-600">
+      {items.map((point, index) => (
+        <li key={index} className="flex items-start gap-2.5 text-sm leading-relaxed text-gray-600">
           <CircleCheck size={16} className="mt-0.5 shrink-0" style={{ color }} aria-hidden />
           <span>
             <Inline>{point}</Inline>
@@ -223,8 +223,8 @@ const layouts: Record<Exclude<CardLayout, "beside">, Layout> = {
         </div>
         <Title className="mb-6 text-xl">{item.title}</Title>
         <dl className="space-y-4">
-          {item.facts?.map((fact) => (
-            <div key={fact.label} className="rounded-lg bg-ice p-3">
+          {item.facts?.map((fact, index) => (
+            <div key={index} className="rounded-lg bg-ice p-3">
               <dt className="mb-1 text-xs font-semibold text-gray-500">{fact.label}</dt>
               <dd className="text-xl font-bold" style={{ color: item.color }}>
                 {fact.value}
@@ -332,8 +332,8 @@ const layouts: Record<Exclude<CardLayout, "beside">, Layout> = {
               </p>
             ) : null}
             <ul className="space-y-2">
-              {item.points?.map((point) => (
-                <li key={point} className="flex items-center gap-3 text-sm text-gray-700">
+              {item.points?.map((point, index) => (
+                <li key={index} className="flex items-center gap-3 text-sm text-gray-700">
                   <CircleCheck size={16} className="shrink-0" style={{ color: item.color }} aria-hidden />
                   <span>
                     <Inline>{point}</Inline>
@@ -377,9 +377,9 @@ function Beside({ section, surface }: { section: CardsSection; surface: string }
         ) : null}
       </div>
       <ul className="grid gap-6 sm:grid-cols-2">
-        {withColors(section.items).map((item) => (
+        {withColors(section.items).map((item, index) => (
           <li
-            key={item.title}
+            key={index}
             className={`rounded-2xl border border-gray-100 p-6 hover:shadow-md ${lift} ${surface}`}
           >
             <div className="mb-4 flex size-12 items-center justify-center rounded-xl" style={tint(item.color)}>
@@ -412,7 +412,7 @@ export function ServiceCards({ section, surface, heading }: { section: CardsSect
       {heading}
       <ul className={listClass}>
         {items.map((item, index) => (
-          <li key={item.title} className={itemClass}>
+          <li key={index} className={itemClass}>
             {layout.card({ item, index, surface })}
           </li>
         ))}
