@@ -11,6 +11,7 @@ npm install
 cp .env.example .env.local
 npm run db:dev     # local MongoDB; leave it running and open a second terminal
 npm run seed       # loads the 12 starter services
+npm run admin -- yourname   # an account for /admin
 npm run dev        # http://localhost:3000
 ```
 
@@ -25,6 +26,7 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `npm run typecheck` | TypeScript checks |
 | `npm run lint` | Code style checks |
 | `npm run seed` | Adds missing starter services, and never changes existing ones |
+| `npm run admin -- <username>` | Creates an admin account for `/admin`, or changes its password |
 | `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits** |
 
 ## Where things are
@@ -38,12 +40,14 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/lib/structured-data.ts` | Business, service and breadcrumb data for search engines |
 | `src/lib/redirects.ts` | Sends old addresses to new ones, or shows the 404 page |
 | `src/app/social/` | Draws the preview pictures shown when a page is shared |
-| `src/lib/enquiry-fields.ts` | Phone and email rules shared by the forms and the server |
-| `src/lib/enquiries.ts` | Saves enquiries |
-| `src/lib/enquiry-alert.ts` | Emails the office about new enquiries |
+| `src/lib/enquiry-fields.ts` | Phone and email rules shared by the enquiry forms |
+| `src/lib/enquiry-message.ts` | Writes the WhatsApp message that the contact form opens |
 | `src/app/(site)/` | Public pages |
-| `src/app/api/` | Endpoints, such as the one the forms send to |
+| `src/app/admin/` | Admin pages, and the actions that save changes |
+| `src/app/api/` | Endpoints, such as the one that opens WhatsApp when JavaScript has not loaded |
 | `src/components/site/` | Page sections and shared parts |
+| `src/components/admin/` | Admin screens, including the service editor |
+| `src/lib/admin/` | Sign-in, and loading and checking services for the admin |
 | `admin-backend/` | The previous Express backend, kept for reference until its features are moved |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.

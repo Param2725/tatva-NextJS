@@ -1,11 +1,8 @@
-/*
- * Rules shared by the enquiry forms and the server, so the server never turns
- * away something the form accepted.
- */
+/* Fields shared by the service page form and the contact form. */
 
 /** 10 to 15 digits, with spaces, brackets, plus signs and hyphens allowed. */
-export const phonePattern = "[+\\(\\)\\- ]*(?:[0-9][+\\(\\)\\- ]*){10,15}";
-export const emailPattern = "[^@\\s]+@[^@\\s]+\\.[^@\\s]+";
+const phonePattern = "[+\\(\\)\\- ]*(?:[0-9][+\\(\\)\\- ]*){10,15}";
+const emailPattern = "[^@\\s]+@[^@\\s]+\\.[^@\\s]+";
 
 export const phoneInputProps = {
   name: "phone",
@@ -30,6 +27,3 @@ export const emailInputProps = {
 
 /** Chosen when no listed service fits. */
 export const otherService = { slug: "other", name: "Other / Not Sure" };
-
-/** A field that people never see. Anything typed in it marks the enquiry as spam. */
-export const spamTrapName = "extra_details";

@@ -1,6 +1,6 @@
 # Deployment
 
-> **Not ready to launch.** The admin area and the blog are still being built. Enquiries are saved, but there is no screen to read them yet (phases 4 to 7 of the plan). Deploying now would remove the existing admin dashboard.
+> **Not ready to launch.** The admin area manages services, but the blog and the visitor dashboard are still being built. See phases 5 to 7 of the plan. Deploying now would remove the existing admin dashboard.
 
 ## Requirements
 
@@ -21,11 +21,9 @@ Optional, read when the server starts:
 
 | Variable | Purpose |
 |---|---|
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Mail account that sends an alert for each new enquiry. No alerts are sent until `SMTP_HOST` is set. The port is 587 unless set. |
-| `SMTP_FROM` | Sender address, if it differs from `SMTP_USER` |
-| `CLIENT_IP_HEADER` | Header that holds the visitor's IP address, used to limit repeated form submissions. The default is `x-forwarded-for`. Behind Cloudflare, use `cf-connecting-ip`. |
+| `CLIENT_IP_HEADER` | Header that holds the visitor's IP address, used to limit admin sign-in attempts. The default is `x-forwarded-for`. Behind Cloudflare, use `cf-connecting-ip`. |
 
-Alerts go to the `email` address in `src/lib/site.ts`.
+Enquiries go to the office on WhatsApp, at the number in `src/lib/site.ts`. The site does not store or email them.
 
 ## Steps
 
@@ -34,6 +32,7 @@ Alerts go to the `email` address in `src/lib/site.ts`.
 3. Load the services once. With `MONGODB_URI` in `.env.local`, run `npm run seed`. It never changes services that already exist. Do not pass `--overwrite` on a live database.
 4. Build with `npm run build`.
 5. Start with `npm start`. Set `PORT` if the host needs a specific port.
+6. Create the first admin account. With the live `MONGODB_URI` in `.env.local`, run `npm run admin -- <username>` and type a password of at least 12 characters. Then sign in at `/admin`. Running it again for the same name changes the password and signs that account out everywhere.
 
 Seed before building, because the build saves the pages it finds in the database.
 
@@ -42,7 +41,8 @@ Seed before building, because the build saves the pages it finds in the database
 - Open `/`, `/services` and one service page.
 - Open an address that does not exist and check that it shows the "page does not exist" screen.
 - View the page source of a service and check that its text is there, and that the canonical link uses the live domain.
-- Send a test enquiry from a service page. Check that the thank-you message appears, that the `enquiries` collection has one new record, and that the alert email arrives if mail is set up.
+- Fill in the form on a service page, then send the contact form it leads to. Check that WhatsApp opens a chat with the right number and that the message holds every detail.
+- Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
 - Open `/sitemap.xml` and `/robots.txt` and check that they use the live domain.
 - Test the home page and one service page in Google's [Rich Results Test](https://search.google.com/test/rich-results).
 - Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.

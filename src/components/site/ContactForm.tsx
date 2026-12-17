@@ -1,12 +1,11 @@
 "use client";
 
-import { CircleCheck, LoaderCircle, MessageCircle, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { SpamTrap } from "@/components/site/SpamTrap";
-import { clearEnquiryDraft, newEnquiryId, readEnquiryDraft } from "@/lib/enquiry-draft";
-import { emailInputProps, otherService, phoneInputProps, spamTrapName } from "@/lib/enquiry-fields";
-import { sendEnquiry } from "@/lib/send-enquiry";
-import { site, whatsappUrl } from "@/lib/site";
+import { readEnquiryDraft } from "@/lib/enquiry-draft";
+import { emailInputProps, otherService, phoneInputProps } from "@/lib/enquiry-fields";
+import { enquiryUrl } from "@/lib/enquiry-message";
+import { site } from "@/lib/site";
 
 type ServiceOption = { slug: string; name: string };
 
@@ -29,13 +28,11 @@ function Field({ label, name, required, children }: FieldProps) {
   );
 }
 
+/** Opens WhatsApp with the enquiry typed in. The visitor only has to press send there. */
 export function ContactForm({ services }: { services: ServiceOption[] }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const thanksRef = useRef<HTMLHeadingElement>(null);
-  // Kept until the enquiry is saved, so trying again never adds a second one.
-  const enquiryId = useRef<string>(undefined);
-  const [status, setStatus] = useState<"ready" | "sending" | "failed" | "saved">("ready");
-  const [whatsappLink, setWhatsappLink] = useState("");
+  // Set once WhatsApp has been opened, and cleared when the details change.
+  const [openedUrl, setOpenedUrl] = useState("");
 
   // Bring over the service, and any details typed on the service page.
   useEffect(() => {
@@ -48,102 +45,26 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
     }
   }, []);
 
-  // The form is replaced by a message, so move keyboard and screen reader users to it.
-  useEffect(() => {
-    if (status === "saved") thanksRef.current?.focus();
-  }, [status]);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    const url = enquiryUrl(new FormData(event.currentTarget), services);
+    setOpenedUrl(url);
 
-    const data = new FormData(event.currentTarget);
-    const value = (name: string) => String(data.get(name) ?? "").trim();
-    const details = {
-      name: value("name"),
-      phone: value("phone"),
-      email: value("email"),
-      service: value("service"),
-      message: value("message"),
-    };
-    const serviceName = services.find((item) => item.slug === details.service)?.name ?? otherService.name;
-    setWhatsappLink(
-      whatsappUrl(
-        [
-          "*Website enquiry*",
-          `*Name:* ${details.name}`,
-          `*Phone:* ${details.phone}`,
-          `*Email:* ${details.email}`,
-          `*Service:* ${serviceName}`,
-          `*Message:* ${details.message || "None"}`,
-        ].join("\n"),
-      ),
-    );
-    setStatus("sending");
-
-    const draft = readEnquiryDraft();
-    enquiryId.current ??= draft.id ?? newEnquiryId();
-    const isSaved = await sendEnquiry({
-      ...details,
-      id: enquiryId.current,
-      page: draft.page ?? window.location.pathname,
-      confirmed: true,
-      [spamTrapName]: value(spamTrapName),
-    });
-
-    if (isSaved) {
-      enquiryId.current = undefined;
-      clearEnquiryDraft();
-    }
-    setStatus(isSaved ? "saved" : "failed");
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null;
+    // Browsers inside apps such as Instagram may not open new tabs.
+    else window.location.href = url;
   }
-
-  if (status === "saved") {
-    return (
-      <div className="flex flex-col items-center py-12 text-center">
-        <span className="mb-5 flex size-16 items-center justify-center rounded-full bg-green-100">
-          <CircleCheck size={32} className="text-green-600" aria-hidden />
-        </span>
-        <h3 ref={thanksRef} tabIndex={-1} className="mb-2 text-[20px] font-extrabold text-navy outline-none">
-          Thank You!
-        </h3>
-        <p className="max-w-[360px] text-[15px] leading-[1.6] text-gray-600">
-          Your enquiry has been received. Our expert will contact you within 2 business hours.
-        </p>
-        <a
-          href={whatsappLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 flex items-center gap-2 rounded-xl bg-orange px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-orange-deep"
-        >
-          <MessageCircle size={16} aria-hidden />
-          Continue on WhatsApp
-        </a>
-        <button
-          type="button"
-          onClick={() => setStatus("ready")}
-          className="mt-3 rounded-xl bg-[#e0f2fe] px-6 py-2.5 text-sm font-semibold text-blue transition-colors hover:bg-[#bae6fd]"
-        >
-          Submit Another Enquiry
-        </button>
-      </div>
-    );
-  }
-
-  const isSending = status === "sending";
 
   return (
     <form
       ref={formRef}
       method="post"
-      action="/api/enquiries"
+      action="/api/whatsapp"
       onSubmit={handleSubmit}
-      aria-busy={isSending}
-      className="relative space-y-5"
+      onChange={() => setOpenedUrl("")}
+      className="space-y-5"
     >
-      <input type="hidden" name="confirmed" value="true" />
-      <input type="hidden" name="page" value="/contact" />
-      <SpamTrap />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field label="Full Name" name="name" required>
           <input
@@ -198,38 +119,30 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
           className="field block resize-none"
         />
       </Field>
-      {status === "failed" ? (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-[1.6] text-red-800">
-          Your enquiry was not sent. Your details are still here, so please try again. You can also{" "}
-          <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-            send it on WhatsApp
-          </a>{" "}
-          or call{" "}
-          <a href={site.phone.href} className="font-semibold whitespace-nowrap underline">
-            {site.phone.display}
-          </a>
-          .
-        </p>
-      ) : null}
       <button
         type="submit"
-        aria-disabled={isSending}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange py-3.5 text-[15px] font-bold text-white shadow-[0_4px_20px_rgba(247,127,0,0.35)] transition-colors duration-200 hover:bg-orange-deep aria-disabled:cursor-not-allowed aria-disabled:bg-gray-500 aria-disabled:shadow-none"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange py-3.5 text-[15px] font-bold text-white shadow-[0_4px_20px_rgba(247,127,0,0.35)] transition-colors duration-200 hover:bg-orange-deep"
       >
-        {isSending ? (
-          <>
-            <LoaderCircle size={16} className="animate-spin" aria-hidden />
-            Submitting…
-          </>
-        ) : (
-          <>
-            <Send size={16} aria-hidden />
-            Request Free Consultation
-          </>
-        )}
+        <Send size={16} aria-hidden />
+        Request Free Consultation
       </button>
+      <div role="status">
+        {openedUrl ? (
+          <p className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-[1.6] text-green-900">
+            <strong>Press send in WhatsApp to reach us.</strong> Your message is ready there. If WhatsApp did not open,{" "}
+            <a href={openedUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+              open it again
+            </a>{" "}
+            or call{" "}
+            <a href={site.phone.href} className="font-semibold whitespace-nowrap underline">
+              {site.phone.display}
+            </a>
+            .
+          </p>
+        ) : null}
+      </div>
       <p className="text-center text-[12px] text-gray-500">
-        We respect your data and reply within 2 business hours.
+        This opens WhatsApp with your details filled in. We reply within 2 business hours.
       </p>
     </form>
   );

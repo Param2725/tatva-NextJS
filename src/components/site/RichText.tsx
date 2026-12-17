@@ -21,17 +21,23 @@ export function Inline({ children }: { children: string }) {
 
 type Block = { type: "text"; text: string } | { type: "list"; items: string[] };
 
-/** Splits on blank lines. A block whose lines all start with "- " is a list. */
+/** A blank line starts a new paragraph. Lines starting with "- " form a list. */
 export function parseBlocks(text: string): Block[] {
-  return text
-    .split(/\n{2,}/)
-    .filter(Boolean)
-    .map((block) => {
-      const lines = block.split("\n");
-      return lines.every((line) => line.startsWith("- "))
-        ? { type: "list", items: lines.map((line) => line.slice(2)) }
-        : { type: "text", text: block };
-    });
+  const blocks: Block[] = [];
+  let open: Block | undefined;
+  for (const line of text.split("\n")) {
+    if (!line.trim()) {
+      open = undefined;
+    } else if (line.startsWith("- ")) {
+      if (open?.type !== "list") blocks.push((open = { type: "list", items: [] }));
+      open.items.push(line.slice(2));
+    } else if (open?.type === "text") {
+      open.text += `\n${line}`;
+    } else {
+      blocks.push((open = { type: "text", text: line }));
+    }
+  }
+  return blocks;
 }
 
 /** Paragraphs and lists, styled by `className` on the wrapper. */
@@ -45,8 +51,8 @@ export function RichText({ text, className }: { text: string; className?: string
           </p>
         ) : (
           <ul key={index} className="space-y-3 text-left">
-            {block.items.map((item) => (
-              <li key={item} className="flex items-start gap-3">
+            {block.items.map((item, index) => (
+              <li key={index} className="flex items-start gap-3">
                 <CircleCheck className="mt-[0.3em] size-[1.1em] shrink-0 text-blue" aria-hidden />
                 <span>
                   <Inline>{item}</Inline>
