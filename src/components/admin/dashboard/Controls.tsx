@@ -81,7 +81,7 @@ export function RangePicker({ range, period, today }: RangePickerProps) {
   );
 }
 
-const filterTitles = { service: "Service", source: "Source", page: "Page", city: "City", device: "Device" };
+const filterTitles = { service: "Service", source: "Source", page: "Page", device: "Device" };
 
 type FilterBarProps = { filters: Filters; labels: Filters };
 

@@ -2,6 +2,9 @@
   "name": "tatva-web",
   "private": true,
   "version": "1.0.0",
+  "engines": {
+    "node": ">=20.9.0 <25"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +13,6 @@
     "lint": "eslint src scripts tests",
     "db:dev": "node scripts/dev-db.mjs",
     "seed": "tsx --env-file=.env.local scripts/seed-services.ts",
-    "visits:upgrade": "tsx --conditions=react-server --env-file=.env.local scripts/upgrade-visits.ts",
     "test": "tsx --conditions=react-server --test tests/analytics.test.ts",
     "admin": "tsx --env-file=.env.local scripts/set-admin.ts"
   },
@@ -40,7 +42,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.2",
-    "mongodb-memory-server": "^12.0.0",
+    "mongodb-memory-server-core": "^12.0.0",
     "node-html-parser": "^9.0.22",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",

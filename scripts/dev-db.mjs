@@ -1,7 +1,7 @@
 // Runs a local MongoDB for development. Data is kept in .data/mongo.
 // Keep this terminal open, and press Ctrl+C to stop.
 import { mkdirSync } from "node:fs";
-import { MongoMemoryServer } from "mongodb-memory-server";
+import { MongoMemoryServer } from "mongodb-memory-server-core";
 
 const dbPath = ".data/mongo";
 mkdirSync(dbPath, { recursive: true });

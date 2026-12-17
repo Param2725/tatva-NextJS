@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { axisLabel, bucketName, comparedWith, dateOf, number } from "@/lib/analytics/format";
+import { axisLabel, bucketName, comparedWith, number } from "@/lib/analytics/format";
 import { Panel } from "@/components/admin/dashboard/Panel";
 import { buttons } from "@/components/admin/styles";
 import type { Dashboard, TrendPoint } from "@/lib/analytics/dashboard";
@@ -80,7 +80,6 @@ function Chart({ data, width }: { data: Dashboard; width: number }) {
   const labelEvery = Math.ceil((unit === "month" ? 72 : 56) / band);
   const barWidth = Math.min(24, Math.max(2, band - 2));
   const point = active === undefined ? undefined : trend[active];
-  const exactAt = data.exactSince ? trend.findLastIndex(({ start }) => start <= (data.exactSince ?? "")) : -1;
 
   function follow(event: PointerEvent<SVGSVGElement>) {
     const offset = event.clientX - event.currentTarget.getBoundingClientRect().left;
@@ -160,28 +159,6 @@ function Chart({ data, width }: { data: Dashboard; width: number }) {
               </text>
             );
           })}
-
-        {exactAt > 0 && data.exactSince ? (
-          <g>
-            <line
-              x1={x(exactAt)}
-              x2={x(exactAt)}
-              y1={visitorsPlot.top}
-              y2={axisTop}
-              stroke="#4b5563"
-              strokeWidth={1.5}
-              strokeDasharray="6 4"
-            />
-            <text
-              x={x(exactAt) + (x(exactAt) > width / 2 ? -6 : 6)}
-              y={visitorsPlot.top - 6}
-              textAnchor={x(exactAt) > width / 2 ? "end" : "start"}
-              className="fill-gray-700 text-[12px]"
-            >
-              Exact from {dateOf(data.exactSince)}
-            </text>
-          </g>
-        ) : null}
 
         {active !== undefined && point ? (
           <g pointerEvents="none">

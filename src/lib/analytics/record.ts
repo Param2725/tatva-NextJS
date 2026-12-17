@@ -2,20 +2,19 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { isbot } from "isbot";
 import { cookies } from "next/headers";
-import { after, userAgent } from "next/server";
+import { userAgent } from "next/server";
 import { z } from "zod";
 import { isTeamBrowser } from "@/lib/admin/auth";
 import { cleanPage, serviceOf } from "@/lib/analytics/page";
-import { lookUpPlace, placeFromHeaders } from "@/lib/analytics/place";
 import { cleanReferrer, sourceOf } from "@/lib/analytics/source";
 import { connectDb } from "@/lib/db";
-import { clientIp, isRateLimited } from "@/lib/rate-limit";
+import { isRateLimited } from "@/lib/rate-limit";
 import { site } from "@/lib/site";
 import { VisitModel, visitLength, type Device } from "@/models/Visit";
 
 const visitorCookie = "tatva_visitor";
-// Mobile networks put many visitors behind one address, so this is far above what one person does.
-const limit = { name: "activity", max: 1000, minutes: 10 };
+// For the whole website. Far above real use, so it only stops a flood from filling the database.
+const limit = { name: "activity", max: 3000, minutes: 10 };
 const uuid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 export const activitySchema = z.object({
@@ -44,7 +43,7 @@ function deviceOf(type: string | undefined, osName: string | undefined, isTouch:
 export async function recordActivity(request: Request, input: Activity) {
   const activity = activitySchema.parse(input);
   const page = cleanPage(activity.page);
-  if (!page || (await isTeamBrowser()) || (await isRateLimited(request.headers, limit))) return;
+  if (!page || (await isTeamBrowser()) || (await isRateLimited(limit))) return;
 
   const { headers } = request;
   const agent = userAgent({ headers });
@@ -60,16 +59,11 @@ export async function recordActivity(request: Request, input: Activity) {
   const isSameVisit = last !== null && timestamp.getTime() - last.timestamp.getTime() < visitLength;
   const source = sourceOf({ ...activity, host: headers.get("host") ?? "", userAgent: agent.ua });
 
-  const visit = {
+  await VisitModel.create({
     // After a long pause on a page, the visitor still came from the same place.
     ...(isSameVisit
       ? { sessionId: last.sessionId, source: last.source }
       : { sessionId: randomUUID(), source: source ?? last?.source ?? "Direct" }),
-    ...(isSameVisit ? { city: last.city, region: last.region, country: last.country } : placeFromHeaders(headers)),
-  };
-
-  await VisitModel.create({
-    ...visit,
     event: activity.event,
     visitorId,
     page,
@@ -89,12 +83,4 @@ export async function recordActivity(request: Request, input: Activity) {
     // The longest that browsers allow.
     maxAge: 400 * 24 * 60 * 60,
   });
-
-  if (!isSameVisit && !isBot && visit.city === "Unknown") {
-    const { sessionId } = visit;
-    after(async () => {
-      const place = await lookUpPlace(clientIp(headers));
-      if (place) await VisitModel.updateMany({ sessionId, city: "Unknown" }, { $set: place });
-    });
-  }
 }

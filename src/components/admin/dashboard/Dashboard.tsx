@@ -19,13 +19,12 @@ const rules = [
   ["Time", "Days and hours follow India time, and every time is taken from the server."],
   ["Visitors", "A random code in a cookie tells browsers apart. One person on a phone and a computer counts as two, and so does someone who clears their cookies."],
   ["WhatsApp clicks", "A click means that the form opened WhatsApp. The website cannot see whether the message was sent."],
-  ["Cities", "They come from the internet connection, so they can be wrong, mostly on mobile networks."],
   ["Sources", "“Direct” covers typed addresses, bookmarks and apps that do not say where the link was."],
   ["Your team", "Browsers that have signed in to this admin are not counted, even after signing out."],
 ] as const;
 
 function Notes({ data }: { data: Figures }) {
-  const { countedSince, exactSince, bots, period } = data;
+  const { countedSince, bots, period } = data;
   const beganInPeriod = countedSince !== null && dayOf(new Date(countedSince)) > period.firstDay;
 
   return (
@@ -51,15 +50,6 @@ function Notes({ data }: { data: Figures }) {
           <div>
             <dt className="font-semibold text-gray-900">Start</dt>
             <dd>Counting began on {dateOf(countedSince)}.</dd>
-          </div>
-        ) : null}
-        {exactSince ? (
-          <div>
-            <dt className="font-semibold text-gray-900">Older visits</dt>
-            <dd>
-              Before {dateOf(exactSince)}, the old website told visitors apart by internet address, so those counts are estimates. It
-              did not count WhatsApp clicks, so its visitors are left out of click rates.
-            </dd>
           </div>
         ) : null}
       </dl>
@@ -137,7 +127,7 @@ export function Dashboard({ initial }: { initial: Figures }) {
             <KeyNumbers data={data} />
             <TrendChart data={data} />
             <ServiceTable rows={data.services} selected={filters.service} onSelect={toggle("service")} />
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
               <Breakdown
                 title="Sources"
                 note="Where visits came from"
@@ -154,22 +144,16 @@ export function Dashboard({ initial }: { initial: Figures }) {
                 selected={filters.page}
                 onSelect={toggle("page")}
               />
-              <Breakdown
-                title="Cities"
-                note="Where visitors were"
-                rows={data.cities}
-                second={{ label: "Clicks", key: "clicks" }}
-                selected={filters.city}
-                onSelect={toggle("city")}
-              />
-              <Breakdown
-                title="Devices"
-                note="What visitors used"
-                rows={data.devices}
-                second={{ label: "Clicks", key: "clicks" }}
-                selected={filters.device}
-                onSelect={toggle("device")}
-              />
+              <div className="lg:max-xl:col-span-2">
+                <Breakdown
+                  title="Devices"
+                  note="What visitors used"
+                  rows={data.devices}
+                  second={{ label: "Clicks", key: "clicks" }}
+                  selected={filters.device}
+                  onSelect={toggle("device")}
+                />
+              </div>
             </div>
             <RecentActivity rows={data.recent} />
           </>

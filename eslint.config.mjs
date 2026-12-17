@@ -6,5 +6,5 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   { rules: { "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }] } },
-  globalIgnores([".next/**", ".legacy/**", "admin-backend/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".legacy/**", "next-env.d.ts"]),
 ]);

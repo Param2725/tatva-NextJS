@@ -4,13 +4,12 @@
  */
 import assert from "node:assert/strict";
 import { after, before, beforeEach, test } from "node:test";
-import { MongoMemoryServer } from "mongodb-memory-server";
+import { MongoMemoryServer } from "mongodb-memory-server-core";
 import mongoose from "mongoose";
 import { getDashboard } from "@/lib/analytics/dashboard";
 import type { Filters } from "@/lib/analytics/filters";
 import { bucketsIn, dayOf, getPeriod, type Span } from "@/lib/analytics/period";
 import { cleanReferrer, sourceOf } from "@/lib/analytics/source";
-import { upgradeVisits } from "@/lib/analytics/upgrade";
 import { connectDb } from "@/lib/db";
 import { ServiceModel } from "@/models/Service";
 import { VisitModel, type Visit } from "@/models/Visit";
@@ -45,9 +44,6 @@ const visit = (time: Date, fields: Partial<Visit> = {}): Visit => ({
   page: "/",
   source: "Direct",
   referrer: "",
-  city: "Ahmedabad",
-  region: "Gujarat",
-  country: "India",
   device: "mobile",
   browser: "Chrome",
   isBot: false,
@@ -146,20 +142,19 @@ test("a small example, counted by hand", async () => {
     visit(india("2026-12-17 00:07"), { sessionId: "a2", page: "/contact", source: "Google", event: "whatsapp", service: "msme" }),
     // Visitor b comes twice, and the second visit is a few minutes ago.
     visit(india("2026-12-17 09:00"), { visitorId: "b", sessionId: "b1", page: "/services/msme", service: "msme", device: "desktop" }),
-    visit(india("2026-12-17 11:57"), { visitorId: "b", sessionId: "b2", device: "desktop", city: "Surat" }),
+    visit(india("2026-12-17 11:57"), { visitorId: "b", sessionId: "b2", device: "desktop" }),
     // Visitor c asks about ISO without opening its page.
-    visit(india("2026-12-17 11:00"), { visitorId: "c", sessionId: "c1", city: "Surat" }),
-    visit(india("2026-12-17 11:01"), { visitorId: "c", sessionId: "c1", city: "Surat", event: "whatsapp", service: "iso" }),
+    visit(india("2026-12-17 11:00"), { visitorId: "c", sessionId: "c1" }),
+    visit(india("2026-12-17 11:01"), { visitorId: "c", sessionId: "c1", event: "whatsapp", service: "iso" }),
     // Not counted.
     visit(india("2026-12-17 11:59"), { visitorId: "bot", sessionId: "bot1", isBot: true }),
   ]);
 
   const data = await getDashboard(getPeriod({ range: "today" }, now), {}, now);
-  assert.deepEqual(data.totals, { visitors: 3, visits: 4, views: 5, clicks: 3, measured: 3, clickers: 2 });
-  assert.deepEqual(data.previous, { visitors: 1, visits: 1, views: 1, clicks: 0, measured: 1, clickers: 0 });
+  assert.deepEqual(data.totals, { visitors: 3, visits: 4, views: 5, clicks: 3, clickers: 2 });
+  assert.deepEqual(data.previous, { visitors: 1, visits: 1, views: 1, clicks: 0, clickers: 0 });
   assert.equal(data.live, 1);
   assert.equal(data.bots, 1);
-  assert.equal(data.exactSince, null);
 
   assert.equal(data.trend.length, 13);
   assert.deepEqual(data.trend[0], {
@@ -171,13 +166,13 @@ test("a small example, counted by hand", async () => {
   assert.deepEqual(data.trend[10]?.previous, { visitors: 1, clicks: 0 });
 
   assert.deepEqual(data.services, [
-    { key: "msme", name: "MSME Registration", views: 2, clicks: 2, measured: 2, clickers: 1 },
-    { key: "iso", name: "ISO Certification", views: 0, clicks: 1, measured: 0, clickers: 0 },
-    { key: "quiet", name: "No Visits Yet", views: 0, clicks: 0, measured: 0, clickers: 0 },
+    { key: "msme", name: "MSME Registration", views: 2, clicks: 2, viewers: 2, clickers: 1 },
+    { key: "iso", name: "ISO Certification", views: 0, clicks: 1, viewers: 0, clickers: 0 },
+    { key: "quiet", name: "No Visits Yet", views: 0, clicks: 0, viewers: 0, clickers: 0 },
   ]);
   assert.deepEqual(
-    data.cities.map(({ key, visitors }) => [key, visitors]),
-    [["Ahmedabad", 2], ["Surat", 2]],
+    data.devices.map(({ key, name, visitors }) => [key, name, visitors]),
+    [["mobile", "Phone", 2], ["desktop", "Computer", 1]],
   );
   assert.deepEqual(
     data.recent.slice(0, 2).map(({ event, page, service }) => [event, page, service]),
@@ -186,7 +181,7 @@ test("a small example, counted by hand", async () => {
 
   // Visits that included the MSME page, with everything else done in them.
   const onPage = await getDashboard(getPeriod({ range: "today" }, now), { page: "/services/msme" }, now);
-  assert.deepEqual(onPage.totals, { visitors: 2, visits: 2, views: 3, clicks: 2, measured: 2, clickers: 1 });
+  assert.deepEqual(onPage.totals, { visitors: 2, visits: 2, views: 3, clicks: 2, clickers: 1 });
   assert.equal(onPage.filterLabels.page, "MSME Registration");
 
   // No comparison when counting began during the previous period.
@@ -196,7 +191,7 @@ test("a small example, counted by hand", async () => {
 /** The same figures, counted slowly in plain code. */
 function countByHand(all: Visit[], { from, to }: Span, { page, service, ...same }: Filters) {
   let rows = all.filter(({ isBot, timestamp }) => !isBot && timestamp >= from && timestamp < to);
-  rows = rows.filter((row) => Object.entries(same).every(([name, value]) => row[name as "city"] === value));
+  rows = rows.filter((row) => Object.entries(same).every(([name, value]) => row[name as "source"] === value));
   for (const [name, value] of [["service", service], ["page", page]] as const) {
     if (!value) continue;
     const kept = new Set(rows.filter((row) => row[name] === value).map((row) => row.sessionId));
@@ -204,7 +199,7 @@ function countByHand(all: Visit[], { from, to }: Span, { page, service, ...same 
   }
   const unique = (list: Visit[], key: "visitorId" | "sessionId") => new Set(list.map((row) => row[key])).size;
   const of = (event: Visit["event"], list = rows) => list.filter((row) => row.event === event);
-  const groups = (key: "source" | "page" | "city" | "device") =>
+  const groups = (key: "source" | "page" | "device") =>
     Object.fromEntries(
       [...new Set(rows.map((row) => row[key]))].map((value) => {
         const list = rows.filter((row) => row[key] === value);
@@ -218,12 +213,10 @@ function countByHand(all: Visit[], { from, to }: Span, { page, service, ...same 
       visits: unique(rows, "sessionId"),
       views: of("view").length,
       clicks: of("whatsapp").length,
-      measured: unique(rows.filter((row) => !row.isOld), "visitorId"),
       clickers: unique(of("whatsapp"), "visitorId"),
     },
     sources: groups("source"),
     pages: groups("page"),
-    cities: groups("city"),
     devices: groups("device"),
     rows,
     unique,
@@ -252,7 +245,6 @@ test("3,000 made-up visits agree with a slow count, for every range and filter",
       page,
       service: event === "whatsapp" ? pick("msme", "iso", "other") : /services\/(.+)/.exec(page)?.[1],
       source: pick("Google", "Direct", "Instagram"),
-      city: pick("Ahmedabad", "Surat", "Unknown"),
       device: pick("mobile", "desktop", "tablet"),
       isBot: random(20) === 0,
     });
@@ -269,11 +261,11 @@ test("3,000 made-up visits agree with a slow count, for every range and filter",
   ];
   const filters: Filters[] = [
     {},
-    { city: "Surat" },
+    { device: "tablet" },
     { source: "Google", device: "mobile" },
     { page: "/services/iso" },
     { service: "msme" },
-    { service: "msme", page: "/blogs", city: "Ahmedabad" },
+    { service: "msme", page: "/blogs", source: "Direct" },
   ];
 
   for (const choice of choices) {
@@ -285,7 +277,7 @@ test("3,000 made-up visits agree with a slow count, for every range and filter",
 
       assert.deepEqual(data.totals, hand.totals, label);
       if (data.previous) assert.deepEqual(data.previous, countByHand(all, period.previous, filter).totals, label);
-      for (const list of ["sources", "pages", "cities", "devices"] as const) {
+      for (const list of ["sources", "pages", "devices"] as const) {
         const rows = Object.fromEntries(data[list].map(({ key, visitors, views, clicks }) => [key, [visitors, views, clicks]]));
         assert.deepEqual(rows, hand[list], `${list} ${label}`);
       }
@@ -302,62 +294,15 @@ test("3,000 made-up visits agree with a slow count, for every range and filter",
 
       for (const row of data.services) {
         const about = hand.rows.filter(({ service }) => service === row.key);
-        const viewers = new Set(about.filter(({ event, isOld }) => event === "view" && !isOld).map(({ visitorId }) => visitorId));
+        const viewers = new Set(about.filter(({ event }) => event === "view").map(({ visitorId }) => visitorId));
         const clicks = about.filter(({ event }) => event === "whatsapp");
         const clickers = new Set(clicks.map(({ visitorId }) => visitorId).filter((id) => viewers.has(id)));
         assert.deepEqual(
-          [row.measured, row.clickers, row.views, row.clicks],
+          [row.viewers, row.clickers, row.views, row.clicks],
           [viewers.size, clickers.size, about.length - clicks.length, clicks.length],
           `${row.key} ${label}`,
         );
       }
     }
   }
-});
-
-test("visits from the old website are grouped by address and pauses", async () => {
-  const old = (time: string, fields: object) => ({ city: "Surat", device: "mobile", browser: "Chrome", timestamp: india(time), ...fields });
-  await VisitModel.collection.insertMany([
-    old("2026-11-01 10:00", { ip: "1.1.1.1", page: "/", referrer: "https://www.google.com/" }),
-    old("2026-11-01 10:20", { ip: "1.1.1.1", page: "/services/msme/", referrer: "https://www.google.com/" }),
-    old("2026-11-01 10:50", { ip: "1.1.1.1", page: "/contact", referrer: "" }),
-    old("2026-11-01 10:10", { ip: "2.2.2.2", page: "/", referrer: "https://tatvaconsultancy.in/" }),
-    old("2026-11-01 10:10", { ip: "3.3.3.3", page: "/", browser: "Googlebot" }),
-    old("2099-01-01 10:10", { ip: "2.2.2.2", page: "/" }),
-  ]);
-  const now = india("2026-11-01 23:00");
-  const load = () => getDashboard(getPeriod({ range: "today" }, now), {}, now);
-
-  assert.equal((await load()).totals.views, 0, "left out until they are prepared");
-  assert.deepEqual(await upgradeVisits(), { written: 5, skipped: 1 });
-  assert.deepEqual(await upgradeVisits(), { written: 0, skipped: 1 });
-
-  const data = await load();
-  assert.deepEqual(data.totals, { visitors: 2, visits: 3, views: 4, clicks: 0, measured: 0, clickers: 0 });
-  assert.deepEqual(data.sources.map(({ key, views }) => [key, views]), [["Direct", 2], ["Google", 2]]);
-  assert.equal(data.services[0]?.views, 1);
-  assert.equal(data.bots, 1);
-  assert.equal(data.exactSince, now.toISOString());
-});
-
-test("the old website and the new one are never compared with each other", async () => {
-  const day = (date: string, fields: Partial<Visit>) => visit(india(`${date} 10:00`), { sessionId: date, ...fields });
-  await VisitModel.insertMany([
-    ...["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"].map((date) => day(date, { visitorId: "old", isOld: true })),
-    ...["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"].map((date) => day(date, { visitorId: date })),
-    day("2026-12-08", { visitorId: "2026-12-08", event: "whatsapp", service: "msme" }),
-  ]);
-  const now = india("2026-12-08 20:00");
-  const load = (from: string, to: string) => getDashboard(getPeriod({ range: "custom", from, to }, now), {}, now);
-
-  assert.equal((await load("2026-12-04", "2026-12-04")).previous?.visits, 1);
-  // Counting began during 1 December, so that day is not a full one.
-  assert.equal((await load("2026-12-03", "2026-12-04")).previous, null);
-  assert.equal((await load("2026-12-05", "2026-12-06")).previous, null);
-  assert.equal((await load("2026-12-04", "2026-12-05")).previous, null);
-  assert.equal((await load("2026-12-07", "2026-12-07")).previous?.visitors, 1);
-
-  const mixed = await load("2026-12-03", "2026-12-08");
-  assert.deepEqual([mixed.totals.visitors, mixed.totals.measured, mixed.totals.clickers], [5, 4, 1]);
-  assert.equal(mixed.exactSince, india("2026-12-05 10:00").toISOString());
 });
