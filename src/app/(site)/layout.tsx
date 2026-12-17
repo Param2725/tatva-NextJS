@@ -1,6 +1,7 @@
 import { FloatingCta } from "@/components/site/FloatingCta";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { VisitCounter } from "@/components/site/VisitCounter";
 import { getServices } from "@/lib/services";
 
 // Pages are pre-rendered and refreshed at most once an hour.
@@ -23,6 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </main>
       <Footer services={services} />
       <FloatingCta />
+      <VisitCounter />
     </>
   );
 }

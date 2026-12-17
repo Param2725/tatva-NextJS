@@ -2,6 +2,7 @@
 
 import { Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { sendActivity } from "@/lib/analytics/send";
 import { readEnquiryDraft } from "@/lib/enquiry-draft";
 import { emailInputProps, otherService, phoneInputProps } from "@/lib/enquiry-fields";
 import { enquiryUrl } from "@/lib/enquiry-message";
@@ -47,8 +48,12 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const url = enquiryUrl(new FormData(event.currentTarget), services);
+    const form = new FormData(event.currentTarget);
+    const url = enquiryUrl(form, services);
     setOpenedUrl(url);
+    // Counts the click and the service. What the visitor typed is not sent.
+    const service = String(form.get("service"));
+    sendActivity({ event: "whatsapp", page: window.location.pathname, service });
 
     const tab = window.open(url, "_blank");
     if (tab) tab.opener = null;

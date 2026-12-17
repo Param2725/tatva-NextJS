@@ -6,6 +6,7 @@ import { getAdmin } from "@/lib/admin/auth";
 import type { Issues } from "@/lib/admin/issues";
 import { connectDb } from "@/lib/db";
 import { RedirectModel } from "@/models/Redirect";
+import { VisitModel } from "@/models/Visit";
 
 /* Shared by the actions that change services and posts. */
 
@@ -48,9 +49,10 @@ export function refreshSite() {
 
 export const isId = (id: unknown): id is string => typeof id === "string" && isValidObjectId(id);
 
-/** After an address change: forwards visitors of the old one. */
+/** After an address change: forwards visitors of the old one, and keeps its figures on the dashboard. */
 export async function movePage(from: string, to: string) {
   await RedirectModel.deleteMany({ from: to });
   await RedirectModel.updateMany({ to: from }, { $set: { to } });
   await RedirectModel.updateOne({ from }, { $set: { to } }, { upsert: true });
+  await VisitModel.updateMany({ page: from }, { $set: { page: to } });
 }

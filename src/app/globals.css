@@ -61,6 +61,11 @@
     scroll-padding-bottom: 7rem;
   }
 
+  /* Keeps what is in focus clear of the dashboard's filters. */
+  html:has([data-filter-bar]) {
+    scroll-padding-top: 7rem;
+  }
+
   body {
     background: var(--color-ice);
     color: #0a0a0a;

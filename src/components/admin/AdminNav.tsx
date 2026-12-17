@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, LayoutGrid, LogOut, Menu, Newspaper, X, type LucideIcon } from "lucide-react";
+import { ChartColumn, ExternalLink, LayoutGrid, LogOut, Menu, Newspaper, X, type LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/app/admin/login/actions";
@@ -8,6 +8,7 @@ import { AdminLink } from "@/components/admin/UnsavedChanges";
 import { Logo } from "@/components/site/Logo";
 
 const links: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/admin", label: "Dashboard", icon: ChartColumn },
   { href: "/admin/services", label: "Services", icon: LayoutGrid },
   { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
 ];
@@ -46,7 +47,7 @@ export function AdminNav({ username }: { username: string }) {
                 <AdminLink
                   href={href}
                   onClick={() => setIsOpen(false)}
-                  aria-current={pathname.startsWith(href) ? "page" : undefined}
+                  aria-current={(href === "/admin" ? pathname === href : pathname.startsWith(href)) ? "page" : undefined}
                   className={itemClass}
                 >
                   <Icon size={18} aria-hidden />

@@ -43,6 +43,8 @@ The admin uses the same colours and type, but is quieter, because people work in
 - Panels: white, `rounded-xl`, a thin grey border and no shadow. Only the save bar and dialogs have one.
 - Buttons: `rounded-lg`, 14 px. Blue for the main action, white with a border for others, red only for permanent deletion. Orange is left to the public site, except for the draft dot and the keyboard focus outline.
 - Status: a coloured dot with the word beside it, never a pill.
+- Dashboard: visitors are blue and WhatsApp clicks are `orange-deep`, because `orange` is too pale on white for a chart. The period before is grey. Each measure has its own scale, never two on one chart.
+- Dashboard text is never in a chart colour. Green and red are only for up and down, always with an arrow and words.
 - Removing something offers Undo. Only permanent deletion asks for confirmation.
 
 ## Not used

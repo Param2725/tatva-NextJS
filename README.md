@@ -25,6 +25,8 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `npm run build` then `npm start` | Production build and server |
 | `npm run typecheck` | TypeScript checks |
 | `npm run lint` | Code style checks |
+| `npm test` | Checks every dashboard figure against visits with known answers, in a temporary database |
+| `npm run visits:upgrade` | Prepares visits recorded by the old website for the dashboard |
 | `npm run seed` | Adds missing starter services, and never changes existing ones |
 | `npm run admin -- <username>` | Creates an admin account for `/admin`, or changes its password |
 | `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits** |
@@ -44,12 +46,13 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/app/social/` | Draws the preview pictures shown when a page is shared |
 | `src/lib/enquiry-fields.ts` | Phone and email rules shared by the enquiry forms |
 | `src/lib/enquiry-message.ts` | Writes the WhatsApp message that the contact form opens |
+| `src/lib/analytics/` | Counting visits, working out the dashboard figures, and the CSV and PDF files |
 | `src/app/(site)/` | Public pages |
 | `src/app/admin/` | Admin pages, and the actions that save changes |
-| `src/app/api/` | Endpoints, such as the one that opens WhatsApp when JavaScript has not loaded |
+| `src/app/api/` | Endpoints that count visits, and open WhatsApp when JavaScript has not loaded |
 | `src/components/site/` | Page sections and shared parts |
-| `src/components/admin/` | Admin screens, including the service and post editors |
+| `src/components/admin/` | Admin screens, including the dashboard and the service and post editors |
 | `src/lib/admin/` | Sign-in, and loading and checking services and posts for the admin |
-| `admin-backend/` | The previous Express backend, kept for reference until its features are moved |
+| `admin-backend/` | The previous Express backend, kept for reference. Its features have been moved, and nothing here uses it |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.

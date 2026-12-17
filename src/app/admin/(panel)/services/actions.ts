@@ -16,13 +16,15 @@ import { serviceSchema, type ServiceStatus } from "@/lib/service-schema";
 import { PostModel } from "@/models/Post";
 import { RedirectModel } from "@/models/Redirect";
 import { ServiceModel } from "@/models/Service";
+import { VisitModel } from "@/models/Visit";
 
 const servicePath = (slug: string) => `/services/${slug}`;
 
-/** After an address change: forwards the old one, and keeps posts linked to the service. */
+/** After an address change: forwards the old one, and keeps posts and figures linked to the service. */
 async function moveService(from: string, to: string) {
   await movePage(servicePath(from), servicePath(to));
   await PostModel.updateMany({ service: from }, { $set: { service: to } }, { timestamps: false });
+  await VisitModel.updateMany({ service: from }, { $set: { service: to } });
 }
 
 type SaveInput = { id: string | null; version: string | null; service: unknown };

@@ -3,7 +3,7 @@ import { connectDb } from "@/lib/db";
 import { RateLimitModel } from "@/models/RateLimit";
 
 /** The visitor's IP address, from the header that the host or proxy sets. */
-function clientIp(headers: Headers) {
+export function clientIp(headers: Headers) {
   const value = headers.get(process.env.CLIENT_IP_HEADER || "x-forwarded-for");
   return value?.split(",")[0]?.trim() || "unknown";
 }

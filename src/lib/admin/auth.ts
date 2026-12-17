@@ -9,6 +9,8 @@ import { site } from "@/lib/site";
 import { AdminModel, AdminSessionModel } from "@/models/Admin";
 
 const cookieName = "tatva_admin";
+/** Stays after signing out, so the team's own visits are never counted. */
+const teamCookieName = "tatva_team";
 const sessionLength = 7 * 24 * 60 * 60;
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
@@ -25,14 +27,17 @@ export async function signIn(username: string, password: string) {
     username: admin._id,
     expiresAt: new Date(Date.now() + sessionLength * 1000),
   });
-  (await cookies()).set(cookieName, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: site.url.startsWith("https:"),
-    path: "/",
-    maxAge: sessionLength,
-  });
+  const store = await cookies();
+  const options = { httpOnly: true, sameSite: "lax", secure: site.url.startsWith("https:"), path: "/" } as const;
+  store.set(cookieName, token, { ...options, maxAge: sessionLength });
+  store.set(teamCookieName, "1", { ...options, maxAge: 400 * 24 * 60 * 60 });
   return true;
+}
+
+/** True in a browser where someone has signed in to the admin. */
+export async function isTeamBrowser() {
+  const store = await cookies();
+  return store.has(cookieName) || store.has(teamCookieName);
 }
 
 export async function signOut() {
