@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #03045e;
+  --color-blue: #0077b6;
+  --color-blue-deep: #023e8a;
+  --color-cyan: #00b4d8;
+  --color-aqua: #48cae4;
+  --color-ice: #f0f9ff;
+  --color-orange: #f77f00;
+  --color-orange-deep: #d65a00;
+
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --animate-ticker: ticker 20s linear infinite;
+  --animate-halo: halo 2s ease-in-out infinite;
+  --animate-appear: appear 0.2s ease 2s both;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50%,
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: rgb(0 0 0 / 0.1);
+  }
+
+  html {
+    interpolate-size: allow-keywords;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ice);
+    color: #0a0a0a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  button,
+  label {
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Opens and closes FAQ answers smoothly where the browser supports it. */
+  details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after,
+    ::details-content {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Page width, shared by every section. */
+@utility shell {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility field {
+  width: 100%;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  padding: 0.75rem 1rem;
+  color: #111827;
+  font-size: 14px;
+  line-height: 1.5;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgb(0 119 182 / 0.1);
+  }
+}
