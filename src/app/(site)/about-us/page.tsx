@@ -71,7 +71,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <JsonLd data={[businessData(), breadcrumbData("About Us", "/about-us")]} />
+      <JsonLd data={[businessData(), breadcrumbData({ name: "About Us", path: "/about-us" })]} />
       <PageHero
         title={
           <>

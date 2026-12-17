@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { slugSchema } from "@/lib/slug";
 
 /**
  * The shape of a service. The database, the seed file and the admin
@@ -104,11 +105,7 @@ function buildSchema(isDraft: boolean) {
   ]);
 
   return z.object({
-    slug: z
-      .string()
-      .trim()
-      .max(100, "Use 100 characters or fewer")
-      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens, such as gem-registration"),
+    slug: slugSchema,
     name: text.min(1, "Fill this in"),
     title: required,
     tagline: text.default(""),

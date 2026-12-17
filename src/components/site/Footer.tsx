@@ -10,6 +10,7 @@ const quickLinks = [
   { label: "Services", href: "/services" },
   { label: "Our Process", href: "/#process" },
   { label: "Testimonials", href: "/#testimonials" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact Us", href: "/contact" },
 ];
 

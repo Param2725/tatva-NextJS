@@ -53,7 +53,7 @@ One Next.js app replaces both the Vite site and the Express backend.
 | Database | Existing MongoDB Atlas through Mongoose | Keeps visit history |
 | Public pages | Pre-rendered, refreshed when admin saves | Fast, and edits appear without a redeploy |
 | Admin auth | Hashed password, signed httpOnly cookie, login rate limit | Same origin, no cross-site cookies |
-| Blog editor | Tiptap, HTML sanitised on the server | Headings, lists, links, images, tables |
+| Blog editor | Tiptap, saved as checked JSON and never as HTML | Headings, lists, links, images, tables |
 | Image uploads | Resized to WebP, stored in MongoDB, served from a cached route | No extra account, works on any host |
 | Hosting | Not our decision: another person deploys | The app runs on any Node host (`npm run build`, `npm start`) with MongoDB and a few environment variables |
 
@@ -77,7 +77,7 @@ scripts/seed-services.ts   loads the current 12 services
 
 - **Service**: title, slug, short description, icon, features, price label, order, status (draft, published, archived), SEO title and description, and ordered content sections.
 - **Service sections**: text, card grid, steps, table, checklist, two-column, FAQ. These cover every layout on the current 12 pages, including the ISO comparison table and MSME classification.
-- **Post**: title, slug, excerpt, cover and alt text, body, category, tags, author, status, published date, SEO fields.
+- **Post**: title, slug, excerpt, cover and alt text, body, category, author, suggested service, status, published date, SEO fields.
 - **WhatsApp click**: service, page and time only. No personal details.
 - **Visit**: existing fields stay. Adds anonymous visitor ID, session ID, traffic source and a bot flag.
 - **Redirect**: old path to new path, written automatically when a slug changes.
@@ -105,7 +105,7 @@ The design is the original one, as the owner asked: same colours, text colours, 
 ### Phase 2. SEO (done)
 - [x] Unique title, description, canonical and social preview per page
 - [x] `sitemap.xml` and `robots.txt`, generated from published content
-- [x] Structured data: ProfessionalService, WebSite, Service and BreadcrumbList. BlogPosting comes with the blog.
+- [x] Structured data: ProfessionalService, WebSite, Service and BreadcrumbList. BlogPosting was added in Phase 5.
 - [x] Real 404s, permanent redirects for moved pages, `/admin` set to noindex. Admin will write the redirects when a slug changes.
 - [x] Optimised images and a self-hosted font
 
@@ -134,13 +134,17 @@ The design is the original one, as the owner asked: same colours, text colours, 
 
 **Result (local production build, 17 December 2026):** a test service appeared on the homepage, services page, contact form, footer and sitemap without a rebuild. The editor preview matches the live page for all 12 services. Checked at 375, 768 and 1440 px and reviewed against web interface guidelines.
 
-### Phase 5. Blogs
-- [ ] `/blogs` with categories and pagination, `/blogs/[slug]` with related posts and a link to a relevant service
-- [ ] Admin list, create, edit, preview, publish, unpublish, delete
-- [ ] Cover and inline image upload with required alt text
-- [ ] Blog link in the navigation, posts in the sitemap, RSS feed
+### Phase 5. Blogs (done)
+- [x] `/blogs` with categories and pagination, `/blogs/[slug]` with related posts and a link to a relevant service
+- [x] Admin list, create, edit, preview, publish, unpublish, delete
+- [x] Cover and inline image upload with required alt text
+- [x] Blog link in the navigation, posts in the sitemap, RSS feed
 
 **Done when:** create, edit, publish and delete all work end to end, and drafts are not reachable publicly.
+
+**Result (local production build, 17 December 2026):** posts were created, edited, renamed, published, unpublished, archived and deleted through the admin, with pasted text, tables, links and pictures. Drafts and unpublished posts return 404. Old addresses of renamed posts redirect. Checked at 375, 768, 1024 and 1440 px.
+
+**Changed from the plan:** tags were left out, because categories already group the posts. No posts were written: `/blogs` says so, and stays out of search results and the sitemap until the first one is published.
 
 ### Phase 6. Dashboard
 Overview, in the order an owner needs it:

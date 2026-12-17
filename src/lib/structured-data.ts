@@ -1,3 +1,4 @@
+import type { Post } from "@/lib/post-schema";
 import type { Service } from "@/lib/service-schema";
 import { site } from "@/lib/site";
 
@@ -68,14 +69,37 @@ export function serviceData(service: Service) {
   };
 }
 
-/** Matches the "Home > Page" links shown in the page banner. */
-export function breadcrumbData(name: string, path: string) {
+export function postData(post: Post) {
+  const url = `${site.url}/blogs/${post.slug}`;
+  return {
+    "@context": context,
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    image: post.cover ? `${site.url}${post.cover.src}` : `${site.url}/social/blogs/${post.slug}`,
+    datePublished: post.publishedAt?.toISOString(),
+    dateModified: (post.updatedAt ?? post.publishedAt)?.toISOString(),
+    articleSection: post.category,
+    inLanguage: "en-IN",
+    mainEntityOfPage: url,
+    author: post.author === site.name ? { "@id": businessId, "@type": "ProfessionalService", name: site.name } : { "@type": "Person", name: post.author },
+    publisher: { "@id": businessId, "@type": "ProfessionalService", name: site.name, url: site.url },
+  };
+}
+
+/** Matches the links shown in the page banner, which start at Home. */
+export function breadcrumbData(...trail: { name: string; path: string }[]) {
   return {
     "@context": context,
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name, item: `${site.url}${path}` },
+      ...trail.map(({ name, path }, index) => ({
+        "@type": "ListItem",
+        position: index + 2,
+        name,
+        item: `${site.url}${path}`,
+      })),
     ],
   };
 }

@@ -1,61 +1,28 @@
 "use server";
 
-import { isValidObjectId } from "mongoose";
-import { revalidatePath } from "next/cache";
-import { after } from "next/server";
-import { getAdmin } from "@/lib/admin/auth";
-import { checkService, type Issues } from "@/lib/admin/check-service";
-import { connectDb } from "@/lib/db";
+import {
+  asAdmin,
+  fail,
+  isId,
+  movePage,
+  refreshSite,
+  type ActionResult,
+  type SaveResult,
+} from "@/lib/admin/action";
+import { checkService } from "@/lib/admin/check-service";
+import { takenAddress } from "@/lib/admin/issues";
 import { socialPages } from "@/lib/seo";
 import { serviceSchema, type ServiceStatus } from "@/lib/service-schema";
+import { PostModel } from "@/models/Post";
 import { RedirectModel } from "@/models/Redirect";
 import { ServiceModel } from "@/models/Service";
 
-export type ActionError = { ok: false; message: string; issues?: Issues; isConflict?: boolean };
-export type ActionResult = { ok: true } | ActionError;
-export type SaveResult = { ok: true; id: string; version: string } | ActionError;
-
-const fail = (message: string, more?: Omit<ActionError, "ok" | "message">): ActionError => ({
-  ok: false,
-  message,
-  ...more,
-});
-
-/** Runs an action for a signed-in admin only, and turns faults into a message. */
-async function asAdmin<T>(action: () => Promise<T>): Promise<T | ActionError> {
-  try {
-    if (!(await getAdmin())) {
-      return fail("You are signed out. Sign in again in another tab, then come back and try again.");
-    }
-    await connectDb();
-    return await action();
-  } catch (error) {
-    console.error("Admin action failed:", error);
-    return fail("That did not work because of a fault on the server. Try again in a moment.");
-  }
-}
-
-/**
- * Rebuilds every public page, because the footer and forms list the services.
- * A page being built during the save may hold the old details, so this runs
- * once more when such a page is finished.
- */
-function refreshSite() {
-  revalidatePath("/", "layout");
-  after(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    revalidatePath("/", "layout");
-  });
-}
-
-const isId = (id: unknown): id is string => typeof id === "string" && isValidObjectId(id);
 const servicePath = (slug: string) => `/services/${slug}`;
 
-/** After an address change: forwards the old one. */
+/** After an address change: forwards the old one, and keeps posts linked to the service. */
 async function moveService(from: string, to: string) {
-  await RedirectModel.deleteMany({ from: servicePath(to) });
-  await RedirectModel.updateMany({ to: servicePath(from) }, { $set: { to: servicePath(to) } });
-  await RedirectModel.updateOne({ from: servicePath(from) }, { $set: { to: servicePath(to) } }, { upsert: true });
+  await movePage(servicePath(from), servicePath(to));
+  await PostModel.updateMany({ service: from }, { $set: { service: to } }, { timestamps: false });
 }
 
 type SaveInput = { id: string | null; version: string | null; service: unknown };
@@ -73,7 +40,7 @@ export async function saveService({ id, version, service: input }: SaveInput): P
 
     const isTaken = await ServiceModel.exists({ slug: service.slug, ...(id ? { _id: { $ne: id } } : {}) });
     if (isTaken || Object.hasOwn(socialPages, service.slug)) {
-      return fail("Some details need attention.", { issues: { slug: "Another page uses this address. Choose a different one." } });
+      return fail("Some details need attention.", { issues: takenAddress });
     }
 
     if (!id) {
@@ -83,7 +50,7 @@ export async function saveService({ id, version, service: input }: SaveInput): P
       return { ok: true, id: String(created._id), version: created.updatedAt?.toISOString() ?? "" };
     }
 
-    const before = await ServiceModel.findById(id, "slug status updatedAt").lean();
+    const before = await ServiceModel.findById(id, "slug updatedAt").lean();
     if (!before) return fail("This service has been deleted.");
     if (version !== null && before.updatedAt?.toISOString() !== version) {
       return fail("Someone else, or another tab, saved this service after you opened it.", { isConflict: true });
@@ -91,8 +58,7 @@ export async function saveService({ id, version, service: input }: SaveInput): P
 
     const saved = await ServiceModel.findByIdAndUpdate(id, { $set: service }, { returnDocument: "after" }).lean();
     if (!saved) return fail("This service has been deleted.");
-    // A draft has never been public, so nobody can have its old address.
-    if (before.slug !== service.slug && before.status !== "draft") await moveService(before.slug, service.slug);
+    if (before.slug !== service.slug) await moveService(before.slug, service.slug);
     refreshSite();
     return { ok: true, id, version: saved.updatedAt?.toISOString() ?? "" };
   });
@@ -136,6 +102,7 @@ export async function deleteService(id: string, typedName: string): Promise<Acti
     if (String(typedName).trim() !== doc.name) return fail("The name does not match.");
     await ServiceModel.deleteOne({ _id: id, status: "archived" });
     await RedirectModel.deleteMany({ to: servicePath(doc.slug) });
+    await PostModel.updateMany({ service: doc.slug }, { $set: { service: "" } }, { timestamps: false });
     refreshSite();
     return { ok: true };
   });

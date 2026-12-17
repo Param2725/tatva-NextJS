@@ -161,3 +161,136 @@
     box-shadow: 0 0 0 3px rgb(0 119 182 / 0.1);
   }
 }
+
+/* The text of a blog post, on its page and in the admin editor. */
+@layer components {
+  .article {
+    color: var(--color-gray-700);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1.25em;
+    }
+
+    h2,
+    h3 {
+      color: var(--color-navy);
+      font-weight: 700;
+      line-height: 1.3;
+      text-wrap: balance;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin-top: 2em;
+      font-size: 1.625rem;
+    }
+
+    h3 {
+      margin-top: 1.6em;
+      font-size: 1.25rem;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    :is(h2, h3) + * {
+      margin-top: 0.75em;
+    }
+
+    strong {
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--color-blue);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--color-blue-deep);
+      }
+    }
+
+    ul,
+    ol {
+      padding-left: 1.5em;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li::marker {
+      color: var(--color-orange);
+      font-weight: 700;
+    }
+
+    li + li,
+    li > * + * {
+      margin-top: 0.5em;
+    }
+
+    blockquote {
+      border-radius: 1rem;
+      background: var(--color-ice);
+      padding: 1.25rem 1.5rem;
+      color: var(--color-navy);
+
+      > * + * {
+        margin-top: 0.75em;
+      }
+    }
+
+    img {
+      height: auto;
+      border-radius: 1rem;
+    }
+
+    .tableWrapper {
+      overflow-x: auto;
+      border: 1px solid var(--color-gray-200);
+      border-radius: 1rem;
+    }
+
+    table {
+      width: 100%;
+      min-width: 32rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    :is(th, td) {
+      padding: 0.875rem 1.25rem;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--color-navy);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: var(--color-gray-50);
+    }
+
+    /* A first row made of headings gets the navy band used on service pages. */
+    tr:first-child:not(:has(td)) {
+      background: linear-gradient(135deg, var(--color-navy), var(--color-blue-deep));
+
+      :is(th, strong) {
+        color: white;
+      }
+    }
+  }
+}

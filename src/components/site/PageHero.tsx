@@ -1,10 +1,18 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
-type Props = { title: ReactNode; intro?: string; crumb: string; children?: ReactNode };
+type Props = {
+  title: ReactNode;
+  intro?: string;
+  /** Pages between Home and this one. */
+  trail?: { name: string; href: string }[];
+  /** Name of this page. Left out where it would only repeat a long title. */
+  crumb?: string;
+  children?: ReactNode;
+};
 
 /** The navy banner at the top of every page except the homepage. */
-export function PageHero({ title, intro, crumb, children }: Props) {
+export function PageHero({ title, intro, trail = [], crumb, children }: Props) {
   return (
     <section className="relative mt-16 overflow-hidden bg-linear-135 from-navy to-blue-deep py-16 text-white lg:mt-18 lg:py-24">
       <div
@@ -18,15 +26,24 @@ export function PageHero({ title, intro, crumb, children }: Props) {
         {intro ? <p className="mx-auto max-w-2xl text-lg text-white/80 md:text-xl">{intro}</p> : null}
         <nav aria-label="Breadcrumb" className={intro ? "mt-4" : undefined}>
           <ol className="flex flex-wrap items-center justify-center gap-2 text-sm font-medium text-white/80 md:text-base">
-            <li>
-              <Link href="/" className="transition-colors hover:text-white">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden>›</li>
-            <li aria-current="page" className="text-white">
-              {crumb}
-            </li>
+            {[{ name: "Home", href: "/" }, ...trail].map(({ name, href }, index) => (
+              <Fragment key={href}>
+                {index ? <li aria-hidden>›</li> : null}
+                <li>
+                  <Link href={href} className="transition-colors hover:text-white">
+                    {name}
+                  </Link>
+                </li>
+              </Fragment>
+            ))}
+            {crumb ? (
+              <>
+                <li aria-hidden>›</li>
+                <li aria-current="page" className="text-white">
+                  {crumb}
+                </li>
+              </>
+            ) : null}
           </ol>
         </nav>
         {children}

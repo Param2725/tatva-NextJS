@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import type { Metadata } from "next";
-import { ServiceList } from "@/components/admin/ServiceList";
+import { deleteService, reorderServices, setServiceStatus } from "@/app/admin/(panel)/services/actions";
+import { ContentList } from "@/components/admin/ContentList";
 import { buttons } from "@/components/admin/styles";
 import { AdminLink } from "@/components/admin/UnsavedChanges";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -20,7 +21,14 @@ export default async function ServicesPage() {
           Add Service
         </AdminLink>
       </div>
-      <ServiceList services={await listServices()} />
+      <ContentList
+        items={await listServices()}
+        noun="service"
+        base="/admin/services"
+        setStatus={setServiceStatus}
+        remove={deleteService}
+        reorder={reorderServices}
+      />
     </>
   );
 }

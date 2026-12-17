@@ -1,6 +1,6 @@
 # Deployment
 
-> **Not ready to launch.** The admin area manages services, but the blog and the visitor dashboard are still being built. See phases 5 to 7 of the plan. Deploying now would remove the existing admin dashboard.
+> **Not ready to launch.** The admin area manages services and blog posts, but the visitor dashboard is still being built. See phases 6 and 7 of the plan. Deploying now would remove the existing admin dashboard.
 
 ## Requirements
 
@@ -43,6 +43,7 @@ Seed before building, because the build saves the pages it finds in the database
 - View the page source of a service and check that its text is there, and that the canonical link uses the live domain.
 - Fill in the form on a service page, then send the contact form it leads to. Check that WhatsApp opens a chat with the right number and that the message holds every detail.
 - Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
+- In `/admin/blogs`, add a draft post with a picture, and check that the picture uploads. Then archive and delete the draft.
 - Open `/sitemap.xml` and `/robots.txt` and check that they use the live domain.
 - Test the home page and one service page in Google's [Rich Results Test](https://search.google.com/test/rich-results).
 - Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
@@ -50,5 +51,6 @@ Seed before building, because the build saves the pages it finds in the database
 
 ## Good to know
 
-- Pages are pre-rendered and refreshed at most once an hour.
+- Pages are pre-rendered. They refresh when something is saved in the admin, and otherwise at most once an hour.
+- Pictures in blog posts are stored in MongoDB as WebP, so the host needs no file storage. The host must accept request bodies of 4 MB on `/admin/pictures`.
 - Without `MONGODB_URI`, a build uses the starter content. The production server still needs it: without it, page refreshes fail with an error in the server log, and visitors keep seeing the starter content.
