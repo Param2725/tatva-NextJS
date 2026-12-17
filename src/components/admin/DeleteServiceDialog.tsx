@@ -48,6 +48,7 @@ export function DeleteServiceDialog({ service, onClose }: Props) {
         </label>
         <input
           id="delete-name"
+          name="service-name"
           value={typed}
           onChange={(event) => setTyped(event.target.value)}
           autoComplete="off"

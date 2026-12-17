@@ -55,7 +55,7 @@ type Props<T> = {
   newItem: T;
   /** `removed` names what was taken away, so it can be offered back. */
   onChange: (items: T[], removed?: string) => void;
-  children: (item: T, path: string, update: (changes: Partial<T>) => void) => ReactNode;
+  children: (item: T, path: string, update: (changes: Partial<T>, removed?: string) => void) => ReactNode;
 };
 
 /** Repeated entries of a section, with buttons to add, move and remove them. */
@@ -78,7 +78,9 @@ export function ItemList<T>({ itemName, path, items, newItem, onChange, children
                 />
               </div>
               <div className="space-y-4">
-                {children(item, `${path}.${index}`, (changes) => onChange(items.with(index, { ...item, ...changes })))}
+                {children(item, `${path}.${index}`, (changes, removed) =>
+                  onChange(items.with(index, { ...item, ...changes }), removed),
+                )}
               </div>
             </li>
           );

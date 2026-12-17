@@ -98,7 +98,7 @@ const subtitleLabels: Partial<Record<CardLayout, string>> = {
   stages: "Highlighted note",
 };
 
-type CardFieldsProps = { layout: CardLayout; card: Card; path: string; onChange: (changes: Partial<Card>) => void };
+type CardFieldsProps = { layout: CardLayout; card: Card; path: string; onChange: (changes: Partial<Card>, removed?: string) => void };
 
 function CardFields({ layout, card, path, onChange }: CardFieldsProps) {
   const fields = cardFields[layout];
@@ -136,7 +136,7 @@ function CardFields({ layout, card, path, onChange }: CardFieldsProps) {
           case "points":
             return <LinesField key={field} {...shared} label="Points" value={card.points ?? []} onChange={(points) => onChange({ points })} />;
           case "facts":
-            return <FactFields key={field} {...shared} facts={card.facts ?? []} onChange={(facts) => onChange({ facts })} />;
+            return <FactFields key={field} {...shared} facts={card.facts ?? []} onChange={(facts, removed) => onChange({ facts }, removed)} />;
           default:
             return null;
         }
@@ -147,7 +147,9 @@ function CardFields({ layout, card, path, onChange }: CardFieldsProps) {
 
 type Facts = NonNullable<Card["facts"]>;
 
-function FactFields({ path, facts, onChange }: { path: string; facts: Facts; onChange: (facts: Facts) => void }) {
+type FactFieldsProps = { path: string; facts: Facts; onChange: (facts: Facts, removed?: string) => void };
+
+function FactFields({ path, facts, onChange }: FactFieldsProps) {
   return (
     <div className="space-y-3">
       {facts.map((fact, index) => (
@@ -156,7 +158,7 @@ function FactFields({ path, facts, onChange }: { path: string; facts: Facts; onC
             <TextField label={`Label ${index + 1}`} path={`${path}.${index}.label`} value={fact.label} onChange={(label) => onChange(facts.with(index, { ...fact, label }))} />
             <TextField label={`Value ${index + 1}`} path={`${path}.${index}.value`} value={fact.value} onChange={(value) => onChange(facts.with(index, { ...fact, value }))} />
           </div>
-          <button type="button" onClick={() => onChange(facts.toSpliced(index, 1))} aria-label={`Remove value ${index + 1}`} className={`${buttons.icon} mt-6.5`}>
+          <button type="button" onClick={() => onChange(facts.toSpliced(index, 1), `Value ${index + 1}`)} aria-label={`Remove value ${index + 1}`} className={`${buttons.icon} mt-6.5`}>
             <Trash2 size={16} aria-hidden />
           </button>
         </div>

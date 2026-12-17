@@ -52,7 +52,7 @@ export function SectionList({ sections, openKeys, onToggle, onChange }: Props) {
                     type="button"
                     onClick={() => onToggle(key)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left"
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 text-left transition-colors hover:bg-gray-50"
                   >
                     <ChevronDown
                       size={18}
@@ -60,7 +60,7 @@ export function SectionList({ sections, openKeys, onToggle, onChange }: Props) {
                       aria-hidden
                     />
                     <span className="min-w-0">
-                      <span className="block truncate font-semibold text-navy">{heading || "No heading yet"}</span>
+                      <span className="line-clamp-2 font-semibold break-words text-navy sm:line-clamp-1">{heading || "No heading yet"}</span>
                       <span className="block truncate text-sm text-gray-600">
                         {label}
                         {index < introEnd ? ", beside the enquiry form" : ""}

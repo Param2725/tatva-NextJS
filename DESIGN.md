@@ -28,6 +28,17 @@ Inter throughout. Section headings are navy, bold or extra bold, and centred abo
 - Page banner: navy to deep blue gradient with a faint dot pattern (`PageHero.tsx`).
 - Icons: Lucide, usually in a tinted rounded square.
 
+## Admin
+
+The admin uses the same colours and type, but is quieter, because people work in it. Shared button, input and status styles are in `src/components/admin/styles.ts`.
+
+- Frame: navy column on the left from 1024 px, a navy bar with a menu button below that. Pages sit on `gray-50`.
+- Headings: navy, bold and left aligned, `text-2xl` for the page and `text-lg` for its parts.
+- Panels: white, `rounded-xl`, a thin grey border and no shadow. Only the save bar and dialogs have one.
+- Buttons: `rounded-lg`, 14 px. Blue for the main action, white with a border for others, red only for permanent deletion. Orange is left to the public site, except for the draft dot and the keyboard focus outline.
+- Status: a coloured dot with the word beside it, never a pill.
+- Removing something offers Undo. Only permanent deletion asks for confirmation.
+
 ## Not used
 
 - Pill labels above headings or on cards

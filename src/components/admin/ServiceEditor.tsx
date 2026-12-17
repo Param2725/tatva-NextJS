@@ -350,7 +350,7 @@ export function ServiceEditor({ id, version, service }: Omit<EditableService, "i
 
       <div data-save-bar className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 mt-10 rounded-xl border border-gray-300 bg-white px-4 py-3 shadow-lg sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <div role="status" className="min-w-0 text-sm text-gray-800">
+          <div role="status" className="min-w-0 flex-1 basis-36 text-sm text-gray-800">
             <p>
               {message && !isPending ? <span className="font-semibold">{message} </span> : null}
               {notice?.isConflict && !isPending ? (

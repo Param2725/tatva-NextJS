@@ -18,6 +18,8 @@ export function ServicePreview({ service }: { service: Service }) {
       setSize({ page: document.documentElement.clientWidth, box: box.clientWidth }),
     );
     observer.observe(box);
+    // Also changes when the scrollbar appears.
+    observer.observe(document.documentElement);
     return () => observer.disconnect();
   }, []);
 

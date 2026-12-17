@@ -122,19 +122,17 @@ The design is the original one, as the owner asked: same colours, text colours, 
 
 **Changed on 17 December 2026 at the owner's request:** enquiries were first saved to the database with an optional email alert. Both were removed, and enquiries now go only to WhatsApp. The site therefore cannot tell whether a visitor pressed send, and keeps no list of enquiries.
 
-### Phase 4. Admin foundation and service management
+### Phase 4. Admin foundation and service management (done)
 
-> **Status, 17 December 2026:** built and tested on the local database. Still to do:
-> compare the editor preview with the live page for all 12 services, check the editor at
-> 375 and 768 px, run the interface guidelines check, and update DESIGN.md and DEPLOYMENT.md.
-> Create an admin account with `npm run admin -- <username>`.
-- [ ] New admin shell, secure login, and a permission check in every server action
-- [ ] Service list: search, filter, reorder, publish or unpublish
-- [ ] Add and edit with section builder, SEO fields, unsaved-change warning and preview
-- [ ] Delete moves to archive with restore; permanent delete needs a second confirmation
-- [ ] Header, footer, homepage, contact dropdown and sitemap all read from this one list
+- [x] New admin shell, secure login, and a permission check in every server action
+- [x] Service list: search, filter, reorder, publish or unpublish
+- [x] Add and edit with section builder, SEO fields, unsaved-change warning and preview
+- [x] Delete moves to archive with restore; permanent delete needs a second confirmation
+- [x] Header, footer, homepage, contact dropdown and sitemap all read from this one list
 
 **Done when:** a new service added in admin appears everywhere on the site without a deploy.
+
+**Result (local production build, 17 December 2026):** a test service appeared on the homepage, services page, contact form, footer and sitemap without a rebuild. The editor preview matches the live page for all 12 services. Checked at 375, 768 and 1440 px and reviewed against web interface guidelines.
 
 ### Phase 5. Blogs
 - [ ] `/blogs` with categories and pagination, `/blogs/[slug]` with related posts and a link to a relevant service
