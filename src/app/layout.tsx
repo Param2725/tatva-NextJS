@@ -3,7 +3,8 @@ import { Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
+// Only the main character set loads early. The rest, such as ₹, loads where it is used.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -11,9 +12,6 @@ export const metadata: Metadata = {
     default: "Company Registration, MSME, Trademark & ISO Consultants in Ahmedabad | Tatva Consultancy",
     template: "%s | Tatva Consultancy",
   },
-  description:
-    "Company registration, MSME, trademark, GeM, ISO and industrial approvals handled by Tatva Consultancy, Ahmedabad. Helping Indian businesses since 2016.",
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
 };
 
 export const viewport: Viewport = { themeColor: "#03045e" };

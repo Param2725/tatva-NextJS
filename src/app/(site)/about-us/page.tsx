@@ -2,18 +2,22 @@ import { Award, CircleCheck, Clock, Heart, Mail, MapPin, Phone, ShieldCheck, Tar
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { bannerButton } from "@/components/site/button-classes";
 import { InfoBadge } from "@/components/site/InfoBadge";
 import { NavyCard } from "@/components/site/NavyCard";
 import { PageHero } from "@/components/site/PageHero";
+import { pageMetadata } from "@/lib/seo";
 import { getServices } from "@/lib/services";
 import { site } from "@/lib/site";
+import { breadcrumbData, businessData } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us: Business Registration & Certification",
-  description: `${site.legalName}, founded in Ahmedabad in ${site.foundedYear} by ${site.founder}. Registration, certification and compliance support across India.`,
-  alternates: { canonical: "/about-us" },
-};
+  description: `${site.name}, founded in Ahmedabad in ${site.foundedYear} by ${site.founder}. Registration, certification and compliance support across India.`,
+  path: "/about-us",
+  image: "about-us",
+});
 
 const strengths = [
   {
@@ -67,6 +71,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd data={[businessData(), breadcrumbData("About Us", "/about-us")]} />
       <PageHero
         title={
           <>

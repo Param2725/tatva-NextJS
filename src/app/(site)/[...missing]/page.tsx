@@ -1,6 +1,7 @@
-import { notFound } from "next/navigation";
+import { redirectOrNotFound } from "@/lib/redirects";
 
-/** Sends unknown addresses to the site's own 404 page, with its header and footer. */
-export default function MissingPage() {
-  notFound();
+/** Every address without a page ends up here. */
+export default async function MissingPage({ params }: { params: Promise<{ missing: string[] }> }) {
+  const { missing } = await params;
+  await redirectOrNotFound(`/${missing.join("/")}`);
 }

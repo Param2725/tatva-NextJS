@@ -12,6 +12,7 @@
     "seed": "tsx --env-file=.env.local scripts/seed-services.ts"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.2",
     "lucide-react": "^0.487.0",
     "mongoose": "^9.13.6",
     "next": "^16.5.2",

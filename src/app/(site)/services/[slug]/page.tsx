@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/site/PageHero";
 import { ServiceEnquiry } from "@/components/site/ServiceEnquiry";
 import { IntroText, ServiceSections } from "@/components/site/ServiceSections";
+import { redirectOrNotFound } from "@/lib/redirects";
+import { serviceMetadata } from "@/lib/seo";
 import { getService, getServices } from "@/lib/services";
+import { breadcrumbData, serviceData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,23 +15,14 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const service = await getService(slug);
-  if (!service) return {};
-
-  const title = service.seoTitle || service.title;
-  return {
-    // Some saved titles already end with the company name.
-    title: title.includes("Tatva") ? { absolute: title } : title,
-    description: service.seoDescription || service.summary,
-    alternates: { canonical: `/services/${slug}` },
-  };
+  const service = await getService((await params).slug);
+  return service ? serviceMetadata(service) : {};
 }
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = await getService(slug);
-  if (!service) notFound();
+  if (!service) return redirectOrNotFound(`/services/${slug}`);
 
   // Text at the start of the page sits beside the enquiry form.
   const firstBand = service.sections.findIndex((section) => section.type !== "text");
@@ -37,6 +31,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={[serviceData(service), breadcrumbData(service.name, `/services/${service.slug}`)]} />
       <PageHero title={service.title} intro={service.tagline} crumb={service.name} />
       <section className="bg-white py-16 lg:py-20">
         <div className="shell grid gap-12 lg:grid-cols-12">
