@@ -1,6 +1,6 @@
 # Deployment
 
-> **Not ready to launch.** Enquiry storage, the blog and the admin area are still being built (phases 2 to 7 of the plan). Deploying now would remove the existing admin dashboard.
+> **Not ready to launch.** Enquiry storage, the blog and the admin area are still being built (phases 3 to 7 of the plan). Deploying now would remove the existing admin dashboard.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ Set these before building. `.env.example` has the same list.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `SITE_URL` | Yes | Public address without a trailing slash, for example `https://tatvaconsultancy.in` |
+| `SITE_URL` | Yes | Public address without a trailing slash, for example `https://tatvaconsultancy.in`. Canonical links, the sitemap and social previews use it, so set it before building. |
 | `MONGODB_URI` | Yes | Connection string including the database name |
 
 ## Steps
@@ -32,6 +32,10 @@ Seed before building, because the build saves the pages it finds in the database
 - Open `/`, `/services` and one service page.
 - Open an address that does not exist and check that it shows the "page does not exist" screen.
 - View the page source of a service and check that its text is there, and that the canonical link uses the live domain.
+- Open `/sitemap.xml` and `/robots.txt` and check that they use the live domain.
+- Test the home page and one service page in Google's [Rich Results Test](https://search.google.com/test/rich-results).
+- Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
+- If the site answers on both `www` and the bare domain, redirect one to the other at the host.
 
 ## Good to know
 

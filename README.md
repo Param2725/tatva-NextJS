@@ -34,6 +34,10 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/lib/site.ts` | Phone, email, address, Google rating and other business facts |
 | `src/content/` | Starter services, client letters and client logos |
 | `src/lib/service-schema.ts` | What a service contains, and its validation |
+| `src/lib/seo.ts` | Page titles, descriptions and social previews |
+| `src/lib/structured-data.ts` | Business, service and breadcrumb data for search engines |
+| `src/lib/redirects.ts` | Sends old addresses to new ones, or shows the 404 page |
+| `src/app/social/` | Draws the preview pictures shown when a page is shared |
 | `src/app/(site)/` | Public pages |
 | `src/components/site/` | Page sections and shared parts |
 | `admin-backend/` | The previous Express backend, kept for reference until its features are moved |

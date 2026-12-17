@@ -102,14 +102,16 @@ scripts/seed-services.ts   loads the current 12 services
 
 The design is the original one, as the owner asked: same colours, text colours, font, hero, carousel and layouts, checked page by page against the old site. Pills, heading dashes and long dashes were removed here instead of in Phase 7. `DESIGN.md` records the look. The admin dashboard is not in the new app until Phases 4 and 6.
 
-### Phase 2. SEO
-- [ ] Unique title, description, canonical and social preview per page
-- [ ] `sitemap.xml` and `robots.txt`, generated from published content
-- [ ] Structured data: ProfessionalService, Service, BreadcrumbList, BlogPosting
-- [ ] Real 404s, permanent redirects for changed slugs, `/admin` set to noindex
-- [ ] Optimised images and a self-hosted font
+### Phase 2. SEO (done)
+- [x] Unique title, description, canonical and social preview per page
+- [x] `sitemap.xml` and `robots.txt`, generated from published content
+- [x] Structured data: ProfessionalService, WebSite, Service and BreadcrumbList. BlogPosting comes with the blog.
+- [x] Real 404s, permanent redirects for moved pages, `/admin` set to noindex. Admin will write the redirects when a slug changes.
+- [x] Optimised images and a self-hosted font
 
-**Done when:** every page passes with JavaScript disabled, structured data validates, and Lighthouse mobile scores at least 90 for performance and 95 for SEO.
+**Result (local production build, December 2026):** Lighthouse mobile scores 99 to 100 for performance and 100 for SEO on the pages tested. All pages show their text with JavaScript blocked. Structured data passed a local check of required fields. Run Google's Rich Results Test once the site is live.
+
+**Known gap:** accessibility scores 94 to 96 because white text on the brand orange has low contrast. The colours were kept as they were in the original design.
 
 ### Phase 3. Enquiries that arrive
 - [ ] Service page form saves the enquiry as soon as the visitor presses send

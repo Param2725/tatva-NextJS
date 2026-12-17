@@ -106,6 +106,8 @@ export const serviceSchema = z.object({
   seoTitle: text.default(""),
   seoDescription: text.default(""),
   sections: z.array(sectionSchema).default([]),
+  /** Set by the database. Starter content does not have it. */
+  updatedAt: z.date().optional(),
 });
 
 export type ServiceSection = z.infer<typeof sectionSchema>;
