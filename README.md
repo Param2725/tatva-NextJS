@@ -38,11 +38,10 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/lib/structured-data.ts` | Business, service and breadcrumb data for search engines |
 | `src/lib/redirects.ts` | Sends old addresses to new ones, or shows the 404 page |
 | `src/app/social/` | Draws the preview pictures shown when a page is shared |
-| `src/lib/enquiry-fields.ts` | Phone and email rules shared by the forms and the server |
-| `src/lib/enquiries.ts` | Saves enquiries |
-| `src/lib/enquiry-alert.ts` | Emails the office about new enquiries |
+| `src/lib/enquiry-fields.ts` | Phone and email rules shared by the enquiry forms |
+| `src/lib/enquiry-message.ts` | Writes the WhatsApp message that the contact form opens |
 | `src/app/(site)/` | Public pages |
-| `src/app/api/` | Endpoints, such as the one the forms send to |
+| `src/app/api/` | Endpoints, such as the one that opens WhatsApp when JavaScript has not loaded |
 | `src/components/site/` | Page sections and shared parts |
 | `admin-backend/` | The previous Express backend, kept for reference until its features are moved |
 

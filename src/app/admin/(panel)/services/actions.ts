@@ -8,7 +8,6 @@ import { checkService, type Issues } from "@/lib/admin/check-service";
 import { connectDb } from "@/lib/db";
 import { socialPages } from "@/lib/seo";
 import { serviceSchema, type ServiceStatus } from "@/lib/service-schema";
-import { EnquiryModel } from "@/models/Enquiry";
 import { RedirectModel } from "@/models/Redirect";
 import { ServiceModel } from "@/models/Service";
 
@@ -52,12 +51,11 @@ function refreshSite() {
 const isId = (id: unknown): id is string => typeof id === "string" && isValidObjectId(id);
 const servicePath = (slug: string) => `/services/${slug}`;
 
-/** After an address change: forwards the old one, and keeps enquiries linked to the service. */
+/** After an address change: forwards the old one. */
 async function moveService(from: string, to: string) {
   await RedirectModel.deleteMany({ from: servicePath(to) });
   await RedirectModel.updateMany({ to: servicePath(from) }, { $set: { to: servicePath(to) } });
   await RedirectModel.updateOne({ from: servicePath(from) }, { $set: { to: servicePath(to) } }, { upsert: true });
-  await EnquiryModel.updateMany({ service: from }, { $set: { service: to } });
 }
 
 type SaveInput = { id: string | null; version: string | null; service: unknown };

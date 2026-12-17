@@ -64,12 +64,12 @@ Unused packages (MUI, Emotion, react-dnd, react-slick and others) and the unused
 ```
 src/app/(site)/            home, about-us, contact, services, services/[slug], blogs, blogs/[slug]
 src/app/admin/login/
-src/app/admin/(panel)/     overview, enquiries, services, blogs, visitors
-src/app/api/               track, enquiries, media, admin export
+src/app/admin/(panel)/     overview, services, blogs, visitors
+src/app/api/               track, whatsapp, media, admin export
 src/app/sitemap.ts  robots.ts  not-found.tsx
 src/components/            site/, admin/, shared/
 src/lib/                   db, auth, analytics, seo, validation
-src/models/                Visit, Enquiry, Service, Post, Media, Redirect
+src/models/                Visit, Service, Post, Media, Redirect
 scripts/seed-services.ts   loads the current 12 services
 ```
 
@@ -78,7 +78,7 @@ scripts/seed-services.ts   loads the current 12 services
 - **Service**: title, slug, short description, icon, features, price label, order, status (draft, published, archived), SEO title and description, and ordered content sections.
 - **Service sections**: text, card grid, steps, table, checklist, two-column, FAQ. These cover every layout on the current 12 pages, including the ISO comparison table and MSME classification.
 - **Post**: title, slug, excerpt, cover and alt text, body, category, tags, author, status, published date, SEO fields.
-- **Enquiry**: name, phone, email, service, message, source page, referrer, status (new, contacted, in progress, won, lost), notes, timestamps.
+- **WhatsApp click**: service, page and time only. No personal details.
 - **Visit**: existing fields stay. Adds anonymous visitor ID, session ID, traffic source and a bot flag.
 - **Redirect**: old path to new path, written automatically when a slug changes.
 
@@ -114,18 +114,13 @@ The design is the original one, as the owner asked: same colours, text colours, 
 **Known gap:** accessibility scores 94 to 96 because white text on the brand orange has low contrast. The colours were kept as they were in the original design.
 
 ### Phase 3. Enquiries that arrive (done)
-- [x] Service page form saves the enquiry as soon as the visitor presses send
-- [x] Visitor then lands on `/contact` with name, email, phone and service filled in, to add a message and confirm
-- [x] Confirming updates the same enquiry, so there are no duplicates, and leaving early still keeps the lead
-- [x] Personal details pass through session storage, never the URL
-- [x] WhatsApp becomes a clear button after saving, not an automatic popup
-- [x] Success appears only once saved; errors keep what was typed and offer phone and WhatsApp
-- [x] Server validation, hidden spam trap, rate limit
-- [x] Optional email alert for each new enquiry, off until email credentials are supplied
+- [x] Service page form leads to `/contact` with name, email, phone and service filled in, to add a message
+- [x] Contact form opens WhatsApp with a structured message ready, so the visitor only has to press send
+- [x] Personal details pass through session storage, never the site's URL
+- [x] The form keeps what was typed, says to press send in WhatsApp, and offers a link and the phone number if WhatsApp did not open
+- [x] Works before the page's JavaScript has loaded, through `/api/whatsapp`
 
-**Result:** a test enquiry from each of the 12 services was saved once, with the right service. They were checked in the database, because the admin inbox arrives in Phase 6.
-
-Enquiries caught by the spam trap are saved and marked `isSpam`, with no email, so a real one is never lost. Those sent from a service page but not finished on the contact form have `confirmed: false`. The inbox should show both. Alert emails were tested against a local stand-in, not a real mail account.
+**Changed on 17 December 2026 at the owner's request:** enquiries were first saved to the database with an optional email alert. Both were removed, and enquiries now go only to WhatsApp. The site therefore cannot tell whether a visitor pressed send, and keeps no list of enquiries.
 
 ### Phase 4. Admin foundation and service management
 
@@ -151,12 +146,10 @@ Enquiries caught by the spam trap are saved and marked `isSpam`, with no email, 
 
 ### Phase 6. Dashboard
 Overview, in the order an owner needs it:
-- [ ] **Needs attention:** new enquiries not yet contacted, oldest first, with call and WhatsApp buttons
-- [ ] **Key numbers:** enquiries, visitors, enquiry rate, won; each compared with an equal previous period
-- [ ] **Trend:** visitors and enquiries over time, with today, 7, 30, 90 day and custom ranges
-- [ ] **By service:** views, enquiries and enquiry rate, to show which services sell
+- [ ] **Key numbers:** visitors, WhatsApp clicks (times a form opened WhatsApp) and click rate; each compared with an equal previous period
+- [ ] **Trend:** visitors and WhatsApp clicks over time, with today, 7, 30, 90 day and custom ranges
+- [ ] **By service:** views, WhatsApp clicks and click rate, to show which services draw interest
 - [ ] **Sources, pages, cities, devices:** clicking any row filters the whole dashboard
-- [ ] Enquiries inbox with search, status, notes, CSV export, a spam filter and a mark for unfinished enquiries
 - [ ] Live visitors and CSV/PDF export kept, both following the selected range
 
 Accuracy rules:
@@ -220,7 +213,7 @@ Confirmed by the owner on 16 December 2026:
   - At least one review on the listing describes product photography, so the owner can hide a review from the site.
   - Ratings stay out of structured data: Google does not show stars for a business's reviews on its own site.
 - **Kept by the owner's decision (17 December 2026):** the GeM carousel picture, which says "Trusted by 500+ businesses", and the five stars on client letters.
-- **Enquiry alerts** go to the address already on the site. `info@tatvaconsultancy.in`, kept as one setting.
+- **Enquiries** go to the WhatsApp number already on the site, kept as one setting in `src/lib/site.ts`. No email or database copy.
 
 ## 6. Still needed
 
