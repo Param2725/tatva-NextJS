@@ -78,8 +78,8 @@ scripts/seed-services.ts   loads the current 12 services
 - **Service**: title, slug, short description, icon, features, price label, order, status (draft, published, archived), SEO title and description, and ordered content sections.
 - **Service sections**: text, card grid, steps, table, checklist, two-column, FAQ. These cover every layout on the current 12 pages, including the ISO comparison table and MSME classification.
 - **Post**: title, slug, excerpt, cover and alt text, body, category, author, suggested service, status, published date, SEO fields.
-- **WhatsApp click**: service, page and time only. No personal details.
-- **Visit**: existing fields stay. Adds anonymous visitor ID, session ID, traffic source and a bot flag.
+- **WhatsApp click**: stored with the visits. Holds the service, page and time, plus the source, city, device and random visitor ID of that visit, so filters and the click rate work. No name, phone number, email or message.
+- **Visit**: existing fields stay, except that new visits no longer store the IP address. Adds anonymous visitor ID, session ID, traffic source and a bot flag.
 - **Redirect**: old path to new path, written automatically when a slug changes.
 
 ## 3. Phases
@@ -148,21 +148,24 @@ The design is the original one, as the owner asked: same colours, text colours, 
 
 ### Phase 6. Dashboard
 Overview, in the order an owner needs it:
-- [ ] **Key numbers:** visitors, WhatsApp clicks (times a form opened WhatsApp) and click rate; each compared with an equal previous period
-- [ ] **Trend:** visitors and WhatsApp clicks over time, with today, 7, 30, 90 day and custom ranges
-- [ ] **By service:** views, WhatsApp clicks and click rate, to show which services draw interest
-- [ ] **Sources, pages, cities, devices:** clicking any row filters the whole dashboard
-- [ ] Live visitors and CSV/PDF export kept, both following the selected range
+- [x] **Key numbers:** visitors, WhatsApp clicks (times a form opened WhatsApp) and click rate; each compared with an equal previous period
+- [x] **Trend:** visitors and WhatsApp clicks over time, with today, 7, 30, 90 day and custom ranges
+- [x] **By service:** views, WhatsApp clicks and click rate, to show which services draw interest
+- [x] **Sources, pages, cities, devices:** clicking any row filters the whole dashboard
+- [x] Live visitor count kept. Latest activity and the CSV/PDF export follow the selected range and filters
 
 Accuracy rules:
-- [ ] All days use India time; "today so far" compares with yesterday up to the same hour
-- [ ] Server clock, bot filtering, and admin visits excluded
-- [ ] Visitors counted by anonymous ID; sessions end after 30 minutes idle
-- [ ] City from whichever location headers the host sends (Vercel, Netlify, Cloudflare), falling back to an IP lookup, with "Unknown" shown as unknown
-- [ ] Last-updated time always visible, and failed refreshes say so
-- [ ] Every metric has a short definition, and tests with known data check every figure
+- [x] All days use India time; "today so far" compares with yesterday up to the same hour
+- [x] Server clock, bot filtering, and admin visits excluded
+- [x] Visitors counted by anonymous ID; sessions end after 30 minutes idle
+- [x] Comparisons only between periods counted the same way: figures of the old website are never compared with new ones, and its visitors are left out of click rates
+- [x] City from whichever location headers the host sends (Vercel, Netlify, Cloudflare), falling back to an IP lookup, with "Unknown" shown as unknown
+- [x] Last-updated time always visible, and failed refreshes say so
+- [x] Every metric has a short definition, and tests with known data check every figure
 
 Limit to expect: old visits can be regrouped into India time, but they hold no visitor ID or full browser string. Visitor counts are fully accurate only from launch, so the dashboard marks that date.
+
+**Added while building:** visits (sessions) as a fourth key number, a table view of the chart, a sort on the services table, and a list of the latest activity.
 
 **Done when:** figures match direct database counts for the same range.
 
