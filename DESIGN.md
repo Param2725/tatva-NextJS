@@ -28,6 +28,12 @@ Inter throughout. Section headings are navy, bold or extra bold, and centred abo
 - Page banner: navy to deep blue gradient with a faint dot pattern (`PageHero.tsx`).
 - Icons: Lucide, usually in a tinted rounded square.
 
+## Accessibility
+
+- Keyboard focus shows a 2 px outline: `orange-deep` on light backgrounds and white on dark ones. Navy gradients get this by themselves. Mark any other dark area with `data-dark`.
+- Small controls keep their look and get a larger tap area with an invisible `after:` layer.
+- White on orange (2.6:1) and cyan on white (2.5:1) are below the 4.5:1 that WCAG asks for small text. They are the brand's original colours and were kept on purpose. Use neither pair for new small text.
+
 ## Blog posts
 
 - Text is left aligned, in the `.article` styles of `globals.css`. The admin editor uses the same ones, so writing looks like the finished page.
@@ -41,7 +47,7 @@ The admin uses the same colours and type, but is quieter, because people work in
 - Frame: navy column on the left from 1024 px, a navy bar with a menu button below that. Pages sit on `gray-50`.
 - Headings: navy, bold and left aligned, `text-2xl` for the page and `text-lg` for its parts.
 - Panels: white, `rounded-xl`, a thin grey border and no shadow. Only the save bar and dialogs have one.
-- Buttons: `rounded-lg`, 14 px. Blue for the main action, white with a border for others, red only for permanent deletion. Orange is left to the public site, except for the draft dot and the keyboard focus outline.
+- Buttons: `rounded-lg`, 14 px. Blue for the main action, white with a border for others, red only for permanent deletion. Orange is left to the public site, except for the draft dot.
 - Status: a coloured dot with the word beside it, never a pill.
 - Dashboard: visitors are blue and WhatsApp clicks are `orange-deep`, because `orange` is too pale on white for a chart. The period before is grey. Each measure has its own scale, never two on one chart.
 - Dashboard text is never in a chart colour. Green and red are only for up and down, always with an arrow and words.

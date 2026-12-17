@@ -110,7 +110,7 @@ export function Testimonials() {
                       onClick={() => open(item)}
                       aria-label={`Read more: the full letter from ${item.company}`}
                       style={{ color: item.color }}
-                      className="font-semibold not-italic hover:underline"
+                      className="relative font-semibold not-italic after:absolute after:-inset-x-2 after:-inset-y-2.5 hover:underline"
                     >
                       Read more
                     </button>
@@ -169,10 +169,10 @@ export function Testimonials() {
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <Initials item={selected} className="size-10 shadow-md sm:size-12" />
                 <div className="min-w-0">
-                  <h3 id="letter-heading" className="truncate text-base font-bold text-navy sm:text-lg">
+                  <h3 id="letter-heading" className="text-base font-bold wrap-break-word text-navy sm:text-lg">
                     {selected.name || selected.role}
                   </h3>
-                  <p className="truncate text-xs text-gray-500 sm:text-sm">{byline(selected)}</p>
+                  <p className="text-xs wrap-break-word text-gray-500 sm:text-sm">{byline(selected)}</p>
                   <div className="mt-1 flex flex-wrap items-center gap-2">
                     <Stars count={selected.rating} />
                     <span style={{ color: selected.color }} className="text-[11px] font-bold">
@@ -190,7 +190,8 @@ export function Testimonials() {
                 <X size={20} aria-hidden />
               </button>
             </div>
-            <p className="max-h-[60vh] overflow-y-auto overscroll-contain p-5 text-sm leading-relaxed whitespace-pre-line text-gray-700 sm:p-8 sm:text-[15.5px]">
+            {/* Can be focused, so the arrow keys scroll a long letter. */}
+            <p tabIndex={0} className="max-h-[60vh] overflow-y-auto overscroll-contain p-5 text-sm leading-relaxed -outline-offset-2 whitespace-pre-line text-gray-700 sm:p-8 sm:text-[15.5px]">
               {selected.text}
             </p>
           </>

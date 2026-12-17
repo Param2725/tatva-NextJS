@@ -24,7 +24,7 @@ export function AdminNav({ username }: { username: string }) {
   return (
     <header className="bg-navy lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:flex-col">
       <div className="flex items-center justify-between px-4 py-3 lg:px-6 lg:pt-7 lg:pb-6">
-        <AdminLink href="/admin" aria-label="Tatva admin">
+        <AdminLink href="/admin" aria-label="Tatva Consultancy Services, dashboard">
           <Logo className="text-2xl lg:text-[1.75rem]" />
         </AdminLink>
         <button

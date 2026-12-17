@@ -72,6 +72,7 @@ export function PremiumCarousel() {
       <div className="shell w-full">
         <div
           {...pauseProps}
+          data-dark
           role="region"
           aria-roledescription="carousel"
           aria-label="Our registration services"

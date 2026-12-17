@@ -250,14 +250,14 @@ export function ContentList({ items: saved, noun, base, setStatus, remove, reord
                   <AdminLink
                     href={`${base}/${item.id}`}
                     draggable={false}
-                    className="block truncate font-semibold text-navy hover:underline"
+                    className="line-clamp-2 font-semibold text-navy hover:underline md:line-clamp-1"
                   >
                     {item.name}
                   </AdminLink>
                   <p className="truncate text-sm text-gray-600">{item.path}</p>
                 </div>
 
-                <div className="flex w-full items-center justify-between gap-3 pl-2 md:w-auto md:pl-0">
+                <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 pl-2 md:w-auto md:flex-nowrap md:pl-0">
                   <div className="shrink-0 text-sm md:w-28">
                     <p className="flex items-center gap-2 font-medium text-gray-800">
                       <span className={`size-2 rounded-full ${statusDots[item.status]}`} aria-hidden />
@@ -267,7 +267,7 @@ export function ContentList({ items: saved, noun, base, setStatus, remove, reord
                       <p className="text-gray-600 tabular-nums">{dateFormat.format(new Date(item.updatedAt))}</p>
                     ) : null}
                   </div>
-                  <div className="flex shrink-0 items-center justify-end md:w-56">
+                  <div className="ml-auto flex shrink-0 items-center justify-end md:w-56">
                     {item.status === "published" ? (
                       <>
                         <a

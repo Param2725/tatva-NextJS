@@ -185,7 +185,7 @@ function CardsFields({ section, path, onChange }: FieldsProps<"cards">) {
         </select>
       </label>
       <label className="flex items-start gap-2.5 text-sm text-gray-800">
-        <input type="checkbox" checked={section.joined ?? false} onChange={(event) => onChange({ joined: event.target.checked || undefined })} className="mt-0.5 size-4 accent-blue" />
+        <input type="checkbox" checked={section.joined ?? false} onChange={(event) => onChange({ joined: event.target.checked || undefined })} className="mt-0.5 size-4 shrink-0 accent-blue" />
         Join to the section above, on the same background
       </label>
       <Opening section={section} path={path} onChange={onChange} />

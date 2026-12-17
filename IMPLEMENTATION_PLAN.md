@@ -172,9 +172,9 @@ Accuracy rules:
 The public site keeps its original look. This phase fixes faults and does not redesign.
 - [x] `DESIGN.md` written from the original look
 - [x] Label pills, badge pills, heading dashes and long dashes removed
-- [ ] New blog and admin pages match `DESIGN.md`
-- [ ] Keyboard access, focus states, contrast and reduced motion on every page
-- [ ] Checked at 375, 768 and 1440 px, then reviewed against web interface guidelines
+- [x] New blog and admin pages match `DESIGN.md`
+- [x] Keyboard access, focus states, contrast and reduced motion on every page. The original orange and cyan stay below the contrast guideline, as `DESIGN.md` notes
+- [x] Checked at 320, 375, 768 and 1440 px, then reviewed against web interface guidelines
 
 ### Phase 8. Handover
 Deployment is done by someone else. Our job ends with code they can deploy without asking us questions.

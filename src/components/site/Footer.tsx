@@ -32,7 +32,7 @@ function LinkList({ title, links }: { title: string; links: { label: string; hre
           <li key={link.href}>
             <Link
               href={link.href}
-              className="flex items-center gap-1.5 text-[13.5px] font-medium text-white/60 transition-colors duration-200 hover:text-aqua"
+              className="relative flex items-center gap-1.5 text-[13.5px] font-medium text-white/60 transition-colors duration-200 after:absolute after:inset-x-0 after:-inset-y-[5px] hover:text-aqua"
             >
               <ArrowRight size={11} className="shrink-0" aria-hidden />
               {link.label}
@@ -60,7 +60,7 @@ export function Footer({ services }: { services: Service[] }) {
                 <a
                   href={href}
                   {...(href === site.mapUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="flex items-start gap-2.5 text-[13.5px] text-white/75 transition-colors hover:text-white"
+                  className="relative flex items-start gap-2.5 text-[13.5px] text-white/75 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 hover:text-white"
                 >
                   <Icon size={14} className="mt-[3px] shrink-0 text-aqua" aria-hidden />
                   {text}
