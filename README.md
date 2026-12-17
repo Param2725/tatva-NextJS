@@ -4,7 +4,7 @@ The website for [Tatva Consultancy](https://tatvaconsultancy.in/), Ahmedabad. Bu
 
 ## Run it locally
 
-You need Node.js 20.9 or newer.
+You need Node.js 20.9 to 24.
 
 ```bash
 npm install
@@ -26,7 +26,6 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `npm run typecheck` | TypeScript checks |
 | `npm run lint` | Code style checks |
 | `npm test` | Checks every dashboard figure against visits with known answers, in a temporary database |
-| `npm run visits:upgrade` | Prepares visits recorded by the old website for the dashboard |
 | `npm run seed` | Adds missing starter services, and never changes existing ones |
 | `npm run admin -- <username>` | Creates an admin account for `/admin`, or changes its password |
 | `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits** |
@@ -53,6 +52,5 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/components/site/` | Page sections and shared parts |
 | `src/components/admin/` | Admin screens, including the dashboard and the service and post editors |
 | `src/lib/admin/` | Sign-in, and loading and checking services and posts for the admin |
-| `admin-backend/` | The previous Express backend, kept for reference. Its features have been moved, and nothing here uses it |
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.
+See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site and its Express backend are at the git tag `vite-original`.

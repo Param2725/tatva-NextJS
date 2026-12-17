@@ -2,7 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import PDFDocument from "pdfkit";
-import { axisLabel, comparedWith, dateOf, dayAndTime, number, percent, periodName } from "@/lib/analytics/format";
+import { axisLabel, comparedWith, dayAndTime, number, percent, periodName } from "@/lib/analytics/format";
 import type { Dashboard, Row } from "@/lib/analytics/dashboard";
 import { filterNames } from "@/lib/analytics/filters";
 import { site } from "@/lib/site";
@@ -22,7 +22,7 @@ const readFonts = () =>
 type Align = "left" | "right";
 type Column = { title: string; width: number; align?: Align };
 
-/** The dashboard on paper: key numbers, the trend, services and the four lists. */
+/** The dashboard on paper: key numbers, the trend, services and the three lists. */
 export async function pdfExport(data: Dashboard): Promise<Buffer> {
   const [medium, bold] = await readFonts();
   // Naming a font here keeps pdfkit from looking for its own font files.
@@ -61,7 +61,7 @@ export async function pdfExport(data: Dashboard): Promise<Buffer> {
     ["Visitors", number(totals.visitors), previous && number(previous.visitors)],
     ["Visits", number(totals.visits), previous && number(previous.visits)],
     ["WhatsApp clicks", number(totals.clicks), previous && number(previous.clicks)],
-    ["Click rate", percent(totals.clickers, totals.measured), previous && percent(previous.clickers, previous.measured)],
+    ["Click rate", percent(totals.clickers, totals.visitors), previous && percent(previous.clickers, previous.visitors)],
   ] as const;
   y += 8;
   rule(margin, y, width);
@@ -73,19 +73,9 @@ export async function pdfExport(data: Dashboard): Promise<Buffer> {
     if (before) write(`${before} before`, x, y + 49, 9, { colour: colours.quiet, width: space });
   });
   y += 66;
-  write(previous ? `Before means ${comparedWith(data.period)}.` : "No comparison yet, because the whole period before this one was not counted in the same way.", margin, y, 8.5, {
+  write(previous ? `Before means ${comparedWith(data.period)}.` : "No comparison yet, because the whole period before this one was not counted.", margin, y, 8.5, {
     colour: colours.quiet,
   });
-  if (data.exactSince) {
-    y += 13;
-    write(
-      `Visitors before ${dateOf(data.exactSince)} are estimates from the old website, which did not count WhatsApp clicks.`,
-      margin,
-      y,
-      8.5,
-      { colour: colours.quiet },
-    );
-  }
   y += 24;
 
   // Trend, as two plots that share the days below them
@@ -153,7 +143,7 @@ export async function pdfExport(data: Dashboard): Promise<Buffer> {
       { title: "WhatsApp clicks", width: 90, align: "right" },
       { title: "Click rate", width: 90, align: "right" },
     ],
-    services.map((row) => [row.name, number(row.views), number(row.clicks), percent(row.clickers, row.measured)]),
+    services.map((row) => [row.name, number(row.views), number(row.clicks), percent(row.clickers, row.viewers)]),
     margin,
     y,
   );
@@ -171,13 +161,10 @@ export async function pdfExport(data: Dashboard): Promise<Buffer> {
       x,
       y,
     );
-  for (const [first, second] of [
-    [["Sources", data.sources, "clicks"], ["Pages", data.pages, "views"]],
-    [["Cities", data.cities, "clicks"], ["Devices", data.devices, "clicks"]],
-  ] as const) {
-    makeRoom(Math.min(10, Math.max(first[1].length, second[1].length)));
-    y = Math.max(list(first[0], first[1], first[2], margin), list(second[0], second[1], second[2], margin + half + 24));
-  }
+  makeRoom(Math.min(10, Math.max(data.sources.length, data.pages.length)));
+  y = Math.max(list("Sources", data.sources, "clicks", margin), list("Pages", data.pages, "views", margin + half + 24));
+  makeRoom(data.devices.length);
+  list("Devices", data.devices, "clicks", margin);
 
   const { start, count } = doc.bufferedPageRange();
   for (let page = start; page < start + count; page += 1) {

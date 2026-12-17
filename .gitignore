@@ -16,8 +16,7 @@ sketch
 .env
 
 # Admin backend
-admin-backend/.env
-admin-backend/node_modules
+/admin-backend/
 
 # End of https://mrkandreev.name/snippets/gitignore-generator/#react
 

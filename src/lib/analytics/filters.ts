@@ -1,6 +1,6 @@
 /* What the dashboard can be narrowed down to. Kept in its address, so a view can be bookmarked. */
 
-export const filterNames = ["service", "source", "page", "city", "device"] as const;
+export const filterNames = ["service", "source", "page", "device"] as const;
 export type FilterName = (typeof filterNames)[number];
 export type Filters = Partial<Record<FilterName, string>>;
 

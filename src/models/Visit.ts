@@ -8,9 +8,7 @@ export const visitLength = 30 * 60_000;
 
 /**
  * One thing a visitor did: opened a page, or opened WhatsApp from a form.
- * It holds no name, phone number, email or IP address. Records from the old
- * website are also in this collection. `npm run visits:upgrade` fills in the
- * fields they lack, and until then the dashboard leaves them out.
+ * It holds no name, phone number, email, IP address or place.
  */
 export type Visit = {
   event: "view" | "whatsapp";
@@ -25,14 +23,9 @@ export type Visit = {
   source: string;
   /** Page that linked here, without its query string. */
   referrer: string;
-  city: string;
-  region: string;
-  country: string;
   device: Device;
   browser: string;
   isBot: boolean;
-  /** From the old website, so visitor and visit are worked out from the IP address. */
-  isOld?: boolean;
   timestamp: Date;
 };
 
@@ -44,13 +37,9 @@ const visitMongoSchema = new Schema<Visit>({
   service: String,
   source: { type: String, required: true },
   referrer: { type: String, default: "" },
-  city: { type: String, default: "Unknown" },
-  region: { type: String, default: "Unknown" },
-  country: { type: String, default: "Unknown" },
   device: { type: String, enum: devices, required: true },
   browser: { type: String, default: "Unknown" },
   isBot: { type: Boolean, required: true },
-  isOld: Boolean,
   timestamp: { type: Date, required: true },
 });
 

@@ -13,10 +13,10 @@ function changeInCount(now: number, before: number): Change {
 }
 
 function changeInRate(now: Totals, before: Totals): Change {
-  if (!now.measured || !before.measured) return { direction: 0, text: "Nothing to compare" };
-  const text = percent(before.clickers, before.measured);
-  if (text === percent(now.clickers, now.measured)) return { direction: 0, text: `Same as ${text} before` };
-  const direction = now.clickers / now.measured > before.clickers / before.measured ? 1 : -1;
+  if (!now.visitors || !before.visitors) return { direction: 0, text: "Nothing to compare" };
+  const text = percent(before.clickers, before.visitors);
+  if (text === percent(now.clickers, now.visitors)) return { direction: 0, text: `Same as ${text} before` };
+  const direction = now.clickers / now.visitors > before.clickers / before.visitors ? 1 : -1;
   return { direction, text: `${direction > 0 ? "Up" : "Down"} from ${text}` };
 }
 
@@ -38,7 +38,7 @@ export function KeyNumbers({ data }: { data: Dashboard }) {
     {
       label: "Click rate",
       meaning: "Share of visitors who opened WhatsApp",
-      value: percent(totals.clickers, totals.measured),
+      value: percent(totals.clickers, totals.visitors),
       change: previous && changeInRate(totals, previous),
     },
   ];
@@ -69,7 +69,7 @@ export function KeyNumbers({ data }: { data: Dashboard }) {
       <p className="mt-2 text-sm text-gray-600">
         {previous
           ? `Compared with ${comparedWith(data.period)}.`
-          : "No comparison yet, because the whole period before this one was not counted in the same way."}
+          : "No comparison yet, because the whole period before this one was not counted."}
       </p>
     </section>
   );

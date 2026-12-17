@@ -1,65 +1,97 @@
 # Deployment
 
-> **Not ready to launch.** The features are complete, but the last checks of phases 7 and 8 of the plan are still to be done.
+The whole website is one Next.js app: pages, blog, admin area and dashboard. There is no separate backend to host. You need:
 
-## Requirements
+- a MongoDB database, such as a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
+- one host, **either Vercel or Render**, not both
 
-- Any host that runs Node.js 20.9 or newer. Nothing in the code depends on a particular host.
-- A MongoDB database, such as MongoDB Atlas, that accepts connections from the host.
-- Internet access during the build, to fetch the font.
+There is one setting to fill in, `MONGODB_URI`.
 
-## Environment variables
+## 1. Create the database
 
-Set these before building. `.env.example` has the same list.
+1. In MongoDB Atlas, create a cluster. Choose Mumbai if it is offered.
+2. Under **Database Access**, add a user with a long, generated password made of letters and numbers only. Other characters have to be encoded in the address.
+3. Under **Network Access**, allow `0.0.0.0/0`. Vercel and Render connect from changing addresses, so the password is what protects the database.
+4. Choose **Connect**, then **Drivers**, and copy the connection string. Put the password in, and the name `tatva` before the `?`:
 
-| Variable | Required | Purpose |
-|---|---|---|
-| `SITE_URL` | Yes | Public address without a trailing slash, for example `https://tatvaconsultancy.in`. Canonical links, the sitemap and social previews use it, so set it before building. |
-| `MONGODB_URI` | Yes | Connection string including the database name |
+   ```
+   mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/tatva?retryWrites=true&w=majority
+   ```
 
-Optional, read when the server starts:
+## 2. Fill the database, once
 
-| Variable | Purpose |
-|---|---|
-| `CLIENT_IP_HEADER` | Header that holds the visitor's IP address, used to limit sign-in attempts and to look up the visitor's city. The default is `x-forwarded-for`. Behind Cloudflare, use `cf-connecting-ip`. |
+Do this on your own computer, before the first deploy. You need Node.js 20.9 to 24.
 
-Enquiries go to the office on WhatsApp, at the number in `src/lib/site.ts`. The site does not store or email them.
+1. Clone this repository and run `npm ci`.
+2. Create a file named `.env.local` in the project folder, with one line. Git ignores this file.
 
-## Visitor figures
+   ```
+   MONGODB_URI=the connection string from step 1
+   ```
 
-- The site counts its own visits and stores them in the `visits` collection. A cookie with a random ID tells browsers apart. No name, phone number, email or IP address is stored with a visit.
-- The city comes from the headers of Vercel, Netlify or Cloudflare. On Cloudflare, turn on the managed transform "Add visitor location headers". When the host sends no city, the server asks `ipapi.co`, as the old website did. That sends the visitor's IP address to that service, and its free plan has a daily limit, after which cities show as "Unknown".
-- Visits from the old website appear on the dashboard only after step 7 below.
+3. Load the 12 services: `npm run seed`
+4. Create the admin account: `npm run admin -- yourname`, then type a password of at least 12 characters.
 
-## Steps
+Running `npm run seed` again never changes services that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again for the same name changes its password.
 
-1. **Back up the existing database** if you are reusing it.
-2. Install with `npm ci`.
-3. Load the services once. With `MONGODB_URI` in `.env.local`, run `npm run seed`. It never changes services that already exist. Do not pass `--overwrite` on a live database.
-4. Build with `npm run build`.
-5. Start with `npm start`. Set `PORT` if the host needs a specific port.
-6. Create the first admin account. With the live `MONGODB_URI` in `.env.local`, run `npm run admin -- <username>` and type a password of at least 12 characters. Then sign in at `/admin`. Running it again for the same name changes the password and signs that account out everywhere.
-7. If the database holds visits from the old website, stop the old backend, then run `npm run visits:upgrade` once with the live `MONGODB_URI` in `.env.local`. It adds the fields that the dashboard needs and changes nothing else. It is safe to run twice.
+## 3. Host it
 
-Seed before building, because the build saves the pages it finds in the database.
+### Option A: Vercel
 
-## After deploying
+1. Choose **Add New**, then **Project**, and import the repository. Vercel recognises Next.js, so leave the build settings alone.
+2. Under **Environment Variables**, add `MONGODB_URI`.
+3. Deploy.
 
-- Open `/`, `/services` and one service page.
-- Open an address that does not exist and check that it shows the "page does not exist" screen.
-- View the page source of a service and check that its text is there, and that the canonical link uses the live domain.
-- Fill in the form on a service page, then send the contact form it leads to. Check that WhatsApp opens a chat with the right number and that the message holds every detail.
+`vercel.json` runs the server in Mumbai, close to the visitors. Vercel's free plan is for [non-commercial use only](https://vercel.com/docs/limits/fair-use-guidelines), so a business website needs a paid plan.
+
+### Option B: Render
+
+1. Choose **New**, then **Web Service**, and connect the repository.
+2. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Language | `Node` |
+   | Region | Singapore, the closest to India |
+   | Build command | `npm ci --include=dev && npm run build` |
+   | Start command | `npm start` |
+
+3. Under **Environment Variables**, add `MONGODB_URI`.
+4. Deploy.
+
+Render's free plan [stops the website after 15 minutes without visitors](https://render.com/docs/free), and the next visitor waits about a minute. Use a paid plan for the live site.
+
+## 4. Connect the domain
+
+Try the site on the address the host gives you first. Then add `tatvaconsultancy.in` and `www.tatvaconsultancy.in` in the host's domain settings, with one redirecting to the other, and make the DNS changes it shows. Leave the domain's `MX` and `TXT` records as they are, so email keeps working.
+
+Once the new site is live, the old website and its backend on Render can be switched off. The new site uses neither them nor their database.
+
+## 5. Check it
+
+- Open the home page, a service page and an address that does not exist.
+- Fill in the form on a service page, then send the contact form it leads to. WhatsApp should open a chat with the right number and every detail.
 - Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
-- In `/admin/blogs`, add a draft post with a picture, and check that the picture uploads. Then archive and delete the draft.
-- In a private window, open three pages and send the contact form. Then open `/admin` in your normal browser and check that the dashboard shows one more visitor and one WhatsApp click, with the right city. Browsers that have signed in to the admin are never counted.
+- In `/admin/blogs`, add a draft with a picture. Then archive and delete it.
+- In a private window, open three pages. The dashboard should then show one more visitor. Browsers that have signed in to the admin are never counted.
 - Download the CSV and the PDF from the dashboard.
-- Open `/sitemap.xml` and `/robots.txt` and check that they use the live domain.
-- Test the home page and one service page in Google's [Rich Results Test](https://search.google.com/test/rich-results).
+- Open `/sitemap.xml` and check that it uses the live domain.
 - Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
-- If the site answers on both `www` and the bare domain, redirect one to the other at the host.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| The build stops with a MongoDB error | Check `MONGODB_URI` at the host, and that Network Access allows `0.0.0.0/0`. |
+| The services are missing | The database was empty during the build. Do step 2, then deploy again. |
+| "Too many attempts" when signing in | Wait 15 minutes. After 10 attempts for one username, sign-in pauses for that username. |
+| A changed setting has no effect | Deploy again. |
 
 ## Good to know
 
-- Pages are pre-rendered. They refresh when something is saved in the admin, and otherwise at most once an hour.
-- Pictures in blog posts are stored in MongoDB as WebP, so the host needs no file storage. The host must accept request bodies of 4 MB on `/admin/pictures`.
-- Without `MONGODB_URI`, a build uses the starter content. The production server still needs it: without it, page refreshes fail with an error in the server log, and visitors keep seeing the starter content.
+- The public address is `https://tatvaconsultancy.in`, set in `src/lib/site.ts`. To use another domain, set `SITE_URL`, without a trailing slash, before building.
+- Enquiries go to the office on WhatsApp. The website does not store or email them.
+- The dashboard starts from zero and counts visits with a random code in a cookie. It stores no names, phone numbers, IP addresses or places.
+- Pages refresh when something is saved in the admin, and otherwise at most once an hour.
+- Blog pictures are stored in MongoDB, so the host needs no file storage.
+- Any other host with Node.js 20.9 to 24 works with the same commands as Render.

@@ -1,6 +1,6 @@
 import { Schema, model, models, type Model } from "mongoose";
 
-/** Counts requests from one visitor. MongoDB deletes each record once it expires. */
+/** Counts requests of one kind, such as sign-in attempts for one username. MongoDB deletes each record once it expires. */
 export type RateLimit = { _id: string; count: number; expiresAt: Date };
 
 const rateLimitMongoSchema = new Schema<RateLimit>({

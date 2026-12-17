@@ -6,7 +6,7 @@ import { number, percent } from "@/lib/analytics/format";
 import { Panel } from "@/components/admin/dashboard/Panel";
 import type { ServiceRow } from "@/lib/analytics/dashboard";
 
-const rate = ({ clickers, measured }: ServiceRow) => (measured ? clickers / measured : -1);
+const rate = ({ clickers, viewers }: ServiceRow) => (viewers ? clickers / viewers : -1);
 
 const columns = [
   { key: "views", label: "Page views", short: "Views", value: (row: ServiceRow) => row.views },
@@ -79,7 +79,7 @@ export function ServiceTable({ rows, selected, onSelect }: ServiceTableProps) {
               </th>
               <td className="text-right text-gray-900 tabular-nums">{number(row.views)}</td>
               <td className="text-right text-gray-900 tabular-nums">{number(row.clicks)}</td>
-              <td className="text-right text-gray-900 tabular-nums">{percent(row.clickers, row.measured)}</td>
+              <td className="text-right text-gray-900 tabular-nums">{percent(row.clickers, row.viewers)}</td>
             </tr>
           ))}
         </tbody>
