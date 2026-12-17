@@ -113,17 +113,19 @@ The design is the original one, as the owner asked: same colours, text colours, 
 
 **Known gap:** accessibility scores 94 to 96 because white text on the brand orange has low contrast. The colours were kept as they were in the original design.
 
-### Phase 3. Enquiries that arrive
-- [ ] Service page form saves the enquiry as soon as the visitor presses send
-- [ ] Visitor then lands on `/contact` with name, email, phone and service filled in, to add a message and confirm
-- [ ] Confirming updates the same enquiry, so there are no duplicates, and leaving early still keeps the lead
-- [ ] Personal details pass through session storage, never the URL
-- [ ] WhatsApp becomes a clear button after saving, not an automatic popup
-- [ ] Success appears only once saved; errors keep what was typed and offer phone and WhatsApp
-- [ ] Server validation, hidden spam trap, rate limit
-- [ ] Optional email alert for each new enquiry, off until email credentials are supplied
+### Phase 3. Enquiries that arrive (done)
+- [x] Service page form saves the enquiry as soon as the visitor presses send
+- [x] Visitor then lands on `/contact` with name, email, phone and service filled in, to add a message and confirm
+- [x] Confirming updates the same enquiry, so there are no duplicates, and leaving early still keeps the lead
+- [x] Personal details pass through session storage, never the URL
+- [x] WhatsApp becomes a clear button after saving, not an automatic popup
+- [x] Success appears only once saved; errors keep what was typed and offer phone and WhatsApp
+- [x] Server validation, hidden spam trap, rate limit
+- [x] Optional email alert for each new enquiry, off until email credentials are supplied
 
-**Done when:** a submission from each of the 12 services appears in admin with the right service.
+**Result:** a test enquiry from each of the 12 services was saved once, with the right service. They were checked in the database, because the admin inbox arrives in Phase 6.
+
+Enquiries caught by the spam trap are saved and marked `isSpam`, with no email, so a real one is never lost. Those sent from a service page but not finished on the contact form have `confirmed: false`. The inbox should show both. Alert emails were tested against a local stand-in, not a real mail account.
 
 ### Phase 4. Admin foundation and service management
 - [ ] New admin shell, secure login, and a permission check in every server action
@@ -149,7 +151,7 @@ Overview, in the order an owner needs it:
 - [ ] **Trend:** visitors and enquiries over time, with today, 7, 30, 90 day and custom ranges
 - [ ] **By service:** views, enquiries and enquiry rate, to show which services sell
 - [ ] **Sources, pages, cities, devices:** clicking any row filters the whole dashboard
-- [ ] Enquiries inbox with search, status, notes and CSV export
+- [ ] Enquiries inbox with search, status, notes, CSV export, a spam filter and a mark for unfinished enquiries
 - [ ] Live visitors and CSV/PDF export kept, both following the selected range
 
 Accuracy rules:
@@ -169,7 +171,6 @@ The public site keeps its original look. This phase fixes faults and does not re
 - [x] `DESIGN.md` written from the original look
 - [x] Label pills, badge pills, heading dashes and long dashes removed
 - [ ] New blog and admin pages match `DESIGN.md`
-- [ ] Replace the GeM carousel picture, which still says "Trusted by 500+ businesses" (the owner supplies a new one)
 - [ ] Keyboard access, focus states, contrast and reduced motion on every page
 - [ ] Checked at 375, 768 and 1440 px, then reviewed against web interface guidelines
 
@@ -213,6 +214,7 @@ Confirmed by the owner on 16 December 2026:
   - Until the key exists, show the rating and count with a link to the listing. Review text is not scraped.
   - At least one review on the listing describes product photography, so the owner can hide a review from the site.
   - Ratings stay out of structured data: Google does not show stars for a business's reviews on its own site.
+- **Kept by the owner's decision (17 December 2026):** the GeM carousel picture, which says "Trusted by 500+ businesses", and the five stars on client letters.
 - **Enquiry alerts** go to the address already on the site. `info@tatvaconsultancy.in`, kept as one setting.
 
 ## 6. Still needed

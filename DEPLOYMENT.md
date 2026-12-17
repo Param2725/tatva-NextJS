@@ -1,6 +1,6 @@
 # Deployment
 
-> **Not ready to launch.** Enquiry storage, the blog and the admin area are still being built (phases 3 to 7 of the plan). Deploying now would remove the existing admin dashboard.
+> **Not ready to launch.** The admin area and the blog are still being built. Enquiries are saved, but there is no screen to read them yet (phases 4 to 7 of the plan). Deploying now would remove the existing admin dashboard.
 
 ## Requirements
 
@@ -17,6 +17,16 @@ Set these before building. `.env.example` has the same list.
 | `SITE_URL` | Yes | Public address without a trailing slash, for example `https://tatvaconsultancy.in`. Canonical links, the sitemap and social previews use it, so set it before building. |
 | `MONGODB_URI` | Yes | Connection string including the database name |
 
+Optional, read when the server starts:
+
+| Variable | Purpose |
+|---|---|
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Mail account that sends an alert for each new enquiry. No alerts are sent until `SMTP_HOST` is set. The port is 587 unless set. |
+| `SMTP_FROM` | Sender address, if it differs from `SMTP_USER` |
+| `CLIENT_IP_HEADER` | Header that holds the visitor's IP address, used to limit repeated form submissions. The default is `x-forwarded-for`. Behind Cloudflare, use `cf-connecting-ip`. |
+
+Alerts go to the `email` address in `src/lib/site.ts`.
+
 ## Steps
 
 1. **Back up the existing database** if you are reusing it.
@@ -32,6 +42,7 @@ Seed before building, because the build saves the pages it finds in the database
 - Open `/`, `/services` and one service page.
 - Open an address that does not exist and check that it shows the "page does not exist" screen.
 - View the page source of a service and check that its text is there, and that the canonical link uses the live domain.
+- Send a test enquiry from a service page. Check that the thank-you message appears, that the `enquiries` collection has one new record, and that the alert email arrives if mail is set up.
 - Open `/sitemap.xml` and `/robots.txt` and check that they use the live domain.
 - Test the home page and one service page in Google's [Rich Results Test](https://search.google.com/test/rich-results).
 - Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
