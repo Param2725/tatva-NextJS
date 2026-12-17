@@ -36,8 +36,14 @@ async function main() {
   if (!username || !/^[a-z0-9._@-]{3,60}$/.test(username)) {
     throw new Error("Give a username of 3 or more letters, numbers, dots or hyphens: npm run admin -- <username>");
   }
+  // Connects first, so nobody types a password twice only to find the database is off.
+  await connectDb().catch((error: unknown) => {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Could not reach the database (${reason}).\nFor the local one, run "npm run db:dev" in another terminal, keep it open and try again.`,
+    );
+  });
   const passwordHash = await hashPassword(await readPassword());
-  await connectDb();
   const result = await AdminModel.updateOne({ _id: username }, { $set: { passwordHash } }, { upsert: true });
   await AdminSessionModel.deleteMany({ username });
   console.log(result.upsertedCount ? `Created the account "${username}".` : `Changed the password of "${username}".`);
