@@ -38,4 +38,4 @@ The first `db:dev` downloads a MongoDB program for your system. If you skip the 
 | `src/components/site/` | Page sections and shared parts |
 | `admin-backend/` | The previous Express backend, kept for reference until its features are moved |
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.
+See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site is at the git tag `vite-original`.

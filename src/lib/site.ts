@@ -11,7 +11,7 @@ export const site = {
   address:
     "10th Floor, I-Square Corporate Park, 1007, Science City Rd, nr. Shukan Mall, Panchamrut Bunglows II, Sola, Ahmedabad, Gujarat 380060",
   mapUrl: "https://maps.app.goo.gl/Z2TjydDZhWUBLQxS6",
-  hours: "Monday to Saturday, 9:00 AM to 6:30 PM",
+  hours: "Mon to Sat: 9:00 AM to 6:30 PM",
   /** Read from the Google Maps listing. Update the date when you update the figures. */
   google: { rating: 4.8, reviewCount: 111, checkedOn: "December 2026" },
   social: {

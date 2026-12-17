@@ -75,7 +75,7 @@ scripts/seed-services.ts   loads the current 12 services
 
 ### Data
 
-- **Service**: title, slug, short description, icon, features, timeline, price label, order, status (draft, published, archived), SEO title and description, and ordered content sections.
+- **Service**: title, slug, short description, icon, features, price label, order, status (draft, published, archived), SEO title and description, and ordered content sections.
 - **Service sections**: text, card grid, steps, table, checklist, two-column, FAQ. These cover every layout on the current 12 pages, including the ISO comparison table and MSME classification.
 - **Post**: title, slug, excerpt, cover and alt text, body, category, tags, author, status, published date, SEO fields.
 - **Enquiry**: name, phone, email, service, message, source page, referrer, status (new, contacted, in progress, won, lost), notes, timestamps.
@@ -100,7 +100,7 @@ scripts/seed-services.ts   loads the current 12 services
 
 **Done when:** all 14 existing URLs return full HTML, and a text comparison against the old pages shows no lost content apart from the claims removed on purpose.
 
-Changed from the plan: the image carousel and hero picture were dropped, because their text was baked into images, one claimed "500+ businesses", and their buttons did not work. Pills, heading dashes and long dashes were removed here instead of in Phase 7. The admin dashboard is not in the new app until Phases 4 and 6.
+The design is the original one, as the owner asked: same colours, text colours, font, hero, carousel and layouts, checked page by page against the old site. Pills, heading dashes and long dashes were removed here instead of in Phase 7. `DESIGN.md` records the look. The admin dashboard is not in the new app until Phases 4 and 6.
 
 ### Phase 2. SEO
 - [ ] Unique title, description, canonical and social preview per page
@@ -163,16 +163,13 @@ Limit to expect: old visits can be regrouped into India time, but they hold no v
 **Done when:** figures match direct database counts for the same range.
 
 ### Phase 7. UI polish
-- [ ] Write `DESIGN.md` from the current look first (navy, blue, orange), then critique and refine
-- [ ] Remove label pills above headings, badge pills on cards, and the orange dashes under headings
-- [ ] Rewrite the long dashes out of site copy; number ranges become "5 to 7 working days"
-- [ ] Left-align long text (it is justified now, which leaves uneven gaps)
-- [ ] Less repetition: fewer identical centred card grids, no glow blobs, no auto-rotating service list
-- [ ] All services visible at once instead of paged every 5 seconds
-- [ ] Keyboard access, focus states, contrast and reduced motion
+The public site keeps its original look. This phase fixes faults and does not redesign.
+- [x] `DESIGN.md` written from the original look
+- [x] Label pills, badge pills, heading dashes and long dashes removed
+- [ ] New blog and admin pages match `DESIGN.md`
+- [ ] Replace the GeM carousel picture, which still says "Trusted by 500+ businesses" (the owner supplies a new one)
+- [ ] Keyboard access, focus states, contrast and reduced motion on every page
 - [ ] Checked at 375, 768 and 1440 px, then reviewed against web interface guidelines
-
-Tokens and shared components are set up in Phase 1, so this phase refines rather than rebuilds.
 
 ### Phase 8. Handover
 Deployment is done by someone else. Our job ends with code they can deploy without asking us questions.
@@ -206,7 +203,7 @@ Confirmed by the owner on 16 December 2026:
 | 20+ and 10+ years | Hero, About, Why Choose Us | "Since 2016" |
 | 50+ experts, 50+ services | About, About page | The 12 services actually listed |
 | 4.9/5 from 800+ reviews | Why Choose Us | Real Google rating |
-| 48 hrs average processing | Hero | Removed: the services list says 5 to 7 days |
+| 48 hrs average processing | Hero | "24 hrs to start most registrations" |
 | "Thousands of founders" | Process | Removed |
 
 - **Google reviews.** The listing showed **4.8 stars from 111 reviews** on 16 December 2026.
@@ -221,7 +218,6 @@ Confirmed by the owner on 16 December 2026:
 None of these block Phase 1.
 
 1. **"Track your application in real time through our portal"** is removed, because no such portal exists in this project.
-2. **Processing times.** The old homepage and service pages disagreed: company registration (5 to 7 or 15 to 20 days), Startup India (3 to 5 or 10 to 20 days) and ISO (7 to 15 days or 2 to 6 months). The longer figure is used until confirmed.
-3. **MSME limits and other regulated facts** checked before republishing.
-4. **Render logs**, to find out why the live backend is not responding and since when visits have been missing.
-5. **Google Places API key** for live reviews.
+2. **MSME limits and other regulated facts** checked before republishing.
+3. **Render logs**, to find out why the live backend is not responding and since when visits have been missing.
+4. **Google Places API key** for live reviews.

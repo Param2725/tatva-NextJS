@@ -4,6 +4,7 @@ import {
   Package, RefreshCcw, Rocket, Scale, Settings, ShieldCheck, ShoppingBag, ShoppingCart, Star, TrendingUp, Users,
   Wrench, type LucideIcon,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 
 /** Icons a service or card may use, by the name stored in the database. */
 export const serviceIcons: Record<string, LucideIcon> = {
@@ -44,7 +45,9 @@ export const serviceIcons: Record<string, LucideIcon> = {
   wrench: Wrench,
 };
 
-export function ServiceIcon({ name, size = 22, className }: { name: string; size?: number; className?: string }) {
+type Props = { name: string; size?: number; className?: string; style?: CSSProperties };
+
+export function ServiceIcon({ name, size = 22, className, style }: Props) {
   const Icon = serviceIcons[name] ?? FileText;
-  return <Icon size={size} strokeWidth={1.75} className={className} aria-hidden />;
+  return <Icon size={size} className={className} style={style} aria-hidden />;
 }

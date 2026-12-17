@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin } from "next/font/google";
+import { Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const anek = Anek_Latin({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-anek" });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#03045e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={anek.variable} data-scroll-behavior="smooth">
+    <html lang="en-IN" className={inter.variable} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

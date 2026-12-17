@@ -14,11 +14,11 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero
-        title="Start your free consultation"
-        intro="Fill out the form and our expert will reach you within 2 hours during business hours."
-        crumbs={[{ label: "Contact" }]}
+        title="Contact Us"
+        intro="Call, write, or send us your details. We reply to every enquiry the same day."
+        crumb="Contact Us"
       />
-      <ContactSection services={await getServices()} showHeading={false} />
+      <ContactSection services={await getServices()} />
     </>
   );
 }

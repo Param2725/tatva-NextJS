@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The banner images contain small text, so they are served at a higher quality.
+  images: { qualities: [75, 90] },
   async headers() {
     return [
       {

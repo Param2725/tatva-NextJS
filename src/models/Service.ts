@@ -1,5 +1,5 @@
 import { Schema, model, models, type Model } from "mongoose";
-import { serviceGroups, type Service } from "@/lib/service-schema";
+import type { Service } from "@/lib/service-schema";
 
 const serviceMongoSchema = new Schema<Service>(
   {
@@ -7,11 +7,9 @@ const serviceMongoSchema = new Schema<Service>(
     name: { type: String, required: true, trim: true },
     title: { type: String, required: true, trim: true },
     tagline: { type: String, default: "" },
-    group: { type: String, enum: Object.keys(serviceGroups), required: true },
     icon: { type: String, default: "file-text" },
     summary: { type: String, required: true },
     features: { type: [String], default: [] },
-    timeline: { type: String, default: "" },
     priceLabel: { type: String, default: "" },
     order: { type: Number, default: 0 },
     status: { type: String, enum: ["draft", "published", "archived"], default: "draft" },

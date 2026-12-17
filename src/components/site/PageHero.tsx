@@ -1,46 +1,36 @@
-import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { Rosette } from "@/components/site/Rosette";
+import type { ReactNode } from "react";
 
-type Crumb = { label: string; href?: string };
+type Props = { title: ReactNode; intro?: string; crumb: string; children?: ReactNode };
 
-export function PageHero({
-  title,
-  intro,
-  crumbs,
-  children,
-}: {
-  title: string;
-  intro?: string;
-  crumbs: Crumb[];
-  children?: React.ReactNode;
-}) {
+/** The navy banner at the top of every page except the homepage. */
+export function PageHero({ title, intro, crumb, children }: Props) {
   return (
-    <div className="relative overflow-hidden bg-navy text-white">
-      <Rosette className="pointer-events-none absolute -top-28 -right-40 size-[34rem] text-sky/20" />
-      <div className="shell relative pt-8 pb-12 lg:pt-10 lg:pb-16">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-2 text-base text-white/75">
-            {[{ label: "Home", href: "/" }, ...crumbs].map((crumb, index) => (
-              <li key={crumb.label} className="flex items-center gap-2">
-                {index > 0 ? <ChevronRight size={15} aria-hidden /> : null}
-                {crumb.href ? (
-                  <Link href={crumb.href} className="py-1 underline-offset-4 hover:text-white hover:underline">
-                    {crumb.label}
-                  </Link>
-                ) : (
-                  <span aria-current="page" className="text-white">
-                    {crumb.label}
-                  </span>
-                )}
-              </li>
-            ))}
+    <section className="relative mt-16 overflow-hidden bg-linear-135 from-navy to-blue-deep py-16 text-white lg:mt-18 lg:py-24">
+      <div
+        className="absolute inset-0 bg-[radial-gradient(#48cae4_1px,transparent_1px)] bg-size-[30px_30px] opacity-10"
+        aria-hidden
+      />
+      <div className="shell relative text-center">
+        <h1 className="mb-4 text-3xl leading-tight font-bold md:text-4xl lg:text-5xl lg:leading-tight">
+          {title}
+        </h1>
+        {intro ? <p className="mx-auto max-w-2xl text-lg text-white/80 md:text-xl">{intro}</p> : null}
+        <nav aria-label="Breadcrumb" className={intro ? "mt-4" : undefined}>
+          <ol className="flex flex-wrap items-center justify-center gap-2 text-sm font-medium text-white/80 md:text-base">
+            <li>
+              <Link href="/" className="transition-colors hover:text-white">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden>›</li>
+            <li aria-current="page" className="text-white">
+              {crumb}
+            </li>
           </ol>
         </nav>
-        <h1 className="mt-6 max-w-[22ch] text-title">{title}</h1>
-        {intro ? <p className="mt-4 max-w-[58ch] text-lg text-white/80 lg:text-xl">{intro}</p> : null}
         {children}
       </div>
-    </div>
+    </section>
   );
 }

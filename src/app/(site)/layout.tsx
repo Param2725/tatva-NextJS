@@ -1,6 +1,6 @@
+import { FloatingCta } from "@/components/site/FloatingCta";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
-import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { getServices } from "@/lib/services";
 
 // Pages are pre-rendered and refreshed at most once an hour.
@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <a
         href="#main"
-        className="sr-only z-50 bg-orange px-4 py-2 font-semibold text-navy focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-60 bg-orange px-4 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <Footer services={services} />
-      <WhatsAppButton />
+      <FloatingCta />
     </>
   );
 }

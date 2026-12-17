@@ -3,7 +3,7 @@ import { cache } from "react";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import starterContent from "@/content/services.json";
 import { connectDb } from "@/lib/db";
-import { serviceGroups, serviceSchema, type Service, type ServiceGroup } from "@/lib/service-schema";
+import { serviceSchema, type Service } from "@/lib/service-schema";
 import { ServiceModel } from "@/models/Service";
 
 /**
@@ -35,16 +35,4 @@ export const getServices = cache(async (): Promise<Service[]> => {
 
 export async function getService(slug: string): Promise<Service | undefined> {
   return (await getServices()).find((service) => service.slug === slug);
-}
-
-export type ServiceGroupList = { id: ServiceGroup; label: string; services: Service[] };
-
-export function groupServices(services: Service[]): ServiceGroupList[] {
-  return (Object.keys(serviceGroups) as ServiceGroup[])
-    .map((id) => ({
-      id,
-      label: serviceGroups[id],
-      services: services.filter((service) => service.group === id),
-    }))
-    .filter((group) => group.services.length > 0);
 }

@@ -1,49 +1,61 @@
-import { Fragment } from "react";
+import { CircleCheck } from "lucide-react";
+import { Fragment, type ReactNode } from "react";
 
-/** Renders **bold** inside a line of text. */
+const boldColors = { blue: "text-blue", orange: "text-orange" };
+
+/** Renders **bold** inside a line. It is navy unless followed by {blue} or {orange}. */
 export function Inline({ children }: { children: string }) {
-  return children
-    .split(/\*\*(.+?)\*\*/g)
-    .map((part, index) =>
-      index % 2 ? (
-        <strong key={index} className="font-semibold text-navy">
-          {part}
-        </strong>
-      ) : (
-        <Fragment key={index}>{part}</Fragment>
-      ),
+  const parts: ReactNode[] = [];
+  let end = 0;
+  for (const match of children.matchAll(/\*\*(.+?)\*\*(?:\{(blue|orange)\})?/g)) {
+    parts.push(
+      <Fragment key={end}>{children.slice(end, match.index)}</Fragment>,
+      <strong key={`bold-${end}`} className={boldColors[match[2] as "blue" | "orange"] ?? "text-navy"}>
+        {match[1]}
+      </strong>,
     );
+    end = match.index + match[0].length;
+  }
+  return [...parts, <Fragment key={end}>{children.slice(end)}</Fragment>];
 }
 
-/** Renders paragraphs separated by blank lines, and "- " lines as a list. */
-export function RichText({ text, className = "" }: { text: string; className?: string }) {
-  const blocks = text.split(/\n{2,}/).filter(Boolean);
+type Block = { type: "text"; text: string } | { type: "list"; items: string[] };
 
+/** Splits on blank lines. A block whose lines all start with "- " is a list. */
+export function parseBlocks(text: string): Block[] {
+  return text
+    .split(/\n{2,}/)
+    .filter(Boolean)
+    .map((block) => {
+      const lines = block.split("\n");
+      return lines.every((line) => line.startsWith("- "))
+        ? { type: "list", items: lines.map((line) => line.slice(2)) }
+        : { type: "text", text: block };
+    });
+}
+
+/** Paragraphs and lists, styled by `className` on the wrapper. */
+export function RichText({ text, className }: { text: string; className?: string }) {
   return (
-    <div className={`grid gap-4 ${className}`}>
-      {blocks.map((block, index) => {
-        const lines = block.split("\n");
-        if (lines.every((line) => line.startsWith("- "))) {
-          return <BulletList key={index} items={lines.map((line) => line.slice(2))} />;
-        }
-        return (
+    <div className={className}>
+      {parseBlocks(text).map((block, index) =>
+        block.type === "text" ? (
           <p key={index}>
-            <Inline>{block}</Inline>
+            <Inline>{block.text}</Inline>
           </p>
-        );
-      })}
+        ) : (
+          <ul key={index} className="space-y-3 text-left">
+            {block.items.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <CircleCheck className="mt-[0.3em] size-[1.1em] shrink-0 text-blue" aria-hidden />
+                <span>
+                  <Inline>{item}</Inline>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ),
+      )}
     </div>
-  );
-}
-
-export function BulletList({ items, className = "" }: { items: string[]; className?: string }) {
-  return (
-    <ul className={`grid list-disc gap-2 pl-5 marker:text-orange ${className}`}>
-      {items.map((item) => (
-        <li key={item} className="pl-1">
-          <Inline>{item}</Inline>
-        </li>
-      ))}
-    </ul>
   );
 }

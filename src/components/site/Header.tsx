@@ -1,108 +1,118 @@
 "use client";
 
 import { Menu, Phone, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import logo from "@/assets/logo-white.png";
-import { ButtonLink } from "@/components/site/Button";
+import { useEffect, useState } from "react";
+import { Logo } from "@/components/site/Logo";
 import { site } from "@/lib/site";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services" },
-  { label: "About us", href: "/about-us" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Services", href: "/#services" },
   { label: "Process", href: "/#process" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Header() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      toggleRef.current?.focus();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const isCurrent = (href: string) =>
-    href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href);
+  const close = () => setIsOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-navy text-white">
-      <div className="shell flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <Image src={logo} alt="Tatva Consultancy Services, home" priority className="h-11 w-auto lg:h-12" />
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+        isScrolled ? "bg-navy/97 shadow-[0_2px_20px_rgba(0,0,0,0.25)] backdrop-blur-md" : "bg-navy"
+      }`}
+    >
+      <div className="shell flex h-16 items-center justify-between lg:h-18">
+        <Link href="/" onClick={close} aria-label="Tatva Consultancy Services, home" className="shrink-0">
+          <Logo className="text-[clamp(1.5rem,4vw,2.2rem)]" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              aria-current={isCurrent(link.href) ? "page" : undefined}
-              className="border-b-2 border-transparent py-1 font-medium text-white/85 transition-colors hover:text-white aria-[current=page]:border-orange aria-[current=page]:text-white"
+              className="rounded-md border-b-2 border-transparent px-4 py-2 text-sm font-medium text-white/85 transition-colors duration-200 hover:border-orange hover:bg-white/8 hover:text-aqua"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <a href={site.phone.href} className="flex items-center gap-2 font-semibold whitespace-nowrap hover:text-sky">
-            <Phone size={17} aria-hidden />
+        <div className="hidden items-center gap-3 lg:flex">
+          <a
+            href={site.phone.href}
+            className="flex items-center gap-2 rounded-md px-3 py-2 text-[13px] font-semibold text-aqua transition-colors duration-200 hover:bg-aqua/10"
+          >
+            <Phone size={14} aria-hidden />
             {site.phone.display}
           </a>
-          <ButtonLink href="/contact" className="min-h-11 px-5 py-2 whitespace-nowrap">
-            Free consultation
-          </ButtonLink>
+          <Link
+            href="/#contact"
+            className="rounded-lg bg-orange px-5 py-2 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(247,127,0,0.4)] transition duration-200 hover:-translate-y-px hover:bg-orange-deep"
+          >
+            Get Free Consultation
+          </Link>
         </div>
 
         <button
-          ref={toggleRef}
           type="button"
-          className="-mr-2 flex size-12 items-center justify-center lg:hidden"
-          aria-expanded={open}
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          onClick={() => setOpen((value) => !value)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          className="-mr-2 rounded-md p-2.5 text-white lg:hidden"
         >
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          {isOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
         </button>
       </div>
 
-      <div id="mobile-menu" hidden={!open} className="border-t border-white/15 lg:hidden">
-        <nav aria-label="Main, mobile" className="shell flex flex-col py-3">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={isCurrent(link.href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              className="border-b border-white/10 py-3.5 text-lg font-medium aria-[current=page]:text-orange-light"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="grid gap-3 py-5 sm:grid-cols-2">
-            <ButtonLink href="/contact" onClick={() => setOpen(false)}>
-              Free consultation
-            </ButtonLink>
-            <ButtonLink href={site.phone.href} variant="onDark">
-              <Phone size={17} aria-hidden />
-              {site.phone.display}
-            </ButtonLink>
-          </div>
-        </nav>
-      </div>
+      {isOpen ? (
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-navy lg:hidden"
+        >
+          <nav aria-label="Main" className="flex flex-col gap-1 px-4 py-4">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={close}
+                className="rounded-lg px-4 py-3 text-sm font-medium text-white/90 hover:bg-white/8"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-3">
+              <a
+                href={site.phone.href}
+                className="flex items-center gap-2 rounded-lg bg-aqua/10 px-4 py-3 font-semibold text-aqua"
+              >
+                <Phone size={16} aria-hidden />
+                {site.phone.display}
+              </a>
+              <Link
+                href="/#contact"
+                onClick={close}
+                className="rounded-lg bg-orange px-4 py-3 text-center text-sm font-semibold text-white"
+              >
+                Get Free Consultation
+              </Link>
+            </div>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }

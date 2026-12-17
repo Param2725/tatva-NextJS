@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/PageHero";
-import { ServiceRegister } from "@/components/site/ServiceRegister";
+import { ServiceCard, serviceGridClass } from "@/components/site/ServiceCard";
 import { getServices } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -11,16 +11,22 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
+  const services = await getServices();
+
   return (
     <>
       <PageHero
-        title="Registration, certification and approval services"
-        intro="Find what you need by what you want to do. Each page explains who it is for, the steps, and common questions."
-        crumbs={[{ label: "Services" }]}
+        title="Our Services"
+        intro="Registration, certification and government approvals for startups and industries."
+        crumb="Services"
       />
-      <div className="shell band">
-        <ServiceRegister services={await getServices()} headingLevel={2} />
-      </div>
+      <section aria-label="All services" className="bg-ice py-16 lg:py-20">
+        <div className={`shell ${serviceGridClass}`}>
+          {services.map((service) => (
+            <ServiceCard key={service.slug} service={service} headingLevel="h2" />
+          ))}
+        </div>
+      </section>
     </>
   );
 }

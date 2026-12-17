@@ -4,7 +4,6 @@
     "name": "Company Registration",
     "title": "Company Registration Services in India",
     "tagline": "",
-    "group": "start",
     "icon": "building2",
     "summary": "Register your Private Limited, LLP, OPC, or Public Limited company with MCA. Includes DIN, DSC, name approval, MOA/AOA, and Incorporation.",
     "features": [
@@ -13,8 +12,7 @@
       "One Person Company",
       "Partnership"
     ],
-    "timeline": "15 to 20 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 1,
     "status": "published",
     "seoTitle": "Company Registration Services in India | Tatva Consultancy",
@@ -22,12 +20,12 @@
     "sections": [
       {
         "type": "text",
-        "body": "Starting a business begins with choosing the **right legal structure** and completing the company registration process. Registering a company not only provides legal recognition but also **builds trust** with customers, investors, and financial institutions.\n\nOur company registration consultancy helps entrepreneurs, startups, and growing businesses complete the entire registration process smoothly and efficiently. From documentation and name approval to government filing and certification, we assist you at every stage so you can **focus on building your business**.\n\nWhether you are planning to start a private limited company, LLP, partnership, or other business entity, professional guidance ensures that your registration is completed correctly and in compliance with Indian regulations."
+        "body": "Starting a business begins with choosing the **right legal structure** and completing the company registration process. Registering a company not only provides legal recognition but also **builds trust** with customers, investors, and financial institutions.\n\nOur company registration consultancy helps entrepreneurs, startups, and growing businesses complete the entire registration process smoothly and efficiently. From documentation and name approval to government filing and certification, we assist you at every stage so you can **focus on building your business**{blue}.\n\nWhether you are planning to start a private limited company, LLP, partnership, or other business entity, professional guidance ensures that your registration is completed correctly and in compliance with Indian regulations."
       },
       {
         "type": "text",
         "heading": "What is Company Registration?",
-        "body": "Company registration is the legal process of establishing a business entity under the laws of India. Once registered, a company becomes a **separate legal identity** from its owners, allowing it to operate, enter contracts, open bank accounts, and conduct business legally.\n\nA registered company also provides **limited liability protection** to its directors or shareholders, meaning personal assets remain protected from business liabilities.\n\nRegistering a company with the appropriate government authorities is an **important step** for entrepreneurs who want to operate professionally and scale their business."
+        "body": "Company registration is the legal process of establishing a business entity under the laws of India. Once registered, a company becomes a **separate legal identity** from its owners, allowing it to operate, enter contracts, open bank accounts, and conduct business legally.\n\nA registered company also provides **limited liability protection** to its directors or shareholders, meaning personal assets remain protected from business liabilities.\n\nRegistering a company with the appropriate government authorities is an **important step**{orange} for entrepreneurs who want to operate professionally and scale their business."
       },
       {
         "type": "cards",
@@ -54,7 +52,8 @@
             "title": "Partnership Firm",
             "text": "A traditional structure where two or more partners manage and operate a business together."
           }
-        ]
+        ],
+        "layout": "feature"
       },
       {
         "type": "steps",
@@ -117,14 +116,15 @@
             "title": "Growth Opportunities",
             "text": "Formal structure makes expansion easier."
           }
-        ]
+        ],
+        "layout": "compact"
       },
       {
         "type": "split",
         "heading": "Why Choose Professional Services?",
         "body": "Handling company registration independently can be complex due to legal requirements, documentation, and government procedures. Professional consultancy services simplify the process and reduce the risk of delays or errors.\n\nWith expert guidance, businesses can complete registration quickly while ensuring full compliance with regulations. Professional support also helps entrepreneurs select the most suitable company structure based on their business goals.",
         "asideHeading": "Why Our Consultancy?",
-        "asideBody": "Our company registration consultancy helps entrepreneurs, startups, and growing businesses complete the entire registration process **smoothly and efficiently**.\n\nFrom documentation and name approval to government filing and certification, we assist you at every stage so you can **focus on building your business**."
+        "asideBody": "Our company registration consultancy helps entrepreneurs, startups, and growing businesses complete the entire registration process **smoothly and efficiently**{blue}.\n\nFrom documentation and name approval to government filing and certification, we assist you at every stage so you can **focus on building your business**."
       },
       {
         "type": "faq",
@@ -156,7 +156,6 @@
     "name": "Startup India",
     "title": "Startup India Registration Services",
     "tagline": "",
-    "group": "start",
     "icon": "rocket",
     "summary": "Navigate DPIIT recognition to get tax exemptions, easier compliance, fast-tracking of patent applications, and funding support.",
     "features": [
@@ -165,8 +164,7 @@
       "Angel Tax Exemption",
       "Patent Rebates"
     ],
-    "timeline": "10 to 20 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 2,
     "status": "published",
     "seoTitle": "Startup India Registration Services | DPIIT Startup Recognition | Tatva Consultancy",
@@ -174,12 +172,12 @@
     "sections": [
       {
         "type": "text",
-        "body": "India has become one of the **fastest-growing startup ecosystems** in the world. To encourage innovation and entrepreneurship, the Government of India launched the **Startup India initiative**. This program provides recognition, financial benefits, tax advantages, and regulatory support to eligible startups.\n\nStartup India registration helps new businesses gain **official recognition** and access a wide range of government incentives designed to support innovation, funding, and business growth.\n\nOur consultancy provides complete assistance for Startup India registration, ensuring that your business receives recognition from the **Department for Promotion of Industry and Internal Trade (DPIIT)** and can benefit from government schemes available to startups."
+        "body": "India has become one of the **fastest-growing startup ecosystems** in the world. To encourage innovation and entrepreneurship, the Government of India launched the **Startup India initiative**{blue}. This program provides recognition, financial benefits, tax advantages, and regulatory support to eligible startups.\n\nStartup India registration helps new businesses gain **official recognition** and access a wide range of government incentives designed to support innovation, funding, and business growth.\n\nOur consultancy provides complete assistance for Startup India registration, ensuring that your business receives recognition from the **Department for Promotion of Industry and Internal Trade (DPIIT)**{orange} and can benefit from government schemes available to startups."
       },
       {
         "type": "text",
         "heading": "What is Startup India Registration?",
-        "body": "Startup India registration is a **government recognition program** that allows eligible startups to receive support through tax exemptions, funding opportunities, intellectual property benefits, and simplified compliance requirements.\n\nThe initiative was launched to reduce regulatory burdens and encourage entrepreneurs to develop **innovative products and services**. Recognized startups can also access government networks, mentorship programs, and incubation support to accelerate their growth.\n\nOnce a business receives **DPIIT recognition** under Startup India, it becomes eligible for various incentives aimed at strengthening the startup ecosystem."
+        "body": "Startup India registration is a **government recognition program** that allows eligible startups to receive support through tax exemptions, funding opportunities, intellectual property benefits, and simplified compliance requirements.\n\nThe initiative was launched to reduce regulatory burdens and encourage entrepreneurs to develop **innovative products and services**{blue}. Recognized startups can also access government networks, mentorship programs, and incubation support to accelerate their growth.\n\nOnce a business receives **DPIIT recognition**{orange} under Startup India, it becomes eligible for various incentives aimed at strengthening the startup ecosystem."
       },
       {
         "type": "cards",
@@ -206,7 +204,8 @@
             "title": "Innovation or Scalability",
             "text": "The business should be working toward developing innovative products, services, or technology with potential for growth."
           }
-        ]
+        ],
+        "layout": "feature"
       },
       {
         "type": "cards",
@@ -219,7 +218,8 @@
             "points": [
               "**Income tax waiver** for up to **3 years** under Section 80-IAC",
               "Capital gains tax can be **waived** if invested in a venture capital fund"
-            ]
+            ],
+            "color": "#f77f00"
           },
           {
             "icon": "award",
@@ -227,7 +227,8 @@
             "points": [
               "Receive up to **1% benefit** in government subsidies",
               "Access various **government-backed schemes** for startups"
-            ]
+            ],
+            "color": "#f77f00"
           },
           {
             "icon": "shield-check",
@@ -235,7 +236,8 @@
             "points": [
               "Trademark filing fee reduced by **50%** for registered startups",
               "Patent filing with **fast-track process** and additional benefits"
-            ]
+            ],
+            "color": "#f77f00"
           },
           {
             "icon": "globe",
@@ -243,7 +245,8 @@
             "points": [
               "**Experience criteria** and turnover requirements may be waived",
               "**EMD (Earnest Money Deposit)** is not required in many tenders"
-            ]
+            ],
+            "color": "#f77f00"
           },
           {
             "icon": "trending-up",
@@ -251,9 +254,11 @@
             "points": [
               "Receive funding under **Startup India sector segment** including seed funding",
               "Access **bank loans** and government benefit schemes after registration"
-            ]
+            ],
+            "color": "#f77f00"
           }
-        ]
+        ],
+        "layout": "points"
       },
       {
         "type": "steps",
@@ -285,9 +290,9 @@
       {
         "type": "split",
         "heading": "Why Choose Professional Startup Registration Services?",
-        "body": "Startup registration involves preparing documentation, verifying eligibility, and completing online filings. Professional consultancy services can help ensure that the application is submitted correctly and that all **compliance requirements** are met.\n\nExpert assistance can **reduce errors**, avoid delays, and help startups access available government benefits more efficiently.",
+        "body": "Startup registration involves preparing documentation, verifying eligibility, and completing online filings. Professional consultancy services can help ensure that the application is submitted correctly and that all **compliance requirements** are met.\n\nExpert assistance can **reduce errors**{orange}, avoid delays, and help startups access available government benefits more efficiently.",
         "asideHeading": "Why Our Consultancy?",
-        "asideBody": "Our team provides complete Startup India registration assistance, from **eligibility verification to DPIIT recognition**.\n\nWe ensure your application is prepared correctly and help you **unlock government benefits, tax exemptions, and funding opportunities**."
+        "asideBody": "Our team provides complete Startup India registration assistance, from **eligibility verification to DPIIT recognition**{blue}.\n\nWe ensure your application is prepared correctly and help you **unlock government benefits, tax exemptions, and funding opportunities**."
       },
       {
         "type": "faq",
@@ -319,7 +324,6 @@
     "name": "MSME / Udyam Registration",
     "title": "MSME / Udyam Registration Services",
     "tagline": "",
-    "group": "start",
     "icon": "factory",
     "summary": "Register under Udyam (MSME) to unlock government subsidies, priority sector lending, tax concessions, and prompt payment protection.",
     "features": [
@@ -328,8 +332,7 @@
       "Subsidy Eligibility",
       "Priority Lending"
     ],
-    "timeline": "1 to 2 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 3,
     "status": "published",
     "seoTitle": "MSME Registration Services | Udyam Registration Consultants in India",
@@ -342,7 +345,7 @@
       {
         "type": "text",
         "heading": "What is MSME Registration?",
-        "body": "MSME registration, also known as **Udyam Registration**, is a government recognition given to micro, small, and medium enterprises operating in manufacturing or service sectors.\n\nThe registration provides businesses with official recognition under the **Micro, Small and Medium Enterprises Development Act, 2006**, enabling them to access various government schemes, subsidies, and financial benefits.\n\nAlthough MSME registration is not mandatory, it is highly beneficial for businesses that want easier access to **funding, government incentives, and market opportunities**."
+        "body": "MSME registration, also known as **Udyam Registration**, is a government recognition given to micro, small, and medium enterprises operating in manufacturing or service sectors.\n\nThe registration provides businesses with official recognition under the **Micro, Small and Medium Enterprises Development Act, 2006**{blue}, enabling them to access various government schemes, subsidies, and financial benefits.\n\nAlthough MSME registration is not mandatory, it is highly beneficial for businesses that want easier access to **funding, government incentives, and market opportunities**."
       },
       {
         "type": "cards",
@@ -361,7 +364,8 @@
                 "label": "Turnover up to",
                 "value": "₹10 Crore"
               }
-            ]
+            ],
+            "color": "#0077b6"
           },
           {
             "icon": "factory",
@@ -375,7 +379,8 @@
                 "label": "Turnover up to",
                 "value": "₹100 Crore"
               }
-            ]
+            ],
+            "color": "#00b4d8"
           },
           {
             "icon": "trending-up",
@@ -389,9 +394,11 @@
                 "label": "Turnover up to",
                 "value": "₹500 Crore"
               }
-            ]
+            ],
+            "color": "#023e8a"
           }
-        ]
+        ],
+        "layout": "limits"
       },
       {
         "type": "cards",
@@ -446,7 +453,8 @@
               "Helps MSMEs maintain **quality standards**"
             ]
           }
-        ]
+        ],
+        "layout": "points"
       },
       {
         "type": "steps",
@@ -476,7 +484,7 @@
         "heading": "Why Choose Professional MSME Registration Services?",
         "body": "Although MSME registration can be completed online, many businesses prefer professional assistance to ensure **accurate submission and faster approval**.\n\nConsultancy services help businesses **avoid errors**, complete documentation properly, and understand how to utilize government benefits effectively.\n\nProfessional guidance also ensures that businesses remain compliant with regulations while **maximizing the benefits** available under MSME schemes.",
         "asideHeading": "Why Our Consultancy?",
-        "asideBody": "Our team provides complete MSME registration assistance, from **information submission to certificate generation**.\n\nWe ensure your application is prepared correctly and help you **access government subsidies, loans, and business benefits** available for micro, small, and medium enterprises."
+        "asideBody": "Our team provides complete MSME registration assistance, from **information submission to certificate generation**{blue}.\n\nWe ensure your application is prepared correctly and help you **access government subsidies, loans, and business benefits** available for micro, small, and medium enterprises."
       },
       {
         "type": "faq",
@@ -508,7 +516,6 @@
     "name": "Trademark Registration",
     "title": "Trademark Registration Services in India",
     "tagline": "",
-    "group": "start",
     "icon": "fingerprint",
     "summary": "Safeguard your brand name, logo, and intellectual identity with a registered trademark. Prevent misuse and stand out in the market.",
     "features": [
@@ -517,8 +524,7 @@
       "Objection Handling",
       "Brand Advisory"
     ],
-    "timeline": "18 to 24 months",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 4,
     "status": "published",
     "seoTitle": "Trademark Registration Services in India | Brand Name & Logo Protection",
@@ -531,7 +537,7 @@
       {
         "type": "text",
         "heading": "What is a Trademark?",
-        "body": "A trademark is a **distinctive sign** that identifies and differentiates the goods or services of one business from those of another. It may include a word, name, logo, symbol, design, phrase, or combination of these elements.\n\nUnder the **Indian Trade Marks Act, 1999**, a trademark must be capable of graphical representation and should clearly distinguish a business's products or services from competitors.\n\nRegistering a trademark ensures that your brand identity is **legally protected** and cannot be used by others without authorization."
+        "body": "A trademark is a **distinctive sign** that identifies and differentiates the goods or services of one business from those of another. It may include a word, name, logo, symbol, design, phrase, or combination of these elements.\n\nUnder the **Indian Trade Marks Act, 1999**{blue}, a trademark must be capable of graphical representation and should clearly distinguish a business's products or services from competitors.\n\nRegistering a trademark ensures that your brand identity is **legally protected** and cannot be used by others without authorization."
       },
       {
         "type": "cards",
@@ -578,20 +584,22 @@
               "Can be **licensed, franchised, or sold** for business growth"
             ]
           }
-        ]
+        ],
+        "layout": "points"
       },
       {
         "type": "split",
         "heading": "Who Can Apply for Trademark Registration?",
         "body": "Trademark registration is available to various types of individuals and organizations. Any entity that wants to protect its brand name, logo, or identity can apply.\n\n- Individual entrepreneurs\n- Startups and small businesses\n- Partnership firms\n- Limited Liability Partnerships (LLPs)\n- Private Limited Companies\n- Trusts and societies",
         "asideHeading": "Trademark Classification",
-        "asideBody": "Trademark registration is categorized into **45 different classes** that represent different types of goods and services. Selecting the correct class determines the protection scope.\n\nBusinesses operating in multiple sectors may apply for protection under more than one class.",
+        "asideBody": "Trademark registration is categorized into **45 different classes** that represent different types of goods and services. Selecting the correct class determines the protection scope.",
         "asidePoints": [
           "**Class 9** Electronics and scientific devices",
           "**Class 41** Education and entertainment services",
           "**Class 43** Food and hospitality services",
           "**Class 44** Medical and healthcare services"
-        ]
+        ],
+        "asideNote": "Businesses operating in multiple sectors may apply for protection under more than one class."
       },
       {
         "type": "steps",
@@ -626,21 +634,24 @@
         "items": [
           {
             "title": "10 Years",
-            "text": "Valid from the date of filing"
+            "text": "Valid from the date of filing",
+            "color": "#0077b6"
           },
           {
             "title": "Renewable",
-            "text": "Indefinitely for additional 10-year periods"
+            "text": "Indefinitely for additional 10-year periods",
+            "color": "#f77f00"
           }
         ],
-        "note": "Regular renewal ensures that the trademark remains legally protected for the long term, providing **continuous brand protection**."
+        "note": "Regular renewal ensures that the trademark remains legally protected for the long term, providing **continuous brand protection**.",
+        "layout": "figures"
       },
       {
         "type": "split",
         "heading": "Why Choose Professional Trademark Registration Services?",
         "body": "Trademark registration involves legal procedures, class selection, and compliance with government regulations. Professional consultancy services **simplify the process** and reduce the chances of application rejection.\n\nExpert assistance helps businesses perform **accurate trademark searches**, file applications correctly, and respond effectively to objections or oppositions.\n\nWith professional guidance, businesses can **secure their brand identity** quickly while ensuring compliance with trademark laws.",
         "asideHeading": "Why Our Consultancy?",
-        "asideBody": "Our team provides end-to-end trademark registration support, from **comprehensive trademark searches to certificate issuance**.\n\nWe handle **class selection, application filing, objection responses, and renewal**, so your brand stays legally protected at every stage."
+        "asideBody": "Our team provides end-to-end trademark registration support, from **comprehensive trademark searches to certificate issuance**{blue}.\n\nWe handle **class selection, application filing, objection responses, and renewal**, so your brand stays legally protected at every stage."
       },
       {
         "type": "faq",
@@ -672,7 +683,6 @@
     "name": "GeM Registration",
     "title": "GeM Registration Services",
     "tagline": "Government e-Marketplace",
-    "group": "government",
     "icon": "shopping-cart",
     "summary": "Register as a seller on the Government e-Marketplace (GeM) to participate in direct government procurement and national tenders.",
     "features": [
@@ -681,8 +691,7 @@
       "Catalogue Management",
       "Tender Bidding"
     ],
-    "timeline": "2 to 4 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 5,
     "status": "published",
     "seoTitle": "GeM Registration Services | Government e-Marketplace Seller Registration",
@@ -695,7 +704,7 @@
       {
         "type": "text",
         "heading": "What is GeM Registration?",
-        "body": "GeM (Government e-Marketplace) is a **digital platform** designed to facilitate procurement of goods and services by government ministries, departments, and public sector units. Businesses that register as sellers or service providers can list their products on the platform and supply directly to government buyers.\n\nThe platform aims to improve **transparency, reduce paperwork**, and create a fair marketplace where businesses of all sizes can participate in government procurement.\n\nOnce registered, businesses can receive orders from government buyers, participate in **online bidding**, and manage transactions through a fully digital system."
+        "body": "GeM (Government e-Marketplace) is a **digital platform** designed to facilitate procurement of goods and services by government ministries, departments, and public sector units. Businesses that register as sellers or service providers can list their products on the platform and supply directly to government buyers.\n\nThe platform aims to improve **transparency, reduce paperwork**{blue}, and create a fair marketplace where businesses of all sizes can participate in government procurement.\n\nOnce registered, businesses can receive orders from government buyers, participate in **online bidding**, and manage transactions through a fully digital system."
       },
       {
         "type": "cards",
@@ -727,7 +736,8 @@
             "title": "Startups & MSMEs"
           }
         ],
-        "note": "Any legally recognized business that supplies goods or services required by government departments can apply."
+        "note": "Any legally recognized business that supplies goods or services required by government departments can apply.",
+        "layout": "tiles"
       },
       {
         "type": "cards",
@@ -774,7 +784,8 @@
               "Government policies **support startups** on GeM platform"
             ]
           }
-        ]
+        ],
+        "layout": "points"
       },
       {
         "type": "steps",
@@ -808,7 +819,7 @@
         "heading": "Why Choose Professional GeM Registration Services?",
         "body": "Although GeM registration is an online process, many businesses face challenges in understanding the portal requirements, **listing products correctly**, and completing verification.\n\nProfessional consultancy services help businesses complete the registration process **accurately and efficiently**. Expert assistance ensures proper documentation, smooth verification, and guidance on how to start selling successfully on the GeM portal.\n\nWith the right support, businesses can quickly access **government procurement opportunities** and expand their market reach.",
         "asideHeading": "Why Our Consultancy?",
-        "asideBody": "Our team provides complete GeM registration support, from **account creation to product listing and bid participation**.\n\nWe help businesses **navigate the portal, complete verification, and start selling to government buyers**, opening up a massive new revenue channel."
+        "asideBody": "Our team provides complete GeM registration support, from **account creation to product listing and bid participation**{blue}.\n\nWe help businesses **navigate the portal, complete verification, and start selling to government buyers**, opening up a massive new revenue channel."
       },
       {
         "type": "faq",
@@ -840,7 +851,6 @@
     "name": "ISO / CE / GMP Certification",
     "title": "ISO Certification & Implementation Services",
     "tagline": "",
-    "group": "government",
     "icon": "award",
     "summary": "Achieve globally recognized certifications like ISO 9001, CE Mark, and GMP to enhance business credibility, quality control, and tender eligibility.",
     "features": [
@@ -849,8 +859,7 @@
       "GMP Certification",
       "Quality Audits"
     ],
-    "timeline": "2 to 6 months",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 6,
     "status": "published",
     "seoTitle": "ISO Certification & Implementation Services in India | ISO Consultants",
@@ -858,7 +867,7 @@
     "sections": [
       {
         "type": "text",
-        "body": "ISO standards help businesses improve **quality, efficiency, and credibility** in a competitive market. Implementing ISO standards ensures that business processes meet international benchmarks, while ISO certification provides official recognition of compliance.\n\nOur consultancy offers complete **ISO implementation and certification services**, guiding businesses from initial assessment to final certification. We help organizations streamline processes, maintain quality standards, and achieve globally recognized certifications."
+        "body": "ISO standards help businesses improve **quality, efficiency, and credibility** in a competitive market. Implementing ISO standards ensures that business processes meet international benchmarks, while ISO certification provides official recognition of compliance.\n\nOur consultancy offers complete **ISO implementation and certification services**{blue}, guiding businesses from initial assessment to final certification. We help organizations streamline processes, maintain quality standards, and achieve globally recognized certifications."
       },
       {
         "type": "text",
@@ -894,7 +903,8 @@
             "subtitle": "Food Safety Management",
             "text": "Ensures food safety across the supply chain, from production to consumption."
           }
-        ]
+        ],
+        "layout": "feature"
       },
       {
         "type": "steps",
@@ -947,7 +957,9 @@
             "title": "Strong Internal Systems",
             "text": "Creates structured workflows and accountability."
           }
-        ]
+        ],
+        "layout": "compact",
+        "joined": true
       },
       {
         "type": "steps",
@@ -974,7 +986,8 @@
             "title": "Surveillance Audits",
             "text": "Periodic audits are conducted to maintain certification validity."
           }
-        ]
+        ],
+        "color": "#0077b6"
       },
       {
         "type": "cards",
@@ -983,24 +996,30 @@
           {
             "icon": "globe",
             "title": "Global Recognition",
-            "text": "Enhances credibility and trust in domestic and international markets."
+            "text": "Enhances credibility and trust in domestic and international markets.",
+            "color": "#0077b6"
           },
           {
             "icon": "briefcase",
             "title": "More Opportunities",
-            "text": "Many clients and government tenders require ISO certification."
+            "text": "Many clients and government tenders require ISO certification.",
+            "color": "#0077b6"
           },
           {
             "icon": "chart-column",
             "title": "Competitive Advantage",
-            "text": "Helps businesses stand out from competitors."
+            "text": "Helps businesses stand out from competitors.",
+            "color": "#0077b6"
           },
           {
             "icon": "users",
             "title": "Customer Confidence",
-            "text": "Demonstrates commitment to quality and standards."
+            "text": "Demonstrates commitment to quality and standards.",
+            "color": "#0077b6"
           }
-        ]
+        ],
+        "layout": "compact",
+        "joined": true
       },
       {
         "type": "table",
@@ -1081,7 +1100,6 @@
     "name": "NSIC / CSPO Certificate",
     "title": "NSIC Registration Services",
     "tagline": "Single Point Registration Scheme (SPRS)",
-    "group": "government",
     "icon": "shield-check",
     "summary": "Get NSIC registration under Central Government Stores Purchase Programme (CSPO) for EMD exemption and tender participation benefits.",
     "features": [
@@ -1090,8 +1108,7 @@
       "Tender Fee Waiver",
       "Credit Support"
     ],
-    "timeline": "15 to 20 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 7,
     "status": "published",
     "seoTitle": "NSIC Registration Services | Government Tender Registration for MSMEs",
@@ -1099,12 +1116,12 @@
     "sections": [
       {
         "type": "text",
-        "body": "The **National Small Industries Corporation (NSIC)** provides registration for Micro and Small Enterprises (MSEs) under the Single Point Registration Scheme (SPRS), enabling them to participate in government procurement.\n\nNSIC registration helps businesses gain access to **government tenders**, receive exemptions on deposits, and improve their chances of securing contracts from public sector units and government departments.\n\nOur consultancy offers complete assistance for NSIC registration, helping businesses become eligible suppliers for government procurement and maximize tender opportunities."
+        "body": "The **National Small Industries Corporation (NSIC)** provides registration for Micro and Small Enterprises (MSEs) under the Single Point Registration Scheme (SPRS), enabling them to participate in government procurement.\n\nNSIC registration helps businesses gain access to **government tenders**{blue}, receive exemptions on deposits, and improve their chances of securing contracts from public sector units and government departments.\n\nOur consultancy offers complete assistance for NSIC registration, helping businesses become eligible suppliers for government procurement and maximize tender opportunities."
       },
       {
         "type": "text",
         "heading": "What is NSIC Registration?",
-        "body": "NSIC registration is a **government recognition** provided to Micro and Small Enterprises that allows them to participate in government purchasing programs.\n\nUnder the Single Point Registration Scheme, registered businesses can apply for tenders issued by government departments, ministries, and public sector undertakings with **additional benefits and exemptions**.\n\nThe scheme is designed to promote small businesses by reducing barriers to entry in government procurement and providing support in marketing, finance, and technology."
+        "body": "NSIC registration is a **government recognition** provided to Micro and Small Enterprises that allows them to participate in government purchasing programs.\n\nUnder the Single Point Registration Scheme, registered businesses can apply for tenders issued by government departments, ministries, and public sector undertakings with **additional benefits and exemptions**{orange}.\n\nThe scheme is designed to promote small businesses by reducing barriers to entry in government procurement and providing support in marketing, finance, and technology."
       },
       {
         "type": "cards",
@@ -1132,7 +1149,8 @@
             "text": "Should have proper business infrastructure and production capability."
           }
         ],
-        "note": "New businesses may apply for provisional registration with limited benefits."
+        "note": "New businesses may apply for provisional registration with limited benefits.",
+        "layout": "feature"
       },
       {
         "type": "cards",
@@ -1142,34 +1160,41 @@
           {
             "icon": "banknote",
             "title": "EMD Exemption",
-            "text": "Registered businesses are not required to pay Earnest Money Deposit while applying for government tenders, reducing financial burden."
+            "text": "Registered businesses are not required to pay Earnest Money Deposit while applying for government tenders, reducing financial burden.",
+            "color": "#f77f00"
           },
           {
             "icon": "file-text",
             "title": "Free Tender Participation",
-            "text": "MSMEs can access tender documents without paying fees and participate more easily in government procurement."
+            "text": "MSMEs can access tender documents without paying fees and participate more easily in government procurement.",
+            "color": "#0077b6"
           },
           {
             "icon": "award",
             "title": "Tender Preference",
-            "text": "Registered enterprises receive preference in tender allocation and evaluation, increasing chances of winning contracts."
+            "text": "Registered enterprises receive preference in tender allocation and evaluation, increasing chances of winning contracts.",
+            "color": "#03045e"
           },
           {
             "icon": "shopping-bag",
             "title": "Reserved Procurement",
-            "text": "A portion of government procurement is reserved for MSMEs, creating more opportunities for registered businesses."
+            "text": "A portion of government procurement is reserved for MSMEs, creating more opportunities for registered businesses.",
+            "color": "#f77f00"
           },
           {
             "icon": "credit-card",
             "title": "Security Deposit Concession",
-            "text": "Businesses can receive relaxation or exemption from security deposits required in government contracts."
+            "text": "Businesses can receive relaxation or exemption from security deposits required in government contracts.",
+            "color": "#0077b6"
           },
           {
             "icon": "megaphone",
             "title": "Marketing & Credit Support",
-            "text": "NSIC provides marketing assistance, financial aid, technology support, and raw material procurement schemes."
+            "text": "NSIC provides marketing assistance, financial aid, technology support, and raw material procurement schemes.",
+            "color": "#03045e"
           }
-        ]
+        ],
+        "layout": "accent"
       },
       {
         "type": "steps",
@@ -1245,7 +1270,6 @@
     "name": "IEM Registration",
     "title": "IEM Registration Services",
     "tagline": "Industrial Entrepreneur Memorandum",
-    "group": "industry",
     "icon": "briefcase",
     "summary": "Filing Industrial Entrepreneur Memorandum (IEM) for large scale industries exempted from industrial licensing provisions.",
     "features": [
@@ -1254,8 +1278,7 @@
       "SIA Registration",
       "Amendment of IEM"
     ],
-    "timeline": "3 to 5 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 8,
     "status": "published",
     "seoTitle": "IEM Registration Services | Industrial Entrepreneur Memorandum (IEM)",
@@ -1263,12 +1286,12 @@
     "sections": [
       {
         "type": "text",
-        "body": "Industrial Entrepreneur Memorandum (IEM) registration is required for **large-scale industrial enterprises** that are exempt from industrial licensing under Indian regulations. It serves as an official intimation to the government about the establishment or expansion of a manufacturing unit.\n\nIEM registration is primarily applicable to businesses that exceed MSME limits and operate at a large industrial scale. It enables companies to legally set up or expand operations while maintaining **compliance with regulatory requirements**.\n\nOur consultancy provides complete assistance for IEM registration, helping large enterprises navigate the process efficiently and ensure compliance with government norms."
+        "body": "Industrial Entrepreneur Memorandum (IEM) registration is required for **large-scale industrial enterprises** that are exempt from industrial licensing under Indian regulations. It serves as an official intimation to the government about the establishment or expansion of a manufacturing unit.\n\nIEM registration is primarily applicable to businesses that exceed MSME limits and operate at a large industrial scale. It enables companies to legally set up or expand operations while maintaining **compliance with regulatory requirements**{blue}.\n\nOur consultancy provides complete assistance for IEM registration, helping large enterprises navigate the process efficiently and ensure compliance with government norms."
       },
       {
         "type": "text",
         "heading": "What is IEM Registration?",
-        "body": "IEM (Industrial Entrepreneur Memorandum) is a filing made with the **Department for Promotion of Industry and Internal Trade (DPIIT)** by industrial units that do not require an industrial license but still need to inform the government about their operations.\n\nIt acts as an acknowledgment from the government that a company is setting up or expanding a manufacturing business. This registration is mainly applicable to **large-scale industries** that fall outside the MSME category."
+        "body": "IEM (Industrial Entrepreneur Memorandum) is a filing made with the **Department for Promotion of Industry and Internal Trade (DPIIT)** by industrial units that do not require an industrial license but still need to inform the government about their operations.\n\nIt acts as an acknowledgment from the government that a company is setting up or expanding a manufacturing business. This registration is mainly applicable to **large-scale industries**{orange} that fall outside the MSME category."
       },
       {
         "type": "cards",
@@ -1279,15 +1302,18 @@
             "icon": "banknote",
             "title": "Plant & Machinery Investment",
             "subtitle": "₹125 Crore+",
-            "text": "Investment exceeding this threshold"
+            "text": "Investment exceeding this threshold",
+            "color": "#f77f00"
           },
           {
             "icon": "trending-up",
             "title": "Annual Turnover",
             "subtitle": "₹500 Crore+",
-            "text": "Turnover exceeding this threshold"
+            "text": "Turnover exceeding this threshold",
+            "color": "#0077b6"
           }
-        ]
+        ],
+        "layout": "thresholds"
       },
       {
         "type": "cards",
@@ -1314,7 +1340,9 @@
             "title": "MSME to Large Enterprise",
             "text": "When a business crosses MSME limits, it must shift to IEM compliance."
           }
-        ]
+        ],
+        "layout": "feature",
+        "joined": true
       },
       {
         "type": "cards",
@@ -1325,16 +1353,19 @@
             "icon": "file-text",
             "title": "IEM Part A",
             "text": "Filed when planning to set up a new unit or expand an existing one. It includes project details such as **investment, location, and production capacity**.",
-            "subtitle": "Filed Before Operations"
+            "subtitle": "Filed Before Operations",
+            "color": "#f77f00"
           },
           {
             "icon": "clipboard-check",
             "title": "IEM Part B",
             "text": "Filed after the commencement of commercial production, confirming that the unit is operational with **actual production details**.",
-            "subtitle": "Filed After Production Starts"
+            "subtitle": "Filed After Production Starts",
+            "color": "#0077b6"
           }
         ],
-        "note": "Both parts must be completed for full compliance."
+        "note": "Both parts must be completed for full compliance.",
+        "layout": "stages"
       },
       {
         "type": "steps",
@@ -1371,34 +1402,41 @@
           {
             "icon": "briefcase",
             "title": "Ease of Doing Business",
-            "text": "Simplifies regulatory requirements for industries that do not require licensing."
+            "text": "Simplifies regulatory requirements for industries that do not require licensing.",
+            "color": "#f77f00"
           },
           {
             "icon": "badge-check",
             "title": "Government Recognition",
-            "text": "Acts as official recognition of industrial operations by the government."
+            "text": "Acts as official recognition of industrial operations by the government.",
+            "color": "#0077b6"
           },
           {
             "icon": "banknote",
             "title": "Incentives & Subsidies",
-            "text": "Enables businesses to benefit from central and state government schemes and incentives."
+            "text": "Enables businesses to benefit from central and state government schemes and incentives.",
+            "color": "#03045e"
           },
           {
             "icon": "award",
             "title": "Business Credibility",
-            "text": "Enhances trust among investors, financial institutions, and stakeholders."
+            "text": "Enhances trust among investors, financial institutions, and stakeholders.",
+            "color": "#f77f00"
           },
           {
             "icon": "trending-up",
             "title": "Freedom to Expand",
-            "text": "Allows companies to expand or diversify without complex licensing procedures."
+            "text": "Allows companies to expand or diversify without complex licensing procedures.",
+            "color": "#0077b6"
           },
           {
             "icon": "shield-check",
             "title": "Lifetime Validity",
-            "text": "IEM registration generally has lifetime validity, with updates required only for major changes."
+            "text": "IEM registration generally has lifetime validity, with updates required only for major changes.",
+            "color": "#03045e"
           }
-        ]
+        ],
+        "layout": "accent"
       },
       {
         "type": "split",
@@ -1447,7 +1485,6 @@
     "name": "R&B Approval",
     "title": "R&B Class Registration Services",
     "tagline": "Road & Building Contractor License",
-    "group": "government",
     "icon": "building2",
     "summary": "Specialized assistance for Roads & Building (R&B) department contractor registrations, contractor class upgrades, and tender eligibility.",
     "features": [
@@ -1456,8 +1493,7 @@
       "Renewal & Upgrade",
       "Govt Liaison"
     ],
-    "timeline": "20 to 30 working days",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 9,
     "status": "published",
     "seoTitle": "R&B Class Registration Services | Road & Building Contractor License Gujarat",
@@ -1465,12 +1501,12 @@
     "sections": [
       {
         "type": "text",
-        "body": "R&B (Road & Building) Class Registration is required for contractors who want to undertake **government construction projects** related to roads, buildings, and infrastructure.\n\nIn Gujarat, contractors must register under the Roads & Buildings Department or relevant government authorities to become eligible for **government tenders**. Without this registration, businesses cannot legally bid for public construction projects.\n\nOur consultancy provides complete assistance for R&B class registration, helping contractors obtain the required classification and become eligible for government work."
+        "body": "R&B (Road & Building) Class Registration is required for contractors who want to undertake **government construction projects** related to roads, buildings, and infrastructure.\n\nIn Gujarat, contractors must register under the Roads & Buildings Department or relevant government authorities to become eligible for **government tenders**{blue}. Without this registration, businesses cannot legally bid for public construction projects.\n\nOur consultancy provides complete assistance for R&B class registration, helping contractors obtain the required classification and become eligible for government work."
       },
       {
         "type": "text",
         "heading": "What is R&B Class Registration?",
-        "body": "R&B Class Registration is a **contractor enlistment system** where contractors are classified into different categories based on their experience, financial capacity, and technical capability.\n\nThis classification determines the type and value of projects a contractor can undertake. It ensures that only qualified contractors are allowed to execute **government infrastructure projects**.\n\nThe registration is mandatory for participating in government tenders related to roads, buildings, and public works."
+        "body": "R&B Class Registration is a **contractor enlistment system** where contractors are classified into different categories based on their experience, financial capacity, and technical capability.\n\nThis classification determines the type and value of projects a contractor can undertake. It ensures that only qualified contractors are allowed to execute **government infrastructure projects**{orange}.\n\nThe registration is mandatory for participating in government tenders related to roads, buildings, and public works."
       },
       {
         "type": "cards",
@@ -1481,27 +1517,32 @@
             "title": "Class I",
             "subtitle": "Large-Scale Projects",
             "text": "Eligible for large-scale government projects. Requires high experience and financial capacity.",
-            "mark": "I"
+            "mark": "I",
+            "color": "#03045e"
           },
           {
             "title": "Class II",
             "subtitle": "Medium Projects",
             "text": "Suitable for medium-sized construction projects. Requires moderate experience and resources.",
-            "mark": "II"
+            "mark": "II",
+            "color": "#0077b6"
           },
           {
             "title": "Class III",
             "subtitle": "Smaller Projects",
             "text": "Eligible for smaller projects. Lower experience and financial requirements.",
-            "mark": "III"
+            "mark": "III",
+            "color": "#0096c7"
           },
           {
             "title": "Class IV",
             "subtitle": "Small Works",
             "text": "Suitable for small works and maintenance contracts. Minimal requirements for entry.",
-            "mark": "IV"
+            "mark": "IV",
+            "color": "#00b4d8"
           }
-        ]
+        ],
+        "layout": "levels"
       },
       {
         "type": "cards",
@@ -1528,7 +1569,8 @@
             "icon": "briefcase",
             "title": "Engineering Firms"
           }
-        ]
+        ],
+        "layout": "labels"
       },
       {
         "type": "cards",
@@ -1538,29 +1580,35 @@
           {
             "icon": "clipboard-check",
             "title": "Government Tender Eligibility",
-            "text": "Registered contractors can legally participate in government tenders for road and building projects."
+            "text": "Registered contractors can legally participate in government tenders for road and building projects.",
+            "color": "#f77f00"
           },
           {
             "icon": "trending-up",
             "title": "Increased Opportunities",
-            "text": "Access to public sector projects significantly increases revenue potential."
+            "text": "Access to public sector projects significantly increases revenue potential.",
+            "color": "#0077b6"
           },
           {
             "icon": "award",
             "title": "Higher Credibility",
-            "text": "Government registration enhances trust and credibility in the market."
+            "text": "Government registration enhances trust and credibility in the market.",
+            "color": "#03045e"
           },
           {
             "icon": "arrow-up-right",
             "title": "Project-Based Growth",
-            "text": "Contractors can upgrade their class over time and handle larger projects."
+            "text": "Contractors can upgrade their class over time and handle larger projects.",
+            "color": "#f77f00"
           },
           {
             "icon": "shield-check",
             "title": "Legal Compliance",
-            "text": "Ensures compliance with government rules and regulations for construction work."
+            "text": "Ensures compliance with government rules and regulations for construction work.",
+            "color": "#0077b6"
           }
-        ]
+        ],
+        "layout": "accent"
       },
       {
         "type": "steps",
@@ -1614,7 +1662,8 @@
             "title": "Business Registration",
             "text": "Valid business registration and legal compliance documentation."
           }
-        ]
+        ],
+        "layout": "checklist"
       },
       {
         "type": "split",
@@ -1663,7 +1712,6 @@
     "name": "Loans & Subsidy",
     "title": "Machinery Loan & Subsidy Services",
     "tagline": "SME Loan Assistance for Business Growth",
-    "group": "finance",
     "icon": "landmark",
     "summary": "Expert consultancy for project financing, SME loans, working capital, and specialized state/central government subsidy schemes.",
     "features": [
@@ -1672,8 +1720,7 @@
       "CGFMSE Loans",
       "State Subsidies"
     ],
-    "timeline": "Depends on the case",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 10,
     "status": "published",
     "seoTitle": "Machinery Loan & Subsidy Services | SME Loan Assistance",
@@ -1681,7 +1728,7 @@
     "sections": [
       {
         "type": "text",
-        "body": "Machinery loan and SME loan services help businesses arrange funding for **purchasing equipment, upgrading operations, and expanding production capacity**. These financial solutions are especially useful for small and medium enterprises looking to grow without blocking large amounts of capital.\n\nIn addition to loans, businesses may also be eligible for **subsidy benefits**, which can reduce the overall financial burden and make investment more affordable.\n\nOur consultancy provides guidance and support for machinery loans and subsidy assistance, helping businesses move forward with the right financial approach."
+        "body": "Machinery loan and SME loan services help businesses arrange funding for **purchasing equipment, upgrading operations, and expanding production capacity**. These financial solutions are especially useful for small and medium enterprises looking to grow without blocking large amounts of capital.\n\nIn addition to loans, businesses may also be eligible for **subsidy benefits**{blue}, which can reduce the overall financial burden and make investment more affordable.\n\nOur consultancy provides guidance and support for machinery loans and subsidy assistance, helping businesses move forward with the right financial approach."
       },
       {
         "type": "text",
@@ -1691,7 +1738,7 @@
       {
         "type": "text",
         "heading": "What is an SME Loan?",
-        "body": "An SME loan refers to financial support provided to small and medium enterprises for various business needs. This may include purchasing machinery, managing operations, or **expanding business activities**."
+        "body": "An SME loan refers to financial support provided to small and medium enterprises for various business needs. This may include purchasing machinery, managing operations, or **expanding business activities**{orange}."
       },
       {
         "type": "cards",
@@ -1715,7 +1762,8 @@
             "text": "Business size, turnover, and compliance"
           }
         ],
-        "note": "Combining loans with subsidy benefits allows businesses to invest more efficiently while managing costs."
+        "note": "Combining loans with subsidy benefits allows businesses to invest more efficiently while managing costs.",
+        "layout": "numbered"
       },
       {
         "type": "cards",
@@ -1725,29 +1773,35 @@
           {
             "icon": "trending-up",
             "title": "Financial Support for Growth",
-            "text": "Helps businesses invest in machinery and expansion without large upfront capital."
+            "text": "Helps businesses invest in machinery and expansion without large upfront capital.",
+            "color": "#f77f00"
           },
           {
             "icon": "banknote",
             "title": "Reduced Financial Burden",
-            "text": "Subsidy benefits can lower the overall cost of investment."
+            "text": "Subsidy benefits can lower the overall cost of investment.",
+            "color": "#0077b6"
           },
           {
             "icon": "settings",
             "title": "Improved Efficiency",
-            "text": "New and upgraded machinery can improve productivity and performance."
+            "text": "New and upgraded machinery can improve productivity and performance.",
+            "color": "#03045e"
           },
           {
             "icon": "arrow-up-right",
             "title": "Expansion Opportunities",
-            "text": "Enables businesses to scale operations and increase production capacity."
+            "text": "Enables businesses to scale operations and increase production capacity.",
+            "color": "#f77f00"
           },
           {
             "icon": "badge-check",
             "title": "Better Resource Utilization",
-            "text": "Provides structured financial planning for long-term growth."
+            "text": "Provides structured financial planning for long-term growth.",
+            "color": "#0077b6"
           }
-        ]
+        ],
+        "layout": "accent"
       },
       {
         "type": "cards",
@@ -1757,19 +1811,23 @@
           {
             "icon": "wrench",
             "title": "Machinery Loan",
-            "text": "Funding specifically for purchasing or upgrading equipment."
+            "text": "Funding specifically for purchasing or upgrading equipment.",
+            "color": "#f77f00"
           },
           {
             "icon": "briefcase",
             "title": "Business / SME Loan",
-            "text": "General financial support for business operations and expansion."
+            "text": "General financial support for business operations and expansion.",
+            "color": "#0077b6"
           },
           {
             "icon": "coins",
             "title": "Subsidy Support",
-            "text": "Financial assistance that reduces the effective cost of investment."
+            "text": "Financial assistance that reduces the effective cost of investment.",
+            "color": "#03045e"
           }
-        ]
+        ],
+        "layout": "levels"
       },
       {
         "type": "steps",
@@ -1845,7 +1903,6 @@
     "name": "Factory Act Licence",
     "title": "Factory Act License Registration Services",
     "tagline": "Legal Compliance Under the Factories Act, 1948",
-    "group": "industry",
     "icon": "factory",
     "summary": "End-to-end operational compliance including Factory Act licensing, plan approvals, and layout sanctioning.",
     "features": [
@@ -1854,8 +1911,7 @@
       "License Renewal",
       "Compliance Support"
     ],
-    "timeline": "Depends on the case",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 11,
     "status": "published",
     "seoTitle": "Factory Act License Registration Services | Factory License India",
@@ -1863,7 +1919,7 @@
     "sections": [
       {
         "type": "text",
-        "body": "A Factory Act License is a **mandatory legal approval** required for businesses engaged in manufacturing activities. It is governed under the **Factories Act, 1948**, and ensures that factories operate in compliance with safety, health, and labour regulations.\n\nAny business planning to set up or operate a manufacturing unit must obtain a factory license from the **respective State Labour Department** before commencing operations.\n\nOur consultancy provides complete assistance for Factory Act license registration, helping businesses meet legal requirements and start operations without compliance issues."
+        "body": "A Factory Act License is a **mandatory legal approval** required for businesses engaged in manufacturing activities. It is governed under the **Factories Act, 1948**{blue}, and ensures that factories operate in compliance with safety, health, and labour regulations.\n\nAny business planning to set up or operate a manufacturing unit must obtain a factory license from the **respective State Labour Department**{orange} before commencing operations.\n\nOur consultancy provides complete assistance for Factory Act license registration, helping businesses meet legal requirements and start operations without compliance issues."
       },
       {
         "type": "text",
@@ -1885,7 +1941,8 @@
             "text": "20 or more workers employed where manufacturing is done without power.",
             "mark": "20+"
           }
-        ]
+        ],
+        "layout": "marks"
       },
       {
         "type": "cards",
@@ -1906,7 +1963,9 @@
             "title": "Changing Operations",
             "text": "Change in manufacturing process or activities requires fresh approval."
           }
-        ]
+        ],
+        "layout": "checklist",
+        "joined": true
       },
       {
         "type": "steps",
@@ -1943,29 +2002,35 @@
           {
             "icon": "scale",
             "title": "Legal Authorization",
-            "text": "Allows businesses to operate manufacturing activities legally under the Factories Act."
+            "text": "Allows businesses to operate manufacturing activities legally under the Factories Act.",
+            "color": "#f77f00"
           },
           {
             "icon": "users",
             "title": "Worker Safety Compliance",
-            "text": "Ensures proper safety, health, and welfare standards for all employees."
+            "text": "Ensures proper safety, health, and welfare standards for all employees.",
+            "color": "#0077b6"
           },
           {
             "icon": "award",
             "title": "Business Credibility",
-            "text": "Enhances trust with government authorities, partners, and investors."
+            "text": "Enhances trust with government authorities, partners, and investors.",
+            "color": "#03045e"
           },
           {
             "icon": "shield-check",
             "title": "Avoidance of Penalties",
-            "text": "Prevents legal issues and penalties for non-compliance with labour laws."
+            "text": "Prevents legal issues and penalties for non-compliance with labour laws.",
+            "color": "#f77f00"
           },
           {
             "icon": "refresh-ccw",
             "title": "Validity and Renewal",
-            "text": "Factory licenses are issued for a fixed period and must be renewed periodically."
+            "text": "Factory licenses are issued for a fixed period and must be renewed periodically.",
+            "color": "#0077b6"
           }
-        ]
+        ],
+        "layout": "accent"
       },
       {
         "type": "split",
@@ -2014,7 +2079,6 @@
     "name": "GPCB / BIS / IBR / EIL",
     "title": "Industrial Compliance Services",
     "tagline": "GPCB, BIS, IBR, EIL and credit rating",
-    "group": "industry",
     "icon": "cog",
     "summary": "Comprehensive assistance for GPCB pollution boards, BIS certification, IBR, EIL, and Credit Rating preparation.",
     "features": [
@@ -2023,8 +2087,7 @@
       "IBR & EIL",
       "Credit Rating Prep"
     ],
-    "timeline": "Depends on the case",
-    "priceLabel": "Custom price",
+    "priceLabel": "Custom Price",
     "order": 12,
     "status": "published",
     "seoTitle": "GPCB, BIS, IBR, EIL & Credit Rating Services | Industrial Compliance",
@@ -2032,7 +2095,7 @@
     "sections": [
       {
         "type": "text",
-        "body": "Businesses involved in manufacturing, infrastructure, and industrial activities must comply with various **regulatory approvals and certifications**. These compliances ensure that operations meet government standards related to safety, quality, environment, and performance.\n\nOur consultancy provides complete assistance for multiple industrial approvals including **GPCB, BIS certification, IBR approval, EIL certification, and credit rating services**."
+        "body": "Businesses involved in manufacturing, infrastructure, and industrial activities must comply with various **regulatory approvals and certifications**. These compliances ensure that operations meet government standards related to safety, quality, environment, and performance.\n\nOur consultancy provides complete assistance for multiple industrial approvals including **GPCB, BIS certification, IBR approval, EIL certification, and credit rating services**{blue}."
       },
       {
         "type": "cards",
@@ -2048,7 +2111,8 @@
               "Grant consent to establish and operate"
             ],
             "text": "GPCB (Gujarat Pollution Control Board) approval is required for industries to ensure that their operations comply with environmental regulations. This approval is mandatory before starting industrial operations.",
-            "pointsLabel": "Key Purpose"
+            "pointsLabel": "Key Purpose",
+            "color": "#0d9488"
           },
           {
             "icon": "badge-check",
@@ -2059,7 +2123,8 @@
               "Allows use of quality certification marks"
             ],
             "text": "BIS certification ensures that products meet Indian quality and safety standards. It is especially important for manufacturers selling regulated products in India.",
-            "pointsLabel": "Key Benefits"
+            "pointsLabel": "Key Benefits",
+            "color": "#0077b6"
           },
           {
             "icon": "flame",
@@ -2070,7 +2135,8 @@
               "Approval for installation and usage"
             ],
             "text": "IBR certification is required for industries that use boilers or pressure vessels. This is critical for manufacturing and processing industries.",
-            "pointsLabel": "Key Purpose"
+            "pointsLabel": "Key Purpose",
+            "color": "#f77f00"
           },
           {
             "icon": "briefcase",
@@ -2081,7 +2147,8 @@
               "Higher industry credibility"
             ],
             "text": "EIL certification is often required for vendors and contractors involved in large industrial or government projects.",
-            "pointsLabel": "Key Benefits"
+            "pointsLabel": "Key Benefits",
+            "color": "#03045e"
           },
           {
             "icon": "star",
@@ -2092,9 +2159,11 @@
               "Helps in government tenders and contracts"
             ],
             "text": "Credit rating evaluates the financial strength and credibility of a business. A strong rating opens doors to better financial opportunities.",
-            "pointsLabel": "Key Benefits"
+            "pointsLabel": "Key Benefits",
+            "color": "#7c3aed"
           }
-        ]
+        ],
+        "layout": "rows"
       },
       {
         "type": "cards",
@@ -2104,24 +2173,29 @@
           {
             "icon": "scale",
             "title": "Avoid Legal Penalties",
-            "text": "Stay on the right side of regulations and avoid fines."
+            "text": "Stay on the right side of regulations and avoid fines.",
+            "color": "#f77f00"
           },
           {
             "icon": "trending-up",
             "title": "Operational Efficiency",
-            "text": "Streamlined compliance improves overall operations."
+            "text": "Streamlined compliance improves overall operations.",
+            "color": "#0077b6"
           },
           {
             "icon": "clipboard-check",
             "title": "Government Projects",
-            "text": "Gain access to tenders and public sector contracts."
+            "text": "Gain access to tenders and public sector contracts.",
+            "color": "#03045e"
           },
           {
             "icon": "award",
             "title": "Business Credibility",
-            "text": "Build long-term trust with clients and partners."
+            "text": "Build long-term trust with clients and partners.",
+            "color": "#7c3aed"
           }
-        ]
+        ],
+        "layout": "beside"
       },
       {
         "type": "split",
