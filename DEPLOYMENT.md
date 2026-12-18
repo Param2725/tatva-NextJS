@@ -14,7 +14,7 @@ There is one setting to fill in, `MONGODB_URI`.
 3. Under **Network Access**, allow `0.0.0.0/0`. Vercel and Render connect from changing addresses, so the password is what protects the database.
 4. Choose **Connect**, then **Drivers**, and copy the connection string. Put the password in, and the name `tatva` before the `?`:
 
-   ```
+   ```text
    mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/tatva?retryWrites=true&w=majority
    ```
 
@@ -25,7 +25,7 @@ Do this on your own computer, before the first deploy. You need Node.js 20.9 to 
 1. Clone this repository and run `npm ci`.
 2. Create a file named `.env.local` in the project folder, with one line. Git ignores this file.
 
-   ```
+   ```text
    MONGODB_URI=the connection string from step 1
    ```
 
@@ -55,6 +55,7 @@ Running `npm run seed` again never changes services that exist. Do not add `--ov
    | Region | Singapore, the closest to India |
    | Build command | `npm ci --include=dev && npm run build` |
    | Start command | `npm start` |
+   | Health Check Path, under Advanced | `/api/health` |
 
 3. Under **Environment Variables**, add `MONGODB_URI`.
 4. Deploy.
@@ -65,10 +66,11 @@ Render's free plan [stops the website after 15 minutes without visitors](https:/
 
 Try the site on the address the host gives you first. Then add `tatvaconsultancy.in` and `www.tatvaconsultancy.in` in the host's domain settings, with one redirecting to the other, and make the DNS changes it shows. Leave the domain's `MX` and `TXT` records as they are, so email keeps working.
 
-Once the new site is live, the old website and its backend on Render can be switched off. The new site uses neither them nor their database.
+Keep the old website and its backend running for a week after the switch, so you can go back to them (see "Going back" below). Then switch them off. The new site uses neither them nor their database.
 
 ## 5. Check it
 
+- Open `/api/health`. It should show `{"status":"ok"}`. If it shows `database unreachable`, the site cannot reach MongoDB.
 - Open the home page, a service page and an address that does not exist.
 - Fill in the form on a service page, then send the contact form it leads to. WhatsApp should open a chat with the right number and every detail.
 - Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
@@ -77,6 +79,7 @@ Once the new site is live, the old website and its backend on Render can be swit
 - Download the CSV and the PDF from the dashboard.
 - Open `/sitemap.xml` and check that it uses the live domain.
 - Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
+- Optional: point a free uptime monitor, such as [UptimeRobot](https://uptimerobot.com/), at `/api/health`. It warns you when the site or its database stops answering.
 
 ## If something goes wrong
 
@@ -86,6 +89,13 @@ Once the new site is live, the old website and its backend on Render can be swit
 | The services are missing | The database was empty during the build. Do step 2, then deploy again. |
 | "Too many attempts" when signing in | Wait 15 minutes. After 10 attempts for one username, sign-in pauses for that username. |
 | A changed setting has no effect | Deploy again. |
+| `/api/health` shows `database unreachable` | Check `MONGODB_URI` and Network Access as above, and that the Atlas cluster is not paused. |
+
+## Going back
+
+- **A deploy broke the site.** On Vercel, open **Deployments**, find the last one that worked and choose **Instant Rollback**. On Render, open the service's **Events**, find the last deploy that worked and choose **Rollback**. Then fix the code and deploy again.
+- **The new site has to go.** In the first week, point the domain's DNS back to the old website. The old site never used the new database, so nothing needs undoing.
+- **Content was changed by mistake.** Archived services and posts can be restored in the admin. Deleting is permanent, so the admin asks you to type the name first. The free Atlas plan keeps no backups. To keep a copy, run `mongodump --uri "<MONGODB_URI>"` from [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) now and then, or use a paid Atlas plan, which makes backups by itself.
 
 ## Good to know
 
@@ -95,3 +105,5 @@ Once the new site is live, the old website and its backend on Render can be swit
 - Pages refresh when something is saved in the admin, and otherwise at most once an hour.
 - Blog pictures are stored in MongoDB, so the host needs no file storage.
 - Any other host with Node.js 20.9 to 24 works with the same commands as Render.
+- `/api/health` answers 200 when the site can reach the database and 503 when it cannot. It shows nothing else.
+- Without `MONGODB_URI`, the site still builds and runs with the 12 starter services. Blog posts, signing in and the dashboard need the database, so this is only for trying the site out.
