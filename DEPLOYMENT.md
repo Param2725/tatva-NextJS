@@ -29,10 +29,10 @@ Do this on your own computer, before the first deploy. You need Node.js 20.9 to 
    MONGODB_URI=the connection string from step 1
    ```
 
-3. Load the 12 services: `npm run seed`
+3. Load the 12 services and 3 starter blog posts: `npm run seed`. The posts arrive as drafts. Read them in `/admin/blogs`, add a cover picture if you like, and publish them.
 4. Create the admin account: `npm run admin -- yourname`, then type a password of at least 12 characters.
 
-Running `npm run seed` again never changes services that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again for the same name changes its password.
+Running `npm run seed` again never changes services or posts that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again for the same name changes its password.
 
 ## 3. Host it
 
