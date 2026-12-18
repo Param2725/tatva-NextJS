@@ -10,7 +10,7 @@ You need Node.js 20.9 to 24.
 npm install
 cp .env.example .env.local
 npm run db:dev     # local MongoDB; leave it running and open a second terminal
-npm run seed       # loads the 12 starter services
+npm run seed       # loads the 12 starter services and 3 draft blog posts
 npm run admin -- yourname   # an account for /admin
 npm run dev        # http://localhost:3000
 ```
@@ -26,16 +26,16 @@ The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If
 | `npm run typecheck` | TypeScript checks |
 | `npm run lint` | Code style checks |
 | `npm test` | Checks every dashboard figure against visits with known answers, in a temporary database |
-| `npm run seed` | Adds missing starter services, and never changes existing ones |
+| `npm run seed` | Adds missing starter services, and the starter blog posts as drafts. Never changes existing ones |
 | `npm run admin -- <username>` | Creates an admin account for `/admin`, or changes its password |
-| `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits** |
+| `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits**. Posts are never replaced |
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
 | `src/lib/site.ts` | Phone, email, address, Google rating and other business facts |
-| `src/content/` | Starter services, client letters and client logos |
+| `src/content/` | Starter services, starter blog posts (`posts/*.md`), client letters and client logos |
 | `src/lib/service-schema.ts` | What a service contains, and its validation |
 | `src/lib/post-schema.ts`, `post-body.ts` | What a blog post and its text may contain |
 | `src/lib/media.ts` | Shrinks and stores the pictures in blog posts |

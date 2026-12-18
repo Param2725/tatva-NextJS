@@ -70,7 +70,7 @@ src/app/sitemap.ts  robots.ts  not-found.tsx
 src/components/            site/, admin/, shared/
 src/lib/                   db, auth, analytics, seo, validation
 src/models/                Visit, Service, Post, Media, Redirect
-scripts/seed-services.ts   loads the current 12 services
+scripts/seed.ts            loads the 12 services, and the starter blog posts as drafts
 ```
 
 ### Data
@@ -217,6 +217,8 @@ Confirmed by the owner on 16 December 2026:
   - At least one review on the listing describes product photography, so the owner can hide a review from the site.
   - Ratings stay out of structured data: Google does not show stars for a business's reviews on its own site.
 - **Kept by the owner's decision (17 December 2026):** the GeM carousel picture, which says "Trusted by 500+ businesses", and the five stars on client letters.
+- **Copyright and trademark check (18 December 2026).** The banner and hero pictures are Tatva's own designs, the fonts and code use free licences, nothing is embedded from other sites, and a spot check found no service text copied from other websites. Confirmed by the owner: all 23 client logos are real clients, TATVA is a registered trademark (so the ® stays), and the writers of the client letters agreed to publication.
+- **Starter blog posts (18 December 2026).** Three original posts in `src/content/posts/`, on Udyam registration, GeM seller registration, and choosing between a private limited company, LLP and OPC. Facts were checked against official sources in December 2026. They load as drafts for the owner to review and publish.
 - **Enquiries** go to the WhatsApp number already on the site, kept as one setting in `src/lib/site.ts`. No email or database copy.
 
 ## 6. Still needed
