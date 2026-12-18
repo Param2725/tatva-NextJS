@@ -15,7 +15,7 @@ npm run admin -- yourname   # an account for /admin
 npm run dev        # http://localhost:3000
 ```
 
-The first `db:dev` downloads a MongoDB program for your system. If you skip the database, remove `MONGODB_URI` from `.env.local` and the site shows its starter content.
+The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If you skip the database, remove `MONGODB_URI` from `.env.local` and the site shows its starter content.
 
 ## Commands
 

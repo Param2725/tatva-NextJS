@@ -178,12 +178,12 @@ The public site keeps its original look. This phase fixes faults and does not re
 
 ### Phase 8. Handover
 Deployment is done by someone else. Our job ends with code they can deploy without asking us questions.
-- [ ] Full test pass: clean install, build, types, lint, forms, admin, links
-- [ ] No host-specific code; builds without a database connection
-- [ ] `.env.example` lists every variable with a one-line explanation
-- [ ] `DEPLOYMENT.md`: requirements, variables, database seed, first admin login, checks after launch, rollback
-- [ ] Health check at `/api/health`
-- [ ] Notes for the deployer: own database, switch the domain, submit the sitemap to Search Console, retire the old Render backend
+- [x] Full test pass: clean install, build, types, lint, forms, admin, links
+- [x] No host-specific code; builds without a database connection
+- [x] `.env.example` lists every variable with a one-line explanation
+- [x] `DEPLOYMENT.md`: requirements, variables, database seed, first admin login, checks after launch, rollback
+- [x] Health check at `/api/health`
+- [x] Notes for the deployer: own database, switch the domain, submit the sitemap to Search Console, retire the old Render backend
 
 **Done when:** a fresh clone can be set up and run using only `DEPLOYMENT.md`.
 
