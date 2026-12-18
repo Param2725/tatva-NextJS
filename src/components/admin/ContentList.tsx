@@ -10,12 +10,14 @@ import { ServiceIcon } from "@/components/site/ServiceIcon";
 import type { ActionResult } from "@/lib/admin/action";
 import type { ServiceStatus } from "@/lib/service-schema";
 
-/** A item or a blog post. */
+/** A service, a blog post or a review. */
 export type ContentRow = {
   id: string;
   name: string;
   /** Address on the website. */
   path: string;
+  /** Shown below the name in place of the address. */
+  detail?: string;
   status: ServiceStatus;
   updatedAt: string;
   icon?: string;
@@ -81,7 +83,7 @@ function RowButton({ label, name, isPending, isDanger, onClick }: RowButtonProps
   );
 }
 
-/** Finds, orders, publishes and archives services or posts. */
+/** Finds, orders, publishes and archives services, posts or reviews. */
 export function ContentList({ items: saved, noun, base, setStatus, remove, reorder }: Props) {
   const params = useSearchParams();
   const search = params.get("q") ?? "";
@@ -97,7 +99,7 @@ export function ContentList({ items: saved, noun, base, setStatus, remove, reord
   const query = search.trim().toLowerCase();
   const shown = items.filter(
     (item) =>
-      matchesFilter(item, filter) && (!query || `${item.name} ${item.path}`.toLowerCase().includes(query)),
+      matchesFilter(item, filter) && (!query || `${item.name} ${item.detail ?? item.path}`.toLowerCase().includes(query)),
   );
   const canReorder = Boolean(reorder) && filter === "all" && !query;
 
@@ -254,7 +256,7 @@ export function ContentList({ items: saved, noun, base, setStatus, remove, reord
                   >
                     {item.name}
                   </AdminLink>
-                  <p className="truncate text-sm text-gray-600">{item.path}</p>
+                  <p className="truncate text-sm text-gray-600">{item.detail ?? item.path}</p>
                 </div>
 
                 <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 pl-2 md:w-auto md:flex-nowrap md:pl-0">
