@@ -99,9 +99,28 @@
     touch-action: manipulation;
   }
 
+  /* The outline for keyboard users has to stand out from what is behind it. */
+  :root,
+  .bg-white {
+    --focus: var(--color-orange-deep);
+  }
+
+  :is(header, footer, .from-navy, .from-blue-deep, [data-dark]) {
+    --focus: white;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-orange);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
+  }
+
+  /* An iPhone zooms the page when a field with smaller text is tapped, and stays zoomed. */
+  @supports (-webkit-touch-callout: none) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   summary {

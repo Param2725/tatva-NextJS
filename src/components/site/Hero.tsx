@@ -20,6 +20,7 @@ export function Hero({ serviceCount }: { serviceCount: number }) {
   return (
     <section
       id="home"
+      data-dark
       className="relative overflow-hidden bg-[linear-gradient(135deg,#03045e_0%,#023e8a_50%,#0077b6_100%)] pt-20 lg:pt-32"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>

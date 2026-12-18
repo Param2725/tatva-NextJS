@@ -178,7 +178,7 @@ export function RichField({ label, path, value, onChange, hint, rows = 2, hasBlo
         type="button"
         onClick={() => makeBold("{orange}")}
         title="Bold and orange"
-        className={`${toolClass} text-orange-deep`}
+        className={`${toolClass} text-navy underline decoration-orange decoration-2 underline-offset-2`}
       >
         Orange
       </button>
