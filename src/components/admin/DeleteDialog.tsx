@@ -42,7 +42,7 @@ export function DeleteDialog({ name, onDelete, onClose }: Props) {
           Delete {name}?
         </h2>
         <p className="mb-5 text-sm leading-relaxed text-gray-700">
-          Its page text will be gone for good. This cannot be undone.
+          Its text will be gone for good. This cannot be undone.
         </p>
         <label htmlFor="delete-name" className="mb-1.5 block text-sm text-gray-800">
           Type <strong className="break-words select-all">{name}</strong> to confirm

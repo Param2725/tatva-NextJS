@@ -9,6 +9,7 @@ import { Process } from "@/components/site/Process";
 import { ServicesSection } from "@/components/site/ServicesSection";
 import { Testimonials } from "@/components/site/Testimonials";
 import { WhyChooseUs } from "@/components/site/WhyChooseUs";
+import { getReviews } from "@/lib/reviews";
 import { pageMetadata } from "@/lib/seo";
 import { getServices } from "@/lib/services";
 import { businessData, websiteData } from "@/lib/structured-data";
@@ -21,7 +22,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const services = await getServices();
+  const [services, reviews] = await Promise.all([getServices(), getReviews()]);
 
   return (
     <>
@@ -33,7 +34,7 @@ export default async function HomePage() {
       <AboutSection serviceCount={services.length} />
       <WhyChooseUs />
       <Process />
-      <Testimonials />
+      {reviews.length ? <Testimonials reviews={reviews} /> : null}
       <ContactSection services={services} />
     </>
   );

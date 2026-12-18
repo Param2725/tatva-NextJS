@@ -7,7 +7,8 @@ import type { SaveResult } from "@/lib/admin/action";
 import { takenAddress, type Issues } from "@/lib/admin/issues";
 import type { ServiceStatus } from "@/lib/service-schema";
 
-type Fields = { slug: string; status: ServiceStatus };
+/** Reviews have no page of their own, so they have no address. */
+type Fields = { slug?: string; status: ServiceStatus };
 type Saved<F> = { version: string; form: F };
 type Notice = { text: string; isConflict?: boolean };
 
@@ -60,7 +61,7 @@ export function useEditor<F extends Fields>({ id, version, initial, base, check,
 
   const isDirty = useMemo(() => JSON.stringify(form) !== JSON.stringify(saved.form), [form, saved.form]);
   const found = checkAs ? check({ ...form, status: checkAs }) : undefined;
-  const issues: Issues = takenSlug === form.slug ? { ...found, ...takenAddress } : (found ?? {});
+  const issues: Issues = takenSlug !== undefined && takenSlug === form.slug ? { ...found, ...takenAddress } : (found ?? {});
 
   const backupKey = `tatva:${base}/${id ?? "new"}`;
   const clearBackup = () => backup.write(backupKey, null);

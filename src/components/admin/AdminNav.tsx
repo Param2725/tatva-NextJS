@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartColumn, ExternalLink, LayoutGrid, LogOut, Menu, Newspaper, X, type LucideIcon } from "lucide-react";
+import { ChartColumn, ExternalLink, LayoutGrid, LogOut, Menu, MessageSquareQuote, Newspaper, X, type LucideIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/app/admin/login/actions";
@@ -11,6 +11,7 @@ const links: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "/admin", label: "Dashboard", icon: ChartColumn },
   { href: "/admin/services", label: "Services", icon: LayoutGrid },
   { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
+  { href: "/admin/reviews", label: "Reviews", icon: MessageSquareQuote },
 ];
 
 const itemClass =

@@ -10,7 +10,7 @@ You need Node.js 20.9 to 24.
 npm install
 cp .env.example .env.local
 npm run db:dev     # local MongoDB; leave it running and open a second terminal
-npm run seed       # loads the 12 starter services and 3 draft blog posts
+npm run seed       # loads the 12 starter services, the client reviews and 3 draft blog posts
 npm run admin -- yourname   # an account for /admin
 npm run dev        # http://localhost:3000
 ```
@@ -26,18 +26,19 @@ The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If
 | `npm run typecheck` | TypeScript checks |
 | `npm run lint` | Code style checks |
 | `npm test` | Checks every dashboard figure against visits with known answers, in a temporary database |
-| `npm run seed` | Adds missing starter services, and the starter blog posts as drafts. Never changes existing ones |
+| `npm run seed` | Adds missing starter services, and the starter blog posts as drafts. Adds the client reviews if there are none. Never changes existing ones |
 | `npm run admin -- <username>` | Creates an admin account for `/admin`, or changes its password |
-| `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits**. Posts are never replaced |
+| `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits**. Posts and reviews are never replaced |
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
 | `src/lib/site.ts` | Phone, email, address, Google rating and other business facts |
-| `src/content/` | Starter services, starter blog posts (`posts/*.md`), client letters and client logos |
+| `src/content/` | Starter services, starter blog posts (`posts/*.md`), client reviews (`testimonials.json`) and client logos |
 | `src/lib/service-schema.ts` | What a service contains, and its validation |
 | `src/lib/post-schema.ts`, `post-body.ts` | What a blog post and its text may contain |
+| `src/lib/review-schema.ts` | What a client review contains, and its validation |
 | `src/lib/media.ts` | Shrinks and stores the pictures in blog posts |
 | `src/lib/seo.ts` | Page titles, descriptions and social previews |
 | `src/lib/structured-data.ts` | Business, service, blog post and breadcrumb data for search engines |
@@ -50,7 +51,7 @@ The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If
 | `src/app/admin/` | Admin pages, and the actions that save changes |
 | `src/app/api/` | Endpoints that count visits, and open WhatsApp when JavaScript has not loaded |
 | `src/components/site/` | Page sections and shared parts |
-| `src/components/admin/` | Admin screens, including the dashboard and the service and post editors |
-| `src/lib/admin/` | Sign-in, and loading and checking services and posts for the admin |
+| `src/components/admin/` | Admin screens, including the dashboard and the service, post and review editors |
+| `src/lib/admin/` | Sign-in, and loading and checking services, posts and reviews for the admin |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site and its Express backend are at the git tag `vite-original`.

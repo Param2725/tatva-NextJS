@@ -29,10 +29,10 @@ Do this on your own computer, before the first deploy. You need Node.js 20.9 to 
    MONGODB_URI=the connection string from step 1
    ```
 
-3. Load the 12 services and 3 starter blog posts: `npm run seed`. The posts arrive as drafts. Read them in `/admin/blogs`, add a cover picture if you like, and publish them.
+3. Load the 12 services, 7 client reviews and 3 starter blog posts: `npm run seed`. The posts arrive as drafts. Read them in `/admin/blogs`, add a cover picture if you like, and publish them.
 4. Create the admin account: `npm run admin -- yourname`, then type a password of at least 12 characters.
 
-Running `npm run seed` again never changes services or posts that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again for the same name changes its password.
+Running `npm run seed` again never changes services, reviews or posts that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again for the same name changes its password.
 
 ## 3. Host it
 
@@ -74,6 +74,7 @@ Keep the old website and its backend running for a week after the switch, so you
 - Open the home page, a service page and an address that does not exist.
 - Fill in the form on a service page, then send the contact form it leads to. WhatsApp should open a chat with the right number and every detail.
 - Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
+- In `/admin/reviews`, check that the 7 client reviews are there.
 - In `/admin/blogs`, add a draft with a picture. Then archive and delete it.
 - In a private window, open three pages. The dashboard should then show one more visitor. Browsers that have signed in to the admin are never counted.
 - Download the CSV and the PDF from the dashboard.
@@ -86,7 +87,7 @@ Keep the old website and its backend running for a week after the switch, so you
 | What you see | What to do |
 |---|---|
 | The build stops with a MongoDB error | Check `MONGODB_URI` at the host, and that Network Access allows `0.0.0.0/0`. |
-| The services are missing | The database was empty during the build. Do step 2, then deploy again. |
+| The services or client reviews are missing | The database was empty during the build. Do step 2, then deploy again. |
 | "Too many attempts" when signing in | Wait 15 minutes. After 10 attempts for one username, sign-in pauses for that username. |
 | A changed setting has no effect | Deploy again. |
 | `/api/health` shows `database unreachable` | Check `MONGODB_URI` and Network Access as above, and that the Atlas cluster is not paused. |
@@ -95,7 +96,7 @@ Keep the old website and its backend running for a week after the switch, so you
 
 - **A deploy broke the site.** On Vercel, open **Deployments**, find the last one that worked and choose **Instant Rollback**. On Render, open the service's **Events**, find the last deploy that worked and choose **Rollback**. Then fix the code and deploy again.
 - **The new site has to go.** In the first week, point the domain's DNS back to the old website. The old site never used the new database, so nothing needs undoing.
-- **Content was changed by mistake.** Archived services and posts can be restored in the admin. Deleting is permanent, so the admin asks you to type the name first. The free Atlas plan keeps no backups. To keep a copy, run `mongodump --uri "<MONGODB_URI>"` from [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) now and then, or use a paid Atlas plan, which makes backups by itself.
+- **Content was changed by mistake.** Archived services, posts and reviews can be restored in the admin. Deleting is permanent, so the admin asks you to type the name first. The free Atlas plan keeps no backups. To keep a copy, run `mongodump --uri "<MONGODB_URI>"` from [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) now and then, or use a paid Atlas plan, which makes backups by itself.
 
 ## Good to know
 

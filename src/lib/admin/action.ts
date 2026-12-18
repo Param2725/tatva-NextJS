@@ -8,7 +8,7 @@ import { connectDb } from "@/lib/db";
 import { RedirectModel } from "@/models/Redirect";
 import { VisitModel } from "@/models/Visit";
 
-/* Shared by the actions that change services and posts. */
+/* Shared by the actions that change services, posts and reviews. */
 
 export type ActionError = { ok: false; message: string; issues?: Issues; isConflict?: boolean };
 export type ActionResult = { ok: true } | ActionError;

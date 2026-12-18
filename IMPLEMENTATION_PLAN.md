@@ -219,6 +219,7 @@ Confirmed by the owner on 16 December 2026:
 - **Kept by the owner's decision (17 December 2026):** the GeM carousel picture, which says "Trusted by 500+ businesses", and the five stars on client letters.
 - **Copyright and trademark check (18 December 2026).** The banner and hero pictures are Tatva's own designs, the fonts and code use free licences, nothing is embedded from other sites, and a spot check found no service text copied from other websites. Confirmed by the owner: all 23 client logos are real clients, TATVA is a registered trademark (so the ® stays), and the writers of the client letters agreed to publication.
 - **Starter blog posts (18 December 2026).** Three original posts in `src/content/posts/`, on Udyam registration, GeM seller registration, and choosing between a private limited company, LLP and OPC. Facts were checked against official sources in December 2026. They load as drafts for the owner to review and publish.
+- **Client reviews (18 December 2026).** They are stored in the database and managed in `/admin/reviews`. The K B Industries letter was removed at the owner's request. Letters from Balmer Lawrie Van Leer and The Supreme Industries were added. The Sahitya Mudranalaya letter was already on the site.
 - **Enquiries** go to the WhatsApp number already on the site, kept as one setting in `src/lib/site.ts`. No email or database copy.
 
 ## 6. Still needed
