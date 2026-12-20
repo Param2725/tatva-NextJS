@@ -2,13 +2,14 @@ import "server-only";
 import { isValidObjectId } from "mongoose";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { canOpen, type Area, type SignedIn } from "@/lib/admin/access";
 import { getAdmin } from "@/lib/admin/auth";
 import type { Issues } from "@/lib/admin/issues";
 import { connectDb } from "@/lib/db";
 import { RedirectModel } from "@/models/Redirect";
 import { VisitModel } from "@/models/Visit";
 
-/* Shared by the actions that change services, posts and reviews. */
+/* Shared by the actions that change services, posts, reviews and users. */
 
 export type ActionError = { ok: false; message: string; issues?: Issues; isConflict?: boolean };
 export type ActionResult = { ok: true } | ActionError;
@@ -20,14 +21,17 @@ export const fail = (message: string, more?: Omit<ActionError, "ok" | "message">
   ...more,
 });
 
-/** Runs an action for a signed-in admin only, and turns faults into a message. */
-export async function asAdmin<T>(action: () => Promise<T>): Promise<T | ActionError> {
+/**
+ * Runs an action only for someone who may open that part of the admin, and turns
+ * faults into a message. Pass null for what everyone may do with their own account.
+ */
+export async function asAdmin<T>(area: Area | null, action: (admin: SignedIn) => Promise<T>): Promise<T | ActionError> {
   try {
-    if (!(await getAdmin())) {
-      return fail("You are signed out. Sign in again in another tab, then come back and try again.");
-    }
+    const admin = await getAdmin();
+    if (!admin) return fail("You are signed out. Sign in again in another tab, then come back and try again.");
+    if (area && !canOpen(admin, area)) return fail("Your account may not do this. Ask the main admin for access.");
     await connectDb();
-    return await action();
+    return await action(admin);
   } catch (error) {
     console.error("Admin action failed:", error);
     return fail("That did not work because of a fault on the server. Try again in a moment.");

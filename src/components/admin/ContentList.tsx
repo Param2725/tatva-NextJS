@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, ExternalLink, GripVertical, Search } from "lucide-r
 import { useSearchParams } from "next/navigation";
 import { useOptimistic, useState, useTransition, type DragEvent } from "react";
 import { DeleteDialog } from "@/components/admin/DeleteDialog";
+import { RowButton } from "@/components/admin/RowButton";
 import { buttons, inputClass, statusDots, statusLabels } from "@/components/admin/styles";
 import { AdminLink } from "@/components/admin/UnsavedChanges";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
@@ -63,24 +64,6 @@ function move(items: ContentRow[], id: string, targetId: string) {
   const to = items.findIndex((item) => item.id === targetId);
   const moved = items[from];
   return moved ? items.toSpliced(from, 1).toSpliced(to, 0, moved) : items;
-}
-
-type RowButtonProps = { label: string; name: string; isPending: boolean; isDanger?: boolean; onClick: () => void };
-
-function RowButton({ label, name, isPending, isDanger, onClick }: RowButtonProps) {
-  return (
-    <button
-      type="button"
-      disabled={isPending}
-      onClick={onClick}
-      aria-label={`${label} ${name}`}
-      className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors duration-150 disabled:opacity-50 ${
-        isDanger ? "text-red-700 hover:bg-red-50" : "text-blue hover:bg-blue/10"
-      }`}
-    >
-      {label}
-    </button>
-  );
 }
 
 /** Finds, orders, publishes and archives services, posts or reviews. */

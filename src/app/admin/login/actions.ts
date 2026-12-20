@@ -15,7 +15,9 @@ export async function login(_previous: string, form: FormData): Promise<string> 
   if (await isRateLimited(limit, username)) return "Too many attempts. Wait 15 minutes, then try again.";
 
   try {
-    if (!(await signIn(username, password))) return "The username or password is wrong.";
+    const result = await signIn(username, password);
+    if (result === "wrong") return "The username or password is wrong.";
+    if (result === "blocked") return "This account is blocked. Ask the main admin to let you in again.";
   } catch (error) {
     console.error("Sign-in failed:", error);
     return "Sign-in is not working because the database cannot be reached. Try again in a moment.";

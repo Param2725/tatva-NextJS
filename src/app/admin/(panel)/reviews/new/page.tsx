@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ReviewEditor } from "@/components/admin/ReviewEditor";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAccess } from "@/lib/admin/auth";
 import type { Review } from "@/lib/review-schema";
 
 export const metadata: Metadata = { title: "Add review" };
@@ -18,6 +18,6 @@ const blank: Review = {
 };
 
 export default async function NewReviewPage() {
-  await requireAdmin();
+  await requireAccess("reviews");
   return <ReviewEditor id={null} version="" review={blank} />;
 }

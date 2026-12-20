@@ -19,7 +19,7 @@ type Base<T> = {
 };
 
 /** Connects an input to its label, hint and message. */
-function useField(path: string, hint: ReactNode) {
+export function useField(path: string, hint: ReactNode) {
   const id = useId();
   const issue = useContext(IssuesContext)[path];
   const describedBy = [issue ? `${id}-issue` : "", hint ? `${id}-hint` : ""].filter(Boolean).join(" ");
@@ -28,7 +28,7 @@ function useField(path: string, hint: ReactNode) {
 
 type FieldShellProps = { id: string; label: string; hint?: ReactNode; issue?: string; tools?: ReactNode; children: ReactNode };
 
-function FieldShell({ id, label, hint, issue, tools, children }: FieldShellProps) {
+export function FieldShell({ id, label, hint, issue, tools, children }: FieldShellProps) {
   return (
     <div>
       <div className="mb-1.5 flex min-h-5 items-end justify-between gap-3">
@@ -66,9 +66,11 @@ type TextFieldProps = Base<string> & {
   prefix?: string;
   /** Offered while typing. Other text is allowed too. */
   suggestions?: string[];
+  /** For usernames: no capitals or spelling help from the keyboard. */
+  isPlain?: boolean;
 };
 
-export function TextField({ label, path, value, onChange, hint, prefix, suggestions }: TextFieldProps) {
+export function TextField({ label, path, value, onChange, hint, prefix, suggestions, isPlain }: TextFieldProps) {
   const { issue, props } = useField(path, hint);
   const input = (
     <input
@@ -76,6 +78,8 @@ export function TextField({ label, path, value, onChange, hint, prefix, suggesti
       value={value}
       onChange={(event) => onChange(event.target.value)}
       autoComplete="off"
+      autoCapitalize={isPlain ? "none" : undefined}
+      spellCheck={isPlain ? false : undefined}
       list={suggestions ? `${props.id}-list` : undefined}
       className={`${inputClass} ${prefix ? "min-w-0 rounded-l-none" : ""}`}
     />

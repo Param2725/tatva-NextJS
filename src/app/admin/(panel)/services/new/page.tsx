@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAccess } from "@/lib/admin/auth";
 import { serviceDraftSchema } from "@/lib/service-schema";
 
 export const metadata: Metadata = { title: "Add service" };
@@ -18,7 +18,7 @@ const starter = {
 };
 
 export default async function NewServicePage() {
-  await requireAdmin();
+  await requireAccess("services");
   const defaults = serviceDraftSchema.omit({ name: true, slug: true }).parse(starter);
 
   return <ServiceEditor id={null} version="" service={{ ...defaults, name: "", slug: "" }} />;

@@ -1,3 +1,4 @@
+import { canOpen } from "@/lib/admin/access";
 import { getAdmin } from "@/lib/admin/auth";
 import { getDashboard, matching } from "@/lib/analytics/dashboard";
 import { csvExport } from "@/lib/analytics/export-csv";
@@ -11,7 +12,9 @@ const refuse = (status: number, message: string) => new Response(message, { stat
 /** Downloads the period and filters chosen on the dashboard, as rows (CSV) or as a report (PDF). */
 export async function GET(request: Request) {
   try {
-    if (!(await getAdmin())) return refuse(401, "You are signed out. Sign in to the admin, then try again.");
+    const admin = await getAdmin();
+    if (!admin) return refuse(401, "You are signed out. Sign in to the admin, then try again.");
+    if (!canOpen(admin, "dashboard")) return refuse(403, "Your account may not open the dashboard.");
     const params = new URL(request.url).searchParams;
     const now = new Date();
     const period = getPeriod(getChoice(params), now);

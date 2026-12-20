@@ -4,13 +4,13 @@ import { deleteReview, reorderReviews, setReviewStatus } from "@/app/admin/(pane
 import { ContentList } from "@/components/admin/ContentList";
 import { buttons } from "@/components/admin/styles";
 import { AdminLink } from "@/components/admin/UnsavedChanges";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAccess } from "@/lib/admin/auth";
 import { listReviews } from "@/lib/admin/reviews";
 
 export const metadata: Metadata = { title: "Reviews" };
 
 export default async function ReviewsPage() {
-  await requireAdmin();
+  await requireAccess("reviews");
 
   return (
     <>

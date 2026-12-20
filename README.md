@@ -11,7 +11,7 @@ npm install
 cp .env.example .env.local
 npm run db:dev     # local MongoDB; leave it running and open a second terminal
 npm run seed       # loads the 12 starter services, the client reviews and 3 draft blog posts
-npm run admin -- yourname   # an account for /admin
+npm run admin -- yourname   # the main admin of /admin
 npm run dev        # http://localhost:3000
 ```
 
@@ -27,7 +27,7 @@ The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If
 | `npm run lint` | Code style checks |
 | `npm test` | Checks every dashboard figure against visits with known answers, in a temporary database |
 | `npm run seed` | Adds missing starter services, and the starter blog posts as drafts. Adds the client reviews if there are none. Never changes existing ones |
-| `npm run admin -- <username>` | Creates an admin account for `/admin`, or changes its password |
+| `npm run admin -- <username>` | Creates the main admin of `/admin`, or changes the password of any account |
 | `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits**. Posts and reviews are never replaced |
 
 ## Where things are
@@ -52,6 +52,7 @@ The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If
 | `src/app/api/` | Endpoints that count visits, and open WhatsApp when JavaScript has not loaded |
 | `src/components/site/` | Page sections and shared parts |
 | `src/components/admin/` | Admin screens, including the dashboard and the service, post and review editors |
-| `src/lib/admin/` | Sign-in, and loading and checking services, posts and reviews for the admin |
+| `src/lib/admin/` | Sign-in, and loading and checking services, posts, reviews and users for the admin |
+| `src/lib/admin/access.ts` | The parts of the admin, and who may open them |
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) to deploy, [DESIGN.md](DESIGN.md) for the look, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for progress. The original Vite site and its Express backend are at the git tag `vite-original`.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PostEditor } from "@/components/admin/PostEditor";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAccess } from "@/lib/admin/auth";
 import { listCategories } from "@/lib/admin/posts";
 import { emptyBody } from "@/lib/post-body";
 import type { Post } from "@/lib/post-schema";
@@ -24,7 +24,7 @@ const blank: Post = {
 };
 
 export default async function NewPostPage() {
-  await requireAdmin();
+  await requireAccess("blogs");
   const [categories, services] = await Promise.all([listCategories(), getServices()]);
 
   return (
