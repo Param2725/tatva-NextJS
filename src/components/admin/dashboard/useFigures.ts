@@ -28,6 +28,7 @@ export function useFigures(initial: Dashboard) {
     try {
       const response = await fetch(`/admin/figures?${query}`, { signal: request.signal });
       if (response.status === 401) setProblem("You are signed out. Sign in again in another tab, then try again.");
+      else if (response.status === 403) setProblem("Your account may no longer open the dashboard.");
       else if (!response.ok) setProblem("The server could not read the figures.");
       else {
         const data = (await response.json()) as Dashboard;

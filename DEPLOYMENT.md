@@ -30,9 +30,9 @@ Do this on your own computer, before the first deploy. You need Node.js 20.9 to 
    ```
 
 3. Load the 12 services, 7 client reviews and 3 starter blog posts: `npm run seed`. The posts arrive as drafts. Read them in `/admin/blogs`, add a cover picture if you like, and publish them.
-4. Create the admin account: `npm run admin -- yourname`, then type a password of at least 12 characters.
+4. Create the main admin: `npm run admin -- yourname`, then type a password of at least 12 characters. The main admin adds everyone else in `/admin/users`.
 
-Running `npm run seed` again never changes services, reviews or posts that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again for the same name changes its password.
+Running `npm run seed` again never changes services, reviews or posts that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again with the name of an account changes its password, which also helps if the main admin forgets it.
 
 ## 3. Host it
 
@@ -75,6 +75,7 @@ Keep the old website and its backend running for a week after the switch, so you
 - Fill in the form on a service page, then send the contact form it leads to. WhatsApp should open a chat with the right number and every detail.
 - Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
 - In `/admin/reviews`, check that the 7 client reviews are there.
+- In `/admin/users`, add a user who can open only Blogs. Sign in as them in a private window, and check that the menu shows nothing else. Then delete the user.
 - In `/admin/blogs`, add a draft with a picture. Then archive and delete it.
 - In a private window, open three pages. The dashboard should then show one more visitor. Browsers that have signed in to the admin are never counted.
 - Download the CSV and the PDF from the dashboard.
@@ -103,6 +104,7 @@ Keep the old website and its backend running for a week after the switch, so you
 - The public address is `https://tatvaconsultancy.in`, set in `src/lib/site.ts`. To use another domain, set `SITE_URL`, without a trailing slash, before building.
 - Enquiries go to the office on WhatsApp. The website does not store or email them.
 - The dashboard starts from zero and counts visits with a random code in a cookie. It stores no names, phone numbers, IP addresses or places.
+- There is one main admin, who opens everything and manages users. Everyone else opens only what is ticked for them. If accounts were made before there were users, the oldest one becomes the main admin by itself.
 - Pages refresh when something is saved in the admin, and otherwise at most once an hour.
 - Blog pictures are stored in MongoDB, so the host needs no file storage.
 - Any other host with Node.js 20.9 to 24 works with the same commands as Render.

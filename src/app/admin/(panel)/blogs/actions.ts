@@ -32,7 +32,7 @@ type SaveInput = { id: string | null; version: string | null; post: unknown };
 
 /** Saves a post. Pass `version: null` to save over someone else's changes. */
 export async function savePost({ id, version, post: input }: SaveInput): Promise<SaveResult> {
-  return asAdmin<SaveResult>(async () => {
+  return asAdmin<SaveResult>("blogs", async () => {
     if (id !== null && !isId(id)) return fail("This post does not exist.");
 
     const checked = checkPost(input);
@@ -65,7 +65,7 @@ export async function savePost({ id, version, post: input }: SaveInput): Promise
 
 /** Publishes, unpublishes, archives or restores a post. */
 export async function setPostStatus(id: string, status: PostStatus): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("blogs", async () => {
     if (!isId(id) || !["draft", "published", "archived"].includes(status)) return fail("This post does not exist.");
     const doc = await PostModel.findById(id).lean();
     if (!doc) return fail("This post has been deleted.");
@@ -81,7 +81,7 @@ export async function setPostStatus(id: string, status: PostStatus): Promise<Act
 
 /** Deletes an archived post for good. The title must be typed to confirm. */
 export async function deletePost(id: string, typedName: string): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("blogs", async () => {
     const doc = isId(id) ? await PostModel.findById(id, "slug title status").lean() : null;
     if (!doc) return fail("This post has already been deleted.");
     if (doc.status !== "archived") return fail("Move this post to the archive first.");

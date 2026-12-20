@@ -6,6 +6,7 @@ import type { ActionResult } from "@/lib/admin/action";
 
 type Props = {
   name: string;
+  warning?: string;
   /** Deletes the item. Receives the name as typed, which the server checks again. */
   onDelete: (typedName: string) => Promise<ActionResult>;
   /** Receives a message once the item has been deleted. */
@@ -13,7 +14,12 @@ type Props = {
 };
 
 /** Asks for the name to be typed, because deleting cannot be undone. */
-export function DeleteDialog({ name, onDelete, onClose }: Props) {
+export function DeleteDialog({
+  name,
+  warning = "Its text will be gone for good. This cannot be undone.",
+  onDelete,
+  onClose,
+}: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [typed, setTyped] = useState("");
   const [error, setError] = useState("");
@@ -41,9 +47,7 @@ export function DeleteDialog({ name, onDelete, onClose }: Props) {
         <h2 id="delete-title" className="mb-2 text-lg font-bold break-words text-navy">
           Delete {name}?
         </h2>
-        <p className="mb-5 text-sm leading-relaxed text-gray-700">
-          Its text will be gone for good. This cannot be undone.
-        </p>
+        <p className="mb-5 text-sm leading-relaxed text-gray-700">{warning}</p>
         <label htmlFor="delete-name" className="mb-1.5 block text-sm text-gray-800">
           Type <strong className="break-words select-all">{name}</strong> to confirm
         </label>

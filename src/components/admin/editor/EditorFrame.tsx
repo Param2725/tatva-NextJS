@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useId, type ReactNode } from "react";
+import { BackLink } from "@/components/admin/BackLink";
 import { IssuesContext, TextArea, TextField } from "@/components/admin/editor/fields";
 import type { Editor } from "@/components/admin/editor/useEditor";
 import { buttons, statusDots, statusLabels } from "@/components/admin/styles";
-import { AdminLink } from "@/components/admin/UnsavedChanges";
 
 const timeFormat = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
 
@@ -27,13 +27,7 @@ export function EditorFrame({ editor, title, list, path, preview, children }: Pr
 
   return (
     <>
-      <AdminLink
-        href={list.href}
-        className="mb-4 inline-flex items-center gap-1.5 rounded text-sm font-medium text-gray-700 hover:text-navy hover:underline"
-      >
-        <ArrowLeft size={16} aria-hidden />
-        {list.label}
-      </AdminLink>
+      <BackLink href={list.href}>{list.label}</BackLink>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">

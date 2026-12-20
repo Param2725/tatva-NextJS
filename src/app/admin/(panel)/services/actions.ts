@@ -31,7 +31,7 @@ type SaveInput = { id: string | null; version: string | null; service: unknown }
 
 /** Saves a service. Pass `version: null` to save over someone else's changes. */
 export async function saveService({ id, version, service: input }: SaveInput): Promise<SaveResult> {
-  return asAdmin<SaveResult>(async () => {
+  return asAdmin<SaveResult>("services", async () => {
     if (id !== null && !isId(id)) return fail("This service does not exist.");
 
     const checked = checkService(input);
@@ -68,7 +68,7 @@ export async function saveService({ id, version, service: input }: SaveInput): P
 
 /** Publishes, unpublishes, archives or restores a service. */
 export async function setServiceStatus(id: string, status: ServiceStatus): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("services", async () => {
     if (!isId(id) || !["draft", "published", "archived"].includes(status)) return fail("This service does not exist.");
     const doc = await ServiceModel.findById(id).lean();
     if (!doc) return fail("This service has been deleted.");
@@ -83,7 +83,7 @@ export async function setServiceStatus(id: string, status: ServiceStatus): Promi
 
 /** Sets the order in which services appear on the site. */
 export async function reorderServices(ids: string[]): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("services", async () => {
     if (!Array.isArray(ids) || ids.length > 500 || !ids.every(isId)) return fail("The order was not saved. Reload the page.");
     await ServiceModel.bulkWrite(
       ids.map((id, index) => ({
@@ -97,7 +97,7 @@ export async function reorderServices(ids: string[]): Promise<ActionResult> {
 
 /** Deletes an archived service for good. The name must be typed to confirm. */
 export async function deleteService(id: string, typedName: string): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("services", async () => {
     const doc = isId(id) ? await ServiceModel.findById(id, "slug name status").lean() : null;
     if (!doc) return fail("This service has already been deleted.");
     if (doc.status !== "archived") return fail("Move this service to the archive first.");

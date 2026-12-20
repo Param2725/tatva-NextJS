@@ -9,7 +9,7 @@ type SaveInput = { id: string | null; version: string | null; review: unknown };
 
 /** Saves a review. Pass `version: null` to save over someone else's changes. */
 export async function saveReview({ id, version, review: input }: SaveInput): Promise<SaveResult> {
-  return asAdmin<SaveResult>(async () => {
+  return asAdmin<SaveResult>("reviews", async () => {
     if (id !== null && !isId(id)) return fail("This review does not exist.");
 
     const checked = checkReview(input);
@@ -39,7 +39,7 @@ export async function saveReview({ id, version, review: input }: SaveInput): Pro
 
 /** Publishes, unpublishes, archives or restores a review. */
 export async function setReviewStatus(id: string, status: ReviewStatus): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("reviews", async () => {
     if (!isId(id) || !["draft", "published", "archived"].includes(status)) return fail("This review does not exist.");
     const doc = await ReviewModel.findById(id).lean();
     if (!doc) return fail("This review has been deleted.");
@@ -54,7 +54,7 @@ export async function setReviewStatus(id: string, status: ReviewStatus): Promise
 
 /** Sets the order in which reviews appear on the site. */
 export async function reorderReviews(ids: string[]): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("reviews", async () => {
     if (!Array.isArray(ids) || ids.length > 500 || !ids.every(isId)) return fail("The order was not saved. Reload the page.");
     await ReviewModel.bulkWrite(
       ids.map((id, index) => ({
@@ -68,7 +68,7 @@ export async function reorderReviews(ids: string[]): Promise<ActionResult> {
 
 /** Deletes an archived review for good. The company must be typed to confirm. */
 export async function deleteReview(id: string, typedName: string): Promise<ActionResult> {
-  return asAdmin<ActionResult>(async () => {
+  return asAdmin<ActionResult>("reviews", async () => {
     const doc = isId(id) ? await ReviewModel.findById(id, "company status").lean() : null;
     if (!doc) return fail("This review has already been deleted.");
     if (doc.status !== "archived") return fail("Move this review to the archive first.");

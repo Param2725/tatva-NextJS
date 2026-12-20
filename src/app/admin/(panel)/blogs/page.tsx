@@ -4,13 +4,13 @@ import { deletePost, setPostStatus } from "@/app/admin/(panel)/blogs/actions";
 import { ContentList } from "@/components/admin/ContentList";
 import { buttons } from "@/components/admin/styles";
 import { AdminLink } from "@/components/admin/UnsavedChanges";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAccess } from "@/lib/admin/auth";
 import { listPosts } from "@/lib/admin/posts";
 
 export const metadata: Metadata = { title: "Blogs" };
 
 export default async function BlogsPage() {
-  await requireAdmin();
+  await requireAccess("blogs");
 
   return (
     <>

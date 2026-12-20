@@ -4,13 +4,13 @@ import { deleteService, reorderServices, setServiceStatus } from "@/app/admin/(p
 import { ContentList } from "@/components/admin/ContentList";
 import { buttons } from "@/components/admin/styles";
 import { AdminLink } from "@/components/admin/UnsavedChanges";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAccess } from "@/lib/admin/auth";
 import { listServices } from "@/lib/admin/services";
 
 export const metadata: Metadata = { title: "Services" };
 
 export default async function ServicesPage() {
-  await requireAdmin();
+  await requireAccess("services");
 
   return (
     <>
