@@ -4,8 +4,28 @@ The whole website is one Next.js app: pages, blog, admin area and dashboard. The
 
 - a MongoDB database, such as a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
 - one host, **either Vercel or Render**, not both
+- this repository in your own GitHub account (next section)
+- access to the DNS settings of `tatvaconsultancy.in`, which the client can give you
 
 There is one setting to fill in, `MONGODB_URI`.
+
+The demo at `tatva-next-js.vercel.app` has its own database with made-up visits. Create a new database for the live site, and do not copy the demo's.
+
+## Get the code
+
+Everything is on the `main` branch. The other branches are finished work that is already merged into it.
+
+Vercel lets only the [owner of a personal repository](https://vercel.com/docs/git/vercel-for-github) import it, so being added as a collaborator is not enough. Use one of these:
+
+- **Transfer.** The current owner opens the repository's **Settings**, then **Danger Zone**, then **Transfer**. Accept the email from GitHub within one day, or it expires.
+- **Your own copy.** Get added as a collaborator, create an empty private repository in your account, then run:
+
+  ```bash
+  git clone https://github.com/Param2725/tatva-NextJS.git
+  cd tatva-NextJS
+  git remote set-url origin https://github.com/YOUR-NAME/YOUR-REPOSITORY.git
+  git push -u origin main --tags
+  ```
 
 ## 1. Create the database
 
@@ -22,14 +42,14 @@ There is one setting to fill in, `MONGODB_URI`.
 
 Do this on your own computer, before the first deploy. You need Node.js 20.9 to 24.
 
-1. Clone this repository and run `npm ci`.
+1. Clone your repository, if you have not yet, and run `npm ci` in its folder.
 2. Create a file named `.env.local` in the project folder, with one line. Git ignores this file.
 
    ```text
    MONGODB_URI=the connection string from step 1
    ```
 
-3. Load the 12 services, 7 client reviews and 3 starter blog posts: `npm run seed`. The posts arrive as drafts. Read them in `/admin/blogs`, add a cover picture if you like, and publish them.
+3. Load the 12 services, 7 client reviews and 3 starter blog posts: `npm run seed`. The posts arrive as drafts, for you to publish after the first deploy.
 4. Create the main admin: `npm run admin -- yourname`, then type a password of at least 12 characters. The main admin adds everyone else in `/admin/users`.
 
 Running `npm run seed` again never changes services, reviews or posts that exist. Do not add `--overwrite` on a live database. Running `npm run admin` again with the name of an account changes its password, which also helps if the main admin forgets it.
@@ -76,18 +96,25 @@ Keep the old website and its backend running for a week after the switch, so you
 - Sign in at `/admin`, change a service, and check that the website shows the change. Then change it back.
 - In `/admin/reviews`, check that the 7 client reviews are there.
 - In `/admin/users`, add a user who can open only Blogs. Sign in as them in a private window, and check that the menu shows nothing else. Then delete the user.
-- In `/admin/blogs`, add a draft with a picture. Then archive and delete it.
+- In `/admin/blogs`, read the 3 starter posts, add cover pictures if you like, and publish them.
+- Add a draft post with a picture. Then archive and delete it.
 - In a private window, open three pages. The dashboard should then show one more visitor. Browsers that have signed in to the admin are never counted.
 - Download the CSV and the PDF from the dashboard.
 - Open `/sitemap.xml` and check that it uses the live domain.
 - Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`.
 - Optional: point a free uptime monitor, such as [UptimeRobot](https://uptimerobot.com/), at `/api/health`. It warns you when the site or its database stops answering.
 
+## Changing the site later
+
+- **Services, blog posts, reviews and users** are changed in `/admin`. No deploy is needed.
+- **Code:** push to `main`, and the host deploys it by itself. Before pushing, run `npm run typecheck`, `npm run lint` and `npm test`. The [README](README.md) explains how to run the site on your computer and where things are.
+
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
 | The build stops with a MongoDB error | Check `MONGODB_URI` at the host, and that Network Access allows `0.0.0.0/0`. |
+| Vercel blocks a deploy because of the commit author | On a private repository, the author of the latest commit must [own the Vercel account or be in its team](https://vercel.com/docs/deployments/troubleshoot-project-collaboration). Make a commit of your own and push it: `git commit --allow-empty -m "Deploy"`. |
 | The services or client reviews are missing | The database was empty during the build. Do step 2, then deploy again. |
 | "Too many attempts" when signing in | Wait 15 minutes. After 10 attempts for one username, sign-in pauses for that username. |
 | A changed setting has no effect | Deploy again. |

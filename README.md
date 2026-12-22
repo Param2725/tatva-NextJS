@@ -25,7 +25,7 @@ The first `db:dev` downloads a MongoDB program for your system, about 800 MB. If
 | `npm run build` then `npm start` | Production build and server |
 | `npm run typecheck` | TypeScript checks |
 | `npm run lint` | Code style checks |
-| `npm test` | Checks every dashboard figure against visits with known answers, in a temporary database |
+| `npm test` | Checks that every admin page and action asks for the right access, and every dashboard figure against visits with known answers. Uses a temporary database |
 | `npm run seed` | Adds missing starter services, and the starter blog posts as drafts. Adds the client reviews if there are none. Never changes existing ones |
 | `npm run admin -- <username>` | Creates the main admin of `/admin`, or changes the password of any account |
 | `npm run seed -- --overwrite` | Resets the starter services, **replacing any edits**. Posts and reviews are never replaced |
