@@ -8,7 +8,7 @@ Each phase ends in a working, committed state. Tick items off as they land.
 | Area | Current state |
 |---|---|
 | Public site | Vite + React 18 single-page app, 14 routes, hosted on Netlify |
-| Backend | Separate Express app in `admin-backend/`, live site points to `tatva-consultancy.onrender.com` |
+| Backend | Separate Express app |
 | Database | MongoDB Atlas, one collection (`visits`) |
 | Admin | Login, traffic dashboard, live visitor list, CSV/PDF export |
 
@@ -27,7 +27,6 @@ Each phase ends in a working, committed state. Tick items off as they land.
 - The homepage form stores nothing. It opens WhatsApp after a delay (which some browsers block as a popup) and shows success either way. If the visitor does not press send in WhatsApp, the lead is lost.
 
 **Dashboard accuracy**
-- The live backend on Render did not answer its health check on 16 December 2026 (three tries, over four minutes in total). While it is down, visits are not recorded and admin login cannot work. Cause not confirmed: the server only starts after it reaches MongoDB, so check the Render logs and Atlas first.
 - The chart groups days in UTC, so visits from midnight to 5:30 AM India time land on the previous day.
 - Today's partial count is compared with all of yesterday, so it looks like a drop every morning.
 - "Unique visitors" counts IP addresses. People sharing a mobile network or office count as one.
@@ -37,10 +36,6 @@ Each phase ends in a working, committed state. Tick items off as they land.
 - City lookup depends on a rate-limited free service, then falls back to "Unknown".
 - Failed refreshes are hidden, so old numbers look current.
 - It reports traffic only. It says nothing about enquiries, which is what the business needs.
-
-**Security**
-- The admin password is stored and compared as plain text, with no limit on login attempts.
-- IPv6 addresses are shown unmasked in the live list.
 
 ## 2. Target design
 
@@ -229,5 +224,5 @@ None of these block Phase 1.
 
 1. **"Track your application in real time through our portal"** is removed, because no such portal exists in this project.
 2. **MSME limits and other regulated facts** checked before republishing.
-3. **Render logs**, to find out why the live backend is not responding and since when visits have been missing.
+3. **Host logs of the old backend**, to find out since when visits have been missing.
 4. **Google Places API key** for live reviews.

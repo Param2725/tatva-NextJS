@@ -15,10 +15,10 @@ The demo at `tatva-next-js.vercel.app` has its own database with made-up visits.
 
 Everything is on the `main` branch. The other branches are finished work that is already merged into it.
 
-Vercel lets only the [owner of a personal repository](https://vercel.com/docs/git/vercel-for-github) import it, so being added as a collaborator is not enough. Use one of these:
+Put it in your own GitHub account before you host it, because Vercel lets only the [owner of a personal repository](https://vercel.com/docs/git/vercel-for-github) import it. Use one of these:
 
 - **Transfer.** The current owner opens the repository's **Settings**, then **Danger Zone**, then **Transfer**. Accept the email from GitHub within one day, or it expires.
-- **Your own copy.** Get added as a collaborator, create an empty private repository in your account, then run:
+- **Your own copy.** Create an empty private repository in your account, then run:
 
   ```bash
   git clone https://github.com/Param2725/tatva-NextJS.git
